@@ -248,7 +248,7 @@ function render(v){const t=v/100;show(t<.25?0:t<.5?1:t<.75?2:3);
  if(!decided){$('act').querySelectorAll('button').forEach(x=>x.style.outline=b>.92&&x.classList.contains('pri')?'3px solid var(--Gs)':'')}
  const c=Math.max(0,Math.min(1,(t-.5)/.22));RU.forEach((r,i)=>{on('r'+i,c>i/7);$('r'+i).classList.toggle('hit',!!r[3]&&c>.85)});
  const d=Math.max(0,Math.min(1,(t-.75)/.2));grid(d);const ok=Math.round(HITS*d);$('score').textContent=`${ok} of ${TEST.length}`;MISS.forEach((_,i)=>on('m'+i,d>.45+i*(.4/Math.max(1,MISS.length))));on('caveat',d>.95)}
-$('act').addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;decided=x.dataset.a;$('act').innerHTML=`<span class="done">✓ ${decided} by the reviewer</span> <button data-undo>Undo</button>`});
+$('act').addEventListener('click',e=>{const x=e.target.closest('button[data-a]');if(!x)return;decided=x.dataset.a;$('act').innerHTML=`<span class="done">✓ ${decided} by the reviewer</span> <button data-undo>Undo</button>`});
 $('act').addEventListener('click',e=>{if(!e.target.closest('[data-undo]'))return;decided='';$('act').innerHTML='<button class="pri" data-a="Accepted">Accept</button><button data-a="Sent back for editing">Edit</button><button data-a="Kept as drafted">Reject</button>'},true);
 const at=[23,48,73,98];
 document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{$('t').value=at[+b.dataset.s];render(+$('t').value)}));

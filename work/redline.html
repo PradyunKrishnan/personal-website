@@ -6,11 +6,11 @@
     <title>Redline · Pradyun Krishnan</title>
     <link rel="icon" href="../favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
-    <link rel="stylesheet" href="../styles.css?v=137" />
+    <link rel="stylesheet" href="../styles.css?v=138" />
     <script>
       try {
         const theme = localStorage.getItem('theme')
-        if (theme === 'blue' || theme === 'xmas') document.documentElement.classList.add(theme)
+        if (theme === 'blue') document.documentElement.classList.add(theme)
         if (sessionStorage.getItem('visited')) document.documentElement.dataset.visited = ''
         sessionStorage.setItem('visited', '1')
       } catch {}
@@ -67,7 +67,6 @@
           <div class="theme-pop" id="theme-pop" role="menu" aria-label="Theme" hidden>
             <button type="button" role="menuitemradio" aria-checked="true" data-theme="mono"><span class="ts-dot ts-mono" aria-hidden="true"></span>Black<svg class="theme-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <button type="button" role="menuitemradio" aria-checked="false" data-theme="blue"><span class="ts-dot ts-blue" aria-hidden="true"></span>Blue<svg class="theme-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button type="button" role="menuitemradio" aria-checked="false" data-theme="xmas" ><span class="ts-dot ts-xmas" aria-hidden="true"></span>Christmas<svg class="theme-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
         </div>
         <a class="pill" href="#contact" data-mail>Contact</a>
@@ -83,7 +82,7 @@
       <p class="work-note">A concept demo with fictional contracts. The animation is scripted, but the reliability check is real: simple playbook rules run in your browser, and nothing is sent to a model.</p>
 
       <div class="work-demo" style="--bg: linear-gradient(150deg, #7a1f1f 0%, #c2553d 55%, #efd9c4 100%)">
-        <iframe src="../demos/redline.html?v=4" title="Redline demo"></iframe>
+        <iframe src="../demos/redline.html?v=5" title="Redline demo"></iframe>
       </div>
 
       <section class="work-how" aria-labelledby="problem-title">
@@ -115,19 +114,20 @@
 
       <a class="work-next" href="rete.html"><span>Next project</span><b>Rete →</b></a>
 
-      <footer class="footer">
-        <div class="signature">
-          <span class="signature-line">Pradyun Krishnan</span>
-          <span>Signed · <span data-year>2026</span></span>
+      <footer class="footer footer-close" id="contact">
+        <a class="footer-hello" href="#contact" data-mail>Say hello <i aria-hidden="true">↗</i></a>
+        <p class="footer-sub">Open to legal roles in Europe.</p>
+        <div class="footer-end">
+          <p class="footer-name">Pradyun Krishnan</p>
+          <span class="footer-links">
+            <a href="https://nl.linkedin.com/in/pradyun-krishnan" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://github.com/PradyunKrishnan" target="_blank" rel="noreferrer">GitHub</a>
+            <span>© <span data-year>2026</span></span>
+          </span>
         </div>
-        <span class="footer-links">
-          <a href="https://nl.linkedin.com/in/pradyun-krishnan" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href="https://github.com/PradyunKrishnan" target="_blank" rel="noreferrer">GitHub</a>
-          <a href="#contact" data-mail>Email</a>
-        </span>
       </footer>
     </main>
 
-    <script src="../script.js?v=137"></script>
+    <script src="../script.js?v=138"></script>
   </body>
 </html>
