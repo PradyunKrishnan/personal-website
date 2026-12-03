@@ -1900,3 +1900,19 @@ main:has(.footer-close) { padding-bottom: 0; }
   .tl-row .tl-card .tl-role, .tl-row .tl-card .tl-meta { display: none; }
   .tl-row .tl-card .tl-desc { margin-top: 0; }
 }
+
+/* one accent colour, only on the ways to get in touch */
+:root { --accent: oklch(0.45 0.2 264); }
+.footer-hello, .proj-more-cta, .topbar a.pill[data-mail] { color: var(--accent); }
+
+/* ── Two halves: work, then life outside work ─────────────────────── */
+.half-close { margin-top: clamp(72px, 8vw, 112px); }
+.half-mark { max-width: 1240px; margin: clamp(9rem, 18vw, 15rem) auto 0; padding-top: 28px; border-top: 1px solid color-mix(in oklch, var(--ink) 18%, var(--sheet)); }
+.half-title { margin: 0; font-family: var(--font-display); font-size: clamp(3rem, 7vw, 6rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: color-mix(in oklch, var(--ink) 28%, var(--sheet)); }
+.half-sub { margin: 14px 0 0; font-size: 1.125rem; color: color-mix(in oklch, var(--ink) 60%, var(--sheet)); }
+.half-mark ~ .section .section-title { font-size: clamp(2rem, 3.4vw, 3rem); }
+.half-mark + .section { margin-top: clamp(3rem, 6vw, 5rem); }
+.tl-sub a { color: inherit; text-underline-offset: 3px; }
+@media (max-width: 520px) { .tl-tabs .tab-more { display: none; } }
+/* in the Blue theme everything is already blue, so the accent swaps to black */
+:root.blue { --accent: oklch(0.22 0 0); }

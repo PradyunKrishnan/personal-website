@@ -19,7 +19,7 @@
     <meta name="twitter:description" content="Legal tech projects, experience in EU digital regulation, film photography and the places I've been." />
     <link rel="icon" href="favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css?v=138" />
+    <link rel="stylesheet" href="styles.css?v=141" />
     <script>
       // apply the saved ink color before first paint so there's no flash
       try {
@@ -51,8 +51,7 @@
         <ol class="menu-panel contents-menu" id="contents-menu" hidden>
           <li><a href="#intro">The Intro</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#awards">Awards</a></li>
+          <li><a href="#experience">Background</a></li>
           <li><a href="#film">The Film Roll</a></li>
           <li><a href="#places">Places</a></li>
         </ol>
@@ -144,22 +143,22 @@
              hovering one colours it in and plays its demo from the start -->
         <div class="proj-grid">
           <article class="proj" data-proj data-rest="23">
-            <div class="proj-top"><a class="proj-name" href="work/redline.html">Redline</a><p class="proj-desc">Checks a contract against your playbook and flags what a lawyer should look at.</p><p class="proj-check">Tested on 24 clauses a lawyer has labelled, with every disagreement shown.</p></div>
+            <div class="proj-top"><a class="proj-name" href="work/redline.html">Redline</a><p class="proj-desc">Reads the contract against your playbook.<br>You read only the flags.</p><p class="proj-check">Tested on 24 clauses a lawyer has labelled, with every disagreement shown.</p></div>
             <a class="proj-cover" href="work/redline.html" aria-label="Open Redline" style="--bg: linear-gradient(150deg, #7a1f1f 0%, #c2553d 55%, #efd9c4 100%)"><span class="proj-win"><iframe src="demos/redline.html?embed&v=7" title="Redline demo" loading="lazy" tabindex="-1"></iframe></span></a>
             <div class="proj-foot"><span>CONTRACTS</span><a href="work/redline.html">View project ↗</a></div>
           </article>
           <article class="proj" data-proj data-rest="22">
-            <div class="proj-top"><a class="proj-name" href="work/rete.html">Rete</a><p class="proj-desc">Tracks what changed in the law, and sends anything unverified to a lawyer.</p><p class="proj-check">Every quote is checked against its source before it reaches the change log.</p></div>
+            <div class="proj-top"><a class="proj-name" href="work/rete.html">Rete</a><p class="proj-desc">Reads every new draft of the law.<br>You only read what changed.</p><p class="proj-check">Every quote is checked against its source before it reaches the change log.</p></div>
             <a class="proj-cover" href="work/rete.html" aria-label="Open Rete" style="--bg: linear-gradient(150deg, #1F7A80 0%, #5f9c8f 50%, #D0812F 100%)"><span class="proj-win"><iframe src="demos/rete.html?embed&v=6" title="Rete demo" loading="lazy" tabindex="-1"></iframe></span></a>
             <div class="proj-foot"><span>REGULATORY</span><a href="work/rete.html">View project ↗</a></div>
           </article>
           <article class="proj" data-proj data-rest="65">
-            <div class="proj-top"><a class="proj-name" href="work/copy-cat.html">Copy Cat</a><p class="proj-desc">Finds look-alike brands and queues each case for a person to review.</p><p class="proj-check">Nothing is actioned until a person has moved the case through review.</p></div>
+            <div class="proj-top"><a class="proj-name" href="work/copy-cat.html">Copy Cat</a><p class="proj-desc">Finds the look-alikes.<br>A person makes the call.</p><p class="proj-check">Nothing is actioned until a person has moved the case through review.</p></div>
             <a class="proj-cover" href="work/copy-cat.html" aria-label="Open Copy Cat" style="--bg: linear-gradient(150deg, #1e2a47 0%, #1b7f78 70%, #7fd1c7 100%)"><span class="proj-win"><iframe src="demos/copy-cat.html?embed&v=7" title="Copy Cat demo" loading="lazy" tabindex="-1"></iframe></span></a>
             <div class="proj-foot"><span>BRAND PROTECTION</span><a href="work/copy-cat.html">View project ↗</a></div>
           </article>
           <article class="proj" data-proj data-rest="50">
-            <div class="proj-top"><a class="proj-name" href="work/ip-register.html">IP register</a><p class="proj-desc">Every trademark and domain in one register, with renewals flagged.</p><p class="proj-check">Each renewal is flagged a year before it’s due.</p></div>
+            <div class="proj-top"><a class="proj-name" href="work/ip-register.html">IP register</a><p class="proj-desc">Every trademark and domain in one place.<br>Renewals flagged a year ahead.</p><p class="proj-check">Search it by name, country or class.</p></div>
             <a class="proj-cover" href="work/ip-register.html" aria-label="Open IP register" style="--bg: linear-gradient(150deg, #2b2350 0%, #6a5acd 55%, #d9d4f5 100%)"><span class="proj-win"><iframe src="demos/ip-register.html?embed&v=7" title="IP register demo" loading="lazy" tabindex="-1"></iframe></span></a>
             <div class="proj-foot"><span>TRADEMARKS</span><a href="work/ip-register.html">View project ↗</a></div>
           </article>
@@ -183,11 +182,12 @@
            (2025.67 is about September 2025) and draw the span on the year rail. -->
       <section class="section" id="experience">
         <header class="section-head">
-          <h2 class="section-title" data-reveal-title>Experience and education</h2>
+          <h2 class="section-title" data-reveal-title>Background</h2>
         </header>
-        <div class="tl-tabs" role="tablist" aria-label="Experience or education">
+        <div class="tl-tabs" role="tablist" aria-label="Experience, education or awards">
           <button type="button" role="tab" id="tab-work" aria-selected="true" aria-controls="tl-work">Experience</button>
           <button type="button" role="tab" id="tab-edu" aria-selected="false" aria-controls="tl-edu" tabindex="-1">Education</button>
+          <button type="button" role="tab" id="tab-aw" aria-selected="false" aria-controls="tl-aw" tabindex="-1">Awards<span class="tab-more"> and publications</span></button>
           <span class="tl-ind" aria-hidden="true"></span>
         </div>
         <div class="tl" data-timeline>
@@ -229,40 +229,32 @@
                 <span class="tl-sub">CIPP/E and AIGP · In progress</span>
               </li>
             </ul>
+            <ul class="tl-list" id="tl-aw" role="tabpanel" aria-labelledby="tab-aw" hidden>
+              <li class="tl-row" data-start="2026.05" data-end="2026.2" data-role="Published research" data-meta="European Commission · Feb 2026 · with L. Taylor and M. Ö. Kabadayi" data-line="D4.3 Legal Challenges Landscape: mapping the legal challenges in EU technology policy.">
+                <button type="button" class="tl-name">Legal Challenges Landscape</button>
+                <span class="tl-sub">Publication · European Commission · Feb 2026 · <a href="https://doi.org/10.5281/zenodo.18503398" target="_blank" rel="noreferrer">Read the paper ↗</a></span>
+              </li>
+              <li class="tl-row" data-start="2025.6" data-end="2025.75" data-role="ECHO Award, nominee" data-meta="ECHO · Sep 2025" data-line="Nominated for “The Sprawling Maze”: effective transparency in AI-driven credit scoring under the GDPR and the AI Act.">
+                <button type="button" class="tl-name">ECHO Award</button>
+                <span class="tl-sub">Nominee · Sep 2025 · <a href="https://echo-net.nl/en/echoaward/" target="_blank" rel="noreferrer">About the award ↗</a></span>
+              </li>
+            </ul>
             <div class="tl-card" aria-live="polite"></div>
           </div>
         </div>
       </section>
 
-      <!-- ── § 03 Awards and publications ─────────────────────────── -->
-      <section class="section" id="awards">
-        <header class="section-head">
-          <h2 class="section-title" data-reveal-title>Awards and publications</h2>
-          <p class="author-note">By the way, I'm a published author. <a href="https://doi.org/10.5281/zenodo.18503398" target="_blank" rel="noreferrer">Read the paper <span aria-hidden="true">↗</span></a></p>
-        </header>
-        <ul class="ledger aw-list" role="list">
-          <li>
-            <a class="ledger-row aw-row" href="https://doi.org/10.5281/zenodo.18503398" target="_blank" rel="noreferrer">
-              <span class="ledger-main">
-                <span class="ledger-org">D4.3 Legal Challenges Landscape <span class="tl-ext" aria-hidden="true">↗</span></span>
-                <span class="ledger-role">European Commission · with L. Taylor and M. Ö. Kabadayi</span>
-                <span class="ledger-line">Published research mapping the legal challenges in EU technology policy.</span>
-              </span>
-              <span class="ledger-meta">Feb 2026</span>
-            </a>
-          </li>
-          <li>
-            <a class="ledger-row aw-row" href="https://echo-net.nl/en/echoaward/" target="_blank" rel="noreferrer">
-              <span class="ledger-main">
-                <span class="ledger-org">ECHO Award, nominee <span class="tl-ext" aria-hidden="true">↗</span></span>
-                <span class="ledger-role">For "The Sprawling Maze"</span>
-                <span class="ledger-line">Effective transparency in AI-driven credit scoring under the GDPR and the AI Act.</span>
-              </span>
-              <span class="ledger-meta">Sep 2025</span>
-            </a>
-          </li>
-        </ul>
-      </section>
+      <!-- the end of the work half: one way to get in touch -->
+      <a class="proj-more half-close" href="#contact" data-mail>
+        <span class="proj-more-text"><span class="proj-more-title">That’s the work.</span><span class="proj-more-sub">Open to legal roles in Europe. If something here fits, I’d like to hear about it.</span></span>
+        <span class="proj-more-cta">Say hello <i aria-hidden="true">↗</i></span>
+      </a>
+
+      <!-- the second half: life outside work -->
+      <div class="half-mark" id="outside">
+        <p class="half-title">Outside work</p>
+        <p class="half-sub">I shoot film and I travel. Both are below.</p>
+      </div>
 
       <!-- ── § 04 The Film Roll ───────────────────────────────────── -->
       <section class="section film" id="film">
@@ -372,6 +364,6 @@
     <script src="vendor/d3-array.min.js"></script>
     <script src="vendor/d3-geo.min.js"></script>
     <script src="vendor/topojson-client.min.js"></script>
-    <script src="script.js?v=138"></script>
+    <script src="script.js?v=141"></script>
   </body>
 </html>
