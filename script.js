@@ -357,7 +357,9 @@ document.querySelectorAll('.reveal').forEach((button) => {
 ;(function filmRoll() {
   const rolls = [...document.querySelectorAll('[data-roll]')]
   if (!rolls.length) return
-  const PER = 5 // frames per strip
+  // frames per strip: two on phones, so each photo is big enough to see and scratch
+  const phoneRoll = matchMedia('(max-width: 759px)').matches
+  const PER = phoneRoll ? 2 : 5
   const MASK_W = 300 // each frame's scratch mask, shared by all its views
   const MASK_H = 200
   const DEVELOP_AT = 0.6 // fraction scratched before a frame develops
@@ -561,8 +563,11 @@ document.querySelectorAll('.reveal').forEach((button) => {
     for (let s = 0; s < cells.length / PER; s++) {
       const strip = el('div', 'strip')
       const k = strips.length
-      strip.style.setProperty('--tilt', `${TILTS[k % TILTS.length]}deg`)
-      strip.style.marginLeft = `${NUDGES[k % NUDGES.length]}px`
+      // phones: straight strips that run the full width; larger screens keep the loose, hand-laid look
+      if (!phoneRoll) {
+        strip.style.setProperty('--tilt', `${TILTS[k % TILTS.length]}deg`)
+        strip.style.marginLeft = `${NUDGES[k % NUDGES.length]}px`
+      }
       const edge = el('span', 'strip-edge')
       edge.setAttribute('aria-hidden', 'true')
       edge.textContent = Array(14).fill(stock.toUpperCase()).join('      ')

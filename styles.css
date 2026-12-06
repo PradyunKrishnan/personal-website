@@ -2186,3 +2186,10 @@ html.full-atlas .atlas-caption span { font-size: 15px; }
   /* with the clock moved to the bottom, Amsterdam and the coordinates stay top right, beside the titles */
   .opening .kai-top > p:nth-child(3) { grid-column: 2 !important; }
 }
+
+/* phones: the film roll fits the screen; two frames per strip, edge to edge, straight */
+@media (max-width: 759px) {
+  #film .strip { margin: 0 0 .75rem; padding: 2.125rem .625rem; gap: .375rem; }
+  #film .roll { margin-top: 2rem; }
+  #film .roll-head { flex-wrap: wrap; row-gap: .75rem; }
+}
