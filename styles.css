@@ -1916,3 +1916,263 @@ main:has(.footer-close) { padding-bottom: 0; }
 @media (max-width: 520px) { .tl-tabs .tab-more { display: none; } }
 /* in the Blue theme everything is already blue, so the accent swaps to black */
 :root.blue { --accent: oklch(0.22 0 0); }
+
+
+/* ── Landing (2026-12) ───────────────────────────────────────────── */
+.opening { --kb: oklch(0.4 0.2 264); --kpad: clamp(24px, 5vw, 72px); --ktop: 108px; }
+      .opening .opening-portrait.kai { inset: 0; width: auto; height: auto; margin: 0; transform: none; clip-path: none; }
+      .kai-in { position: absolute; inset: 0; padding: var(--ktop) var(--kpad) clamp(24px, 5vh, 48px); display: grid; grid-template-rows: auto 1fr auto; row-gap: clamp(1rem, 3vh, 2rem);
+        opacity: clamp(0, calc((var(--grow, 1) - 0.6) * 2.6), 1); font: 400 15px/1.5 var(--font-sans); color: var(--foreground); text-align: left; }
+      .kai-top { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem 2rem; font-variant-numeric: tabular-nums; }
+      .kai-top p { margin: 0; }
+      .kai-top p:not(.kai-name) { color: var(--foreground); transform: translateY(calc((1 - var(--grow, 1)) * 14px)); }
+      .kai-intro.intro-more { min-height: 0; max-width: 44rem; margin: 0; align-self: center; justify-content: center; }
+      /* the statement sits in the same quiet scale as the row of facts above it */
+      .kai-intro .intro-lead { font-size: clamp(26px, 3vw, 40px); line-height: 1.12; letter-spacing: -0.022em; margin: 0; }
+      .kai-intro.intro-more .typed { margin-top: 1rem; font-size: 17px; line-height: 1.6; color: var(--foreground); }
+      .kai-intro .typed-end { font-size: clamp(26px, 3vw, 40px); line-height: 1.2; letter-spacing: -0.022em; font-weight: 600; }
+      .kai-intro .typed-close { color: var(--foreground); }
+      .kai-intro .reveal-note { font-size: 15px; }
+      /* the way down uses the site's own link: the top bar's pill, with the arrow after the words like "Say hello ↗" */
+      .kai-down { margin: 0 0 0 -0.5rem; } .kai-down .pill { text-decoration: none; gap: .35em; } .kai-down .pill i { font-style: normal; transition: transform .3s cubic-bezier(.2,.8,.2,1); } .kai-down .pill:hover i { transform: translateY(3px); }
+      .kai-word { display: inline-flex; flex-direction: column; align-items: center; --hw: 600; vertical-align: baseline; white-space: nowrap; transition: color .12s ease-out, font-weight .12s ease-out; cursor: default; }
+      .kai-word::after { content: attr(data-t); height: 0; overflow: hidden; visibility: hidden; font-weight: var(--hw); pointer-events: none; user-select: none; }
+      .intro-lead .kai-word { --hw: 800; }
+      a .kai-word, button .kai-word { cursor: pointer; }
+      /* "lawyer" carries an asterisk, not an underline; its note opens with the matching asterisk */
+      .kai-intro .intro-lead .reveal { text-decoration: none; font-weight: inherit; transition: color .12s ease-out; }
+      .kai-intro .intro-lead .reveal::after { content: "*"; font-weight: 500; margin-left: .02em; }
+      .kai-intro #lawyer-note > span::before { content: "* "; }
+      .kai-intro .intro-lead .reveal[aria-expanded="true"] { color: oklch(0.4 0.2 264); }
+      @media (hover: hover) and (pointer: fine) { .kai-intro .intro-lead .reveal:hover { color: oklch(0.4 0.2 264); font-weight: 800; }
+        .kai-word:hover { font-weight: var(--hw); color: oklch(0.4 0.2 264); } }
+      /* cookie easter egg: small and quiet in the bottom corner until you find it */
+      .kai-egg { position: absolute; right: var(--kpad); bottom: clamp(24px, 5vh, 48px); display: flex; align-items: center; gap: .6rem; font: 400 13px/1.3 var(--font-sans); color: var(--foreground); cursor: pointer; user-select: none; min-height: 28px; }
+      .kai-egg canvas { width: 22px; height: 22px; transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+      .kai-egg .lab { opacity: 0; transform: translateX(8px); transition: opacity .3s, transform .4s cubic-bezier(.2,.8,.2,1); white-space: nowrap; }
+      .kai-egg:hover .lab, .kai-egg.open .lab { opacity: 1; transform: none; }
+      .kai-egg:hover canvas { transform: scale(1.5) rotate(-8deg); }
+      .kai-egg .crumbs { display: flex; gap: 3px; align-items: end; } .kai-egg .crumbs i { width: 4px; height: 4px; background: var(--foreground); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+      .kai-egg:hover .crumbs i:nth-child(1) { transform: translate(5px, -6px); } .kai-egg:hover .crumbs i:nth-child(2) { transform: translateY(-11px); } .kai-egg:hover .crumbs i:nth-child(3) { transform: translate(-5px, -6px); }
+      .kai-egg .strike { background: linear-gradient(oklch(0.58 0.2 27), oklch(0.58 0.2 27)) 0 55% / 0% 1.5px no-repeat; transition: background-size .35s cubic-bezier(.2,.8,.2,1); }
+      .kai-egg:hover .strike { background-size: 100% 1.5px; }
+      .kai-egg .after { opacity: 0; transition: opacity .25s .3s; } .kai-egg:hover .after { opacity: 1; }
+      .kai-alt { margin: 1rem 0 0; font: 400 17px/1.6 var(--font-sans); color: var(--foreground); white-space: pre-wrap; min-height: 7.5em; }
+      .kai-alt.mono { font: 400 14px/1.7 ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace; }
+      .kai-alt .k-key { color: oklch(0.4 0.2 264); } .kai-alt .k-com { color: oklch(0.5 0 0); } .kai-alt .k-ghost { color: oklch(0.68 0 0); }
+      .kai-alt .k-big { font-weight: 600; } .kai-alt:not(.mono) .k-big { font: 600 clamp(26px, 3vw, 40px)/1.3 var(--font-display); letter-spacing: -0.022em; }
+      .kai-alt .k-tab { display: inline-block; margin-left: .5em; padding: 0 .45em; border: 1px solid oklch(0.8 0 0); border-radius: 5px; font: 500 11px/1.6 var(--font-sans); color: oklch(0.45 0 0); vertical-align: middle; }
+      .kai-alt .k-del { background: linear-gradient(oklch(0.58 0.2 27), oklch(0.58 0.2 27)) 0 58% / 0% 2px no-repeat; transition: background-size .9s cubic-bezier(.2,.8,.2,1), color .4s .5s; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+      .kai-alt .k-del.struck { background-size: 100% 2px; color: oklch(0.58 0.2 27); }
+      .kai-alt .k-ins { color: oklch(0.4 0.2 264); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+      .kai-alt .k-car { display: inline-block; width: 2px; height: 1.05em; margin-left: 1px; background: oklch(0.4 0.2 264); vertical-align: -0.18em; animation: kai-blink2 1s steps(1) infinite; }
+      @keyframes kai-blink2 { 50% { opacity: 0; } }
+      .kai-intro .typed-end .reveal { transition: text-decoration-color .4s; } .k-soft .typed-end .reveal { text-decoration-color: transparent; }
+      .k-c { opacity: 0; } .k-c.on { opacity: 1; } .k-soft .k-c { transition: opacity .45s ease-out; }
+      /* ---- top menu options (html[data-bar]) ---- */
+      html { --bpad: clamp(24px, 5vw, 72px); }
+      html[data-bar]:not([data-bar="Current"]) .topbar { padding: 4px calc(var(--bpad) - 0.5rem); }
+      html[data-bar]:not([data-bar="Current"]) .topbar .pill { font: 400 15px/1 var(--font-sans); }
+      html[data-bar]:not([data-bar="Current"]) .topbar .topbar-mark { font-weight: 600; transition: opacity .3s; }
+      html[data-bar="Quiet"] .topbar .topbar-mark { display: none; }
+      /* the name lands inside the bar, with the menu to its right; the PK mark takes over once the landing has gone */
+      html[data-bar="Name in the bar"] .topbar-start, html[data-bar="After the landing"] .topbar-start, html[data-bar="Two links"] .topbar-start { flex: 1; }
+      html[data-bar="Name in the bar"] .topbar-mark, html[data-bar="After the landing"] .topbar-mark, html[data-bar="Two links"] .topbar-mark { margin-right: auto; opacity: 0; pointer-events: none; }
+      html[data-bar][data-past] .topbar-mark { opacity: 1 !important; pointer-events: auto !important; }
+      html[data-bar="Name in the bar"] .opening, html[data-bar="Two links"] .opening { --ktop: 76px; }
+      html[data-bar="Name in the bar"] .kai-name, html[data-bar="Two links"] .kai-name, html[data-bar="After the landing"] .kai-name { display: none; }
+      html[data-bar="Name in the bar"] .kai-top, html[data-bar="Two links"] .kai-top, html[data-bar="After the landing"] .kai-top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      html[data-bar="Two links"] .topbar .languages, html[data-bar="Two links"] .topbar .theme-menu, html[data-bar="Two links"] .topbar .pill-icon { display: none; }
+      /* no bar at all on the landing; it slides in once you scroll past */
+      html[data-bar="After the landing"] .topbar { transform: translateY(-110%); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+      html[data-bar="After the landing"][data-past] .topbar { transform: none; }
+      html[data-bar="After the landing"] .opening { --ktop: 76px; }
+      @media (max-width: 759px) { html[data-bar] .opening { --ktop: 88px !important; } }
+      .kai-langs { display: inline-flex; gap: .7em; margin-top: .15em; } .kai-langs[hidden], .kai-hello[hidden], .kai-tag[hidden] { display: none; }
+      .kai-langs button { font: inherit; color: inherit; background: none; border: 0; padding: 6px 0; margin: -6px 0; cursor: pointer; transition: color .12s, font-weight .12s; }
+      .kai-langs button:hover, .kai-langs button:focus-visible, .kai-langs button[aria-pressed="true"] { color: oklch(0.4 0.2 264); font-weight: 600; }
+      .kai-said { transition: opacity .18s ease-out; } .kai-said.swap { opacity: 0; }
+      .kai-hello { margin: 0 0 .5rem !important; font: 400 15px/1.4 var(--font-sans); color: var(--foreground); }
+      .kai-tag { position: fixed; left: 0; top: 0; z-index: 96; pointer-events: none; padding: 5px 11px; border-radius: 99px; background: oklch(0.4 0.2 264); color: #fff; font: 500 14px/1.3 var(--font-sans); white-space: nowrap; }
+      /* dropdown menus, restyled to the landing's quiet scale: small type, no grey hover box, blue bold on hover */
+      html[data-bar="Quiet"] .menu-panel, html[data-bar="Quiet"] .theme-pop { min-width: 12.5rem; padding: .4rem 0; border-radius: 10px; box-shadow: 0 0 0 1px var(--border), 0 8px 28px rgb(0 0 0 / .07); font: 400 15px/1.4 var(--font-sans); }
+      html[data-bar="Quiet"] .contents-menu a { min-height: 2.25rem; padding: .35rem 1rem; border-radius: 0; font: 400 15px/1.4 var(--font-sans); transition: color .12s, font-weight .12s; }
+      html[data-bar="Quiet"] .contents-menu a:hover, html[data-bar="Quiet"] .contents-menu a:focus-visible { background: none; color: oklch(0.4 0.2 264); font-weight: 600; }
+      html[data-bar="Quiet"] .languages-menu { padding: .7rem 1rem .8rem; }
+      html[data-bar="Quiet"] .languages-menu ul { margin: 0; padding: 0; } html[data-bar="Quiet"] .languages-menu li { display: flex; justify-content: space-between; gap: 1.5rem; }
+      html[data-bar="Quiet"] .languages-title { font: 400 13px/1.4 var(--font-sans); margin: 0 0 .3rem; }
+      html[data-bar="Quiet"] .languages-menu li { padding: .3rem 0; min-height: 0; border: 0; transition: color .12s; }
+      html[data-bar="Quiet"] .languages-menu li:hover { color: oklch(0.4 0.2 264); }
+      html[data-bar="Quiet"] .lang-native { font: 400 15px/1.4 var(--font-sans); } html[data-bar="Quiet"] .languages-menu li:hover .lang-native { font-weight: 600; }
+      html[data-bar="Quiet"] .lang-name { font: 400 13px/1.4 var(--font-sans); color: inherit; }
+      html[data-bar="Quiet"] .languages-note { font: 400 13px/1.45 var(--font-sans); margin-top: .5rem; padding-top: .5rem; }
+      html[data-bar="Quiet"] .theme-pop button { font: 400 15px/1.4 var(--font-sans); }
+      html[data-hello]:not([data-hello="Cycling hello"]) .pill-greeting [data-greeting], html[data-hello]:not([data-hello="Cycling hello"]) .pill-greeting .roll-text { display: none !important; }
+      html[data-hello]:not([data-hello="Cycling hello"]) .topbar .pill.pill-greeting { width: auto; min-width: 0; }
+      html[data-hello="Hidden"] .topbar .languages { display: none; }
+      .kai-native { margin: .6rem 0 0 !important; font: 400 15px/1.4 var(--font-sans); display: flex; flex-wrap: wrap; gap: 0 .9em; }
+      .kai-native[hidden] { display: none; }
+      .kai-digit { display: inline-grid; overflow: clip; } .kai-digit > span { grid-area: 1 / 1; }
+      .kai-trail, .kai-soft { -webkit-mask-image: linear-gradient(to bottom, transparent 60px, #000 260px); mask-image: linear-gradient(to bottom, transparent 60px, #000 260px); position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; transition: opacity .4s; }
+      .kai-fx { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; }
+      .kai-cookie { display: none !important; position: fixed; right: clamp(20px, 4.5vw, 64px); bottom: clamp(20px, 4.5vw, 64px); z-index: 90; display: flex; align-items: center; gap: .9rem; font: 400 15px/1.4 var(--font-sans); color: var(--foreground); opacity: 0; transform: translateY(10px); transition: opacity .5s, transform .5s; pointer-events: none; }
+      .kai-cookie.in { opacity: 1; transform: none; }
+      .kai-cookie canvas { width: 66px; height: 66px; } .kai-cookie p { margin: 0; } .kai-cookie span { color: var(--foreground); }
+      /* mock-only control for trying mouse effects */
+      .kai-pick { position: fixed; left: 12px; bottom: 12px; z-index: 95; display: flex; flex-wrap: wrap; gap: 4px; max-width: min(92vw, 44rem); padding: 6px; border-radius: 12px; background: oklch(0.96 0 0 / .92); backdrop-filter: blur(10px); font: 500 12px/1 var(--font-sans); }
+      .kai-pick span { padding: 6px 4px 6px 6px; color: oklch(0.5 0 0); }
+      .kai-pick button { font: inherit; border: 0; border-radius: 7px; padding: 6px 9px; background: none; color: oklch(0.25 0 0); cursor: pointer; }
+      .kai-pick button[aria-pressed="true"] { background: oklch(0.4 0.2 264); color: #fff; }
+      @media (max-width: 759px) {
+        .kai-egg { position: static; justify-self: start; }
+        .opening { --ktop: 88px; }
+        .kai-in { font-size: 13px; }
+        .kai-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem 1rem; } .kai-name { grid-column: 1 / -1; } .kai-top p:last-child { grid-column: 1 / -1; }
+        .kai-cookie { left: 20px; right: auto; bottom: 64px; } .kai-pick { display: none; }
+      }
+
+/* ── Sitewide changes to match the landing ───────────────────────── */
+/* Full-site mock: the audit fixes, applied on top of the live styles. */
+
+/* 1 · no grey text anywhere: everything that was a muted grey is now the ink colour */
+:root { --muted-foreground: var(--foreground); --body: var(--foreground); --kb: oklch(0.4 0.2 264); }
+.tl-name, .tl-sub, .tl-row.is-on .tl-sub, .half-title, .places-sub, .proj-desc, .proj-check, .film-sub, .film-hint,
+.work-note, .tile-foot, .proj-foot, .atlas-label, .project-kind, .section-code, .lang-name { color: var(--foreground) !important; }
+.tl-row.is-on .tl-name { color: var(--kb) !important; }
+.half-sub { display: none; }
+/* the "Outside work" divider is removed */
+.half-mark { display: none !important; }
+/* section titles no longer write themselves in from pale grey */
+.section-title div { opacity: 1 !important; transform: none !important; }
+
+/* 2 · the monospace capitals labels become small SF Pro in sentence case */
+.proj-foot, .tile-foot, .atlas-label, .project-kind, .proj-more-cta, .section-code { font: 400 14px/1.3 var(--font-sans) !important; letter-spacing: 0 !important; text-transform: none !important; }
+.atlas-label span { margin-left: .3em; }
+
+/* 3 · one hover for the whole site: links turn the landing's blue */
+.page a, .site-footer a, footer a { transition: color .12s ease-out; }
+@media (hover: hover) { .page a:hover, footer a:hover, .proj-foot a:hover { color: var(--kb) !important; } }
+
+/* 4 · the Quiet top bar and its menus, on every page */
+html { --bpad: clamp(24px, 5vw, 72px); }
+.topbar { padding: 4px calc(var(--bpad) - 0.5rem); }
+.topbar .pill { font: 400 15px/1 var(--font-sans); }
+.topbar .topbar-mark { display: none; }
+.topbar .pill:hover { color: var(--kb); }
+.pill-greeting [data-greeting], .pill-greeting .roll-text { display: none !important; }
+.topbar .pill.pill-greeting { width: auto !important; min-width: 0; }
+.menu-panel, .theme-pop { min-width: 12.5rem; padding: .4rem 0; border-radius: 10px; box-shadow: 0 0 0 1px var(--border), 0 8px 28px rgb(0 0 0 / .07); font: 400 15px/1.4 var(--font-sans); }
+.contents-menu a { min-height: 2.25rem; padding: .35rem 1rem; border-radius: 0; font: 400 15px/1.4 var(--font-sans); transition: color .12s, font-weight .12s; }
+.contents-menu a:hover, .contents-menu a:focus-visible { background: none; color: var(--kb); font-weight: 600; }
+.languages-menu { padding: .7rem 1rem .8rem; }
+.languages-menu ul { margin: 0; padding: 0; }
+.languages-menu li { display: flex; justify-content: space-between; gap: 1.5rem; padding: .3rem 0; min-height: 0; border: 0; transition: color .12s; }
+.languages-menu li:hover { color: var(--kb); }
+.lang-native { font: 400 15px/1.4 var(--font-sans); }
+.languages-menu li:hover .lang-native { font-weight: 600; }
+.lang-name { font: 400 13px/1.4 var(--font-sans); }
+.languages-note { font: 400 13px/1.45 var(--font-sans); margin-top: .5rem; padding-top: .5rem; }
+.theme-pop button { font: 400 15px/1.4 var(--font-sans); }
+
+/* the options still to decide */
+html[data-frames="Neutral"] .proj-cover, html[data-frames="Neutral"] .work-demo { --bg: oklch(0.94 0 0) !important; }
+
+/* the old pickers from the landing mock are gone; one small bar holds the open decisions */
+.kai-pick { display: none !important; }
+.full-bar { position: fixed; left: 12px; bottom: 12px; z-index: 95; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px; border-radius: 12px; background: oklch(0.96 0 0 / .94); backdrop-filter: blur(10px); font: 500 12px/1 var(--font-sans); }
+.full-bar span { padding: 6px 4px 6px 8px; color: oklch(0.45 0 0); }
+.full-bar button { font: inherit; border: 0; border-radius: 7px; padding: 6px 9px; background: none; color: oklch(0.25 0 0); cursor: pointer; }
+.full-bar button[aria-pressed="true"] { background: oklch(0.4 0.2 264); color: #fff; }
+@media (max-width: 759px) { .full-bar { display: none; } }
+
+/* places list: names and their notes in ink, the hovered place in blue */
+.atlas-place, .atlas-place span, .atlas-label span { color: var(--foreground) !important; }
+.atlas-place:hover, .atlas-place.is-on, .atlas-place:focus-visible { color: var(--kb) !important; }
+.atlas-place:hover span, .atlas-place.is-on span { color: var(--kb) !important; }
+
+/* places: the map starts as the whole screen, then shrinks to the right, folds into a globe, and the list arrives */
+@media (min-width: 760px) {
+  html.full-atlas .atlas-map { transform-origin: 0 0; will-change: transform; background: none; position: relative; top: 0; }
+  html.full-atlas .atlas { height: calc(100vh - 74px); overflow: hidden; }
+  html.full-atlas .atlas-sphere { transition: none; }
+  html.full-atlas .atlas-caption { min-height: 2.2rem; }
+  html.full-atlas .atlas-list { will-change: opacity, transform; }
+}
+
+/* projects: colour comes back at once when a card goes live, instead of fading in over 0.7 s */
+.proj-cover { transition: filter .18s ease-out !important; }
+.proj-win { transition: transform .35s cubic-bezier(.22, 1, .36, 1) !important; }
+
+/* the remaining grey text, found on the phone pass: now ink, with blue for the active tab */
+.tile-desc, .work-back, .flow-step, .work-flow i, .work-next, .work-next span, .more-sub, .ledger-role, .ledger-line, .ledger-meta,
+.film-credit, .tl-tabs [role='tab'], .tl-year, .tl-meta, .tl-desc, .author-note, .author-note a, .atlas-caption span, .atlas-flat,
+.proj-more-sub, .proj-how, .proj-how span, .footer-sub, .footer-close .footer-links, .footer-close .footer-links a { color: var(--foreground) !important; }
+.tl-tabs [role='tab'][aria-selected='true'] { color: var(--kb) !important; }
+
+/* places: the globe is the resting state, so there is no "Back to the map" button */
+html.full-atlas .atlas-flat { display: none !important; }
+
+/* the break between the work and the film: the "That's the work." row is gone (the footer already says it),
+   and the film intro reads as one sentence */
+.half-close { display: none !important; }
+.film-hint { display: inline !important; margin: 0 !important; padding: 0 !important; background: none !important; font: inherit !important; color: inherit !important; }
+
+/* with the "That's the work." row gone, the film section gets the same breathing room as the other sections */
+#film { margin-top: clamp(4rem, 9vw, 8rem) !important; }
+
+/* the landing hands straight over to Projects: less dead space, and the "Projects ↓" link bows out as the heading arrives */
+#projects { margin-top: clamp(1.5rem, 4vh, 3rem) !important; }
+.kai-down { transition: opacity .3s ease-out; }
+.kai-down.gone { opacity: 0; pointer-events: none; }
+
+/* the globe: every country can be clicked to see its status */
+html.full-atlas .atlas-land path { cursor: pointer; }
+html.full-atlas .atlas-land path:hover { fill-opacity: .32; }
+html.full-atlas .atlas-land path.is-visited:hover { fill-opacity: .7; }
+html.full-atlas .atlas-land path.is-active { fill: var(--kb); fill-opacity: 1; }
+html.full-atlas .atlas-map svg { cursor: grab; } html.full-atlas .atlas-map svg:active { cursor: grabbing; }
+html.full-atlas .atlas-caption span { font-size: 15px; }
+
+/* ── Phones ───────────────────────────────────────────────────────── */
+/* Phone fixes for the full-site mock (owned by the mobile agent). */
+@media (max-width: 759px) {
+
+  /* ---- top bar: "Jump to…  I speak…" left, "● Theme  Contact  in" right, one row, 15px, 44px taps ---- */
+  /* text scrolling under the bar no longer shows through it */
+  .topbar { align-items: center; background: color-mix(in oklab, var(--background) 82%, transparent); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); }
+  .topbar-start, .topbar-end { gap: 0; align-items: center; }
+  .topbar .pill { font: 400 15px/1 var(--font-sans); min-width: 0; min-height: 44px; padding-inline: 7px; white-space: nowrap; }
+  .topbar .pill.pill-greeting { width: auto !important; min-width: 0; padding-inline: 7px; }
+  /* full.js adds a second "I speak…" when the bar already has one; show only one */
+  .pill-greeting > span:not([data-greeting]):not(.full-speak) ~ .full-speak { display: none; }
+  .theme-pill { padding-inline: 7px; gap: 6px; }
+  .theme-pill-label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  .theme-pill::after { left: 7px; right: 7px; }
+  .topbar .pill-icon { padding-inline: 8px; }
+  /* dropdowns stay inside the screen */
+  .topbar .menu-panel, .topbar .theme-pop { max-width: calc(100vw - 24px); box-sizing: border-box; }
+  .topbar .contents-menu { left: 0; }
+  html .topbar .contents-menu a, html[data-bar] .topbar .contents-menu a { min-height: 44px; display: flex; align-items: center; }
+  .topbar .languages-menu { left: 6px; }
+  html .topbar .languages-menu li, html[data-bar] .topbar .languages-menu li { min-height: 36px; align-items: center; }
+  html .topbar .theme-pop button, html[data-bar] .topbar .theme-pop button { min-height: 44px; }
+
+  /* ---- landing ---- */
+  /* the statement block stays put when the code object hands over to the shorter paragraph */
+  .opening .kai-intro.intro-more { align-self: start; padding-top: clamp(2rem, 14vh, 8rem); }
+  .opening .kai-intro .intro-lead { font-size: clamp(24px, 7vw, 28px); }
+  .opening .kai-intro .typed-end, .opening .kai-alt:not(.mono) .k-big { font-size: clamp(24px, 7vw, 28px); }
+  .opening .kai-intro.intro-more .typed { font-size: 16px; line-height: 1.55; text-wrap: pretty; }
+  /* the code object: smaller type, and a string never splits in the middle */
+  .opening .kai-alt { font-size: 16px; min-height: 9em; }
+  .opening .kai-alt.mono { font-size: 12.5px; line-height: 1.65; overflow-wrap: anywhere; }
+  .opening .kai-alt .k-str { white-space: nowrap; }
+  .opening .kai-alt .k-tab { font-size: 11px; }
+  /* the way down and the crumbs share the last row without touching */
+  .opening .kai-in { grid-template-rows: auto 1fr auto auto; row-gap: 1rem; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+  .opening .kai-down .pill { min-height: 44px; }
+
+  /* ---- film: the tip is a plain line on the page's left edge, not a pill ---- */
+  #film .film-hint { display: block; margin: .35rem 0 0; padding: 0; border-radius: 0; background: none; font-size: 15px; line-height: 1.45; }
+  #film .roll-title { font-size: 1.5rem; }
+}

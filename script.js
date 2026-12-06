@@ -227,7 +227,10 @@ document.querySelectorAll('.reveal').forEach((button) => {
   // (declared before the reduced-motion branch below, which uses it)
   const NOTES = { curious: 'Curiosity drives me to consume.', creative: 'Creativity drives me to create.' }
 
-  if (still) {
+  // the finished paragraph in one go; the mock calls this after its code intro
+  window.__finishTyped = finish
+  if (still) return finish()
+  function finish() {
     out.append(lead)
     items.forEach((text, i) => {
       const s = span('typed-item', text)
@@ -242,7 +245,6 @@ document.querySelectorAll('.reveal').forEach((button) => {
     const e = span('typed-end', end)
     out.append(span('typed-close', close + ' '), e)
     words(e)
-    return
   }
 
   function words(e) {
@@ -334,8 +336,9 @@ document.querySelectorAll('.reveal').forEach((button) => {
     caret.remove()
   }
 
-  // starts once the paragraph is properly on screen
-  new IntersectionObserver(
+  // in this mock the opening starts it, once the name has reached the corner
+  window.__startTyped = run
+  if (false) new IntersectionObserver(
     (entries, io) => {
       if (!entries[0].isIntersecting) return
       io.disconnect()
@@ -1090,7 +1093,7 @@ document.querySelectorAll('.topbar .pill:not(.pill-icon)').forEach((pill) => {
   const portrait = stage.querySelector('.opening-portrait')
   const measure = document.createElement('canvas').getContext('2d')
   const clamp = (x) => Math.max(0, Math.min(1, x))
-  const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2)
+  const ease = (t) => t * t * t * (t * (t * 6 - 15) + 10)
   const lerp = (a, b, t) => a + (b - a) * t
 
   const letters = words.flatMap((word, row) =>
@@ -1120,11 +1123,12 @@ document.querySelectorAll('.topbar .pill:not(.pill-icon)').forEach((pill) => {
 
   function render(p) {
     const { W, cx, cy, fs, widths, S } = geo
-    const flat = ease(clamp(p / 0.8))
-    const grow = ease(clamp(p / 0.85))
+    const flatAll = ease(clamp(p / 0.8))
+    const grow = ease(clamp((p - 0.5) / 0.45)) // the screen fades in as the last letters land
     portrait.style.setProperty('--grow', Math.max(0.001, grow).toFixed(4))
     portrait.style.opacity = grow < 0.02 ? 0 : 1
-    letters.forEach(({ el, row, i, n }) => {
+    letters.forEach(({ el, row, i, n }, index) => {
+      const flat = ease(clamp((p - (index / letters.length) * 0.16) / 0.72))
       const ws = widths[row]
       const total = ws.reduce((a, b) => a + b, 0)
       let before = 0
@@ -1133,11 +1137,38 @@ document.querySelectorAll('.topbar .pill:not(.pill-icon)').forEach((pill) => {
       const sx = cx - total / 2 + before
       const sy = cy + (row ? fs * 0.02 : -fs * 0.9)
       // spread across the width, above and below the portrait
-      const fx = 24 + ((W - 48) * (i + 0.5)) / n - ws[i] * 0.3
-      const fy = row ? cy + S / 2 + fs * 0.15 : cy - S / 2 - fs
-      const x = lerp(sx, fx, flat)
-      const y = lerp(sy, fy, flat)
-      const s = lerp(1, 0.62, flat)
+      // the name shrinks to one small line in the top-left corner
+      const k = 15 / fs
+      const pad = Math.max(24, Math.min(W * 0.05, 72))
+      const lead = row ? widths[0].reduce((a, b) => a + b, 0) * k + 5 : 0
+      const fx = pad + lead + before * k - (ws[i] / 2) * (1 - k)
+      const fy = (window.__nameY ?? (W < 760 ? 88 : 108)) + 3.75 - 0.6 * fs * (1 - k)
+      // several ways for the name to travel; the mock's bar picks one
+      const mode = window.__nameMode || 'Flow'
+      const N = letters.length, H = geo.H
+      const tt = (delay, span) => ease(clamp((p - delay) / span))
+      let t = flat, x, y, s, o = 1
+      if (mode === 'Together') t = tt(0, 0.85)
+      else if (mode === 'Row by row') t = tt(row ? 0.3 : 0, 0.56)
+      else if (mode === 'Last letter first') t = tt((1 - index / N) * 0.16, 0.72)
+      else if (mode === 'Arc') t = tt((index / N) * 0.1, 0.76)
+      else if (mode === 'Shrink, then travel') t = tt(0.32, 0.55)
+      x = lerp(sx, fx, t); y = lerp(sy, fy, t); s = lerp(1, k, t)
+      if (mode === 'Arc') { const bulge = Math.sin(t * Math.PI); x += bulge * W * 0.1; y -= bulge * H * 0.08 }
+      if (mode === 'Shrink, then travel') { const sh = tt(0, 0.4), mid = 0.34
+        // first the name shrinks where it stands, towards its own centre, then it glides to the corner
+        const hx = cx + (sx + ws[i] / 2 - cx) * lerp(1, mid, sh) - ws[i] / 2, hy = cy + (sy + fs * 0.6 - cy) * lerp(1, mid, sh) - fs * 0.6
+        x = lerp(hx, fx, t); y = lerp(hy, fy, t); s = lerp(lerp(1, mid, sh), k, t) }
+      if (mode === 'Scatter, then gather') { const out = Math.sin(clamp(p / 0.85) * Math.PI), a = index * 2.399
+        x += Math.cos(a) * out * W * 0.12; y += Math.sin(a) * out * H * 0.14 }
+      if (mode === 'Spread, then gather') { const lx = 24 + ((W - 48) * (i + 0.5)) / n - ws[i] * 0.3, ly = row ? cy + H * 0.2 : cy - H * 0.2 - fs
+        const a1 = tt(0, 0.42), a2 = tt(0.42 + (index / N) * 0.1, 0.42)
+        x = lerp(lerp(sx, lx, a1), fx, a2); y = lerp(lerp(sy, ly, a1), fy, a2); s = lerp(lerp(1, 0.62, a1), k, a2) }
+      if (mode === 'Fade across') { const gone = tt((index / N) * 0.2, 0.3)
+        if (p < 0.55) { x = sx; y = sy - gone * fs * 0.25; s = 1; o = 1 - gone } else { x = fx; y = fy; s = k; o = tt(0.55 + (index / N) * 0.15, 0.2) } }
+      if (mode === 'Fall into place') { const d = (index / N) * 0.3, drop = tt(d, 0.5)
+        x = lerp(sx, fx, drop); y = lerp(sy, fy, drop) + Math.sin(drop * Math.PI) * H * 0.1; s = lerp(1, k, drop); el.style.rotate = `${Math.sin(drop * Math.PI) * (index % 2 ? 14 : -14)}deg` } else el.style.rotate = ''
+      el.style.opacity = o
       el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${s.toFixed(3)})`
     })
   }
@@ -1158,20 +1189,40 @@ document.querySelectorAll('.topbar .pill:not(.pill-icon)').forEach((pill) => {
     // the scroll drives a small tween, so on phones the name eases after
     // the finger instead of snapping to it
     const state = { p: 0 }
+    // the name finishes its move in the first part of the pin; the rest holds the landing still
+    const HOLD = small ? 0.43 : 0.48
+    let gated = false
     gsap.to(state, {
       p: 1,
       ease: 'none',
-      onUpdate: () => render((progress = state.p)),
+      onUpdate: () => render((progress = clamp(state.p / HOLD))),
       scrollTrigger: {
         trigger: stage,
         start: 'top top',
-        end: small ? '+=65%' : '+=110%',
+        end: small ? '+=150%' : '+=230%',
         pin: true,
         anticipatePin: 1,
-        scrub: small ? 0.5 : true,
+        scrub: small ? 0.7 : 1,
         onRefresh: () => {
           layout()
           render(progress)
+        },
+        // A fast flick used to carry straight past the landing. The first time
+        // the name lands on the way down, scrolling stops there for a moment.
+        onUpdate: (self) => {
+          if (self.progress < 0.08) gated = false
+          if (gated || self.direction < 0 || self.progress < HOLD) return
+          gated = true
+          const y = self.start + (self.end - self.start) * (HOLD + 0.03)
+          const block = (e) => e.preventDefault()
+          addEventListener('wheel', block, { passive: false })
+          addEventListener('touchmove', block, { passive: false })
+          if (window.__lenis) { window.__lenis.scrollTo(y, { immediate: true, force: true }); window.__lenis.stop() } else scrollTo(0, y)
+          setTimeout(() => {
+            removeEventListener('wheel', block)
+            removeEventListener('touchmove', block)
+            if (window.__lenis) window.__lenis.start()
+          }, 500)
         },
       },
     })
@@ -1268,7 +1319,9 @@ document.querySelectorAll('.topbar .pill:not(.pill-icon)').forEach((pill) => {
     starts[k] = start
     frame.addEventListener('load', () => (live ? set(0, true) : set(rest, false)))
     if (hover) {
+      // play the moment the pointer is on the card; moving the mouse counts even mid-scroll
       card.addEventListener('pointerenter', () => !scrolling && start())
+      card.addEventListener('pointermove', () => start())
       card.addEventListener('pointerleave', () => !scrolling && stop())
       cover.addEventListener('pointermove', (e) => {
         const r = cover.getBoundingClientRect()
@@ -1276,9 +1329,13 @@ document.querySelectorAll('.topbar .pill:not(.pill-icon)').forEach((pill) => {
         cover.style.setProperty('--my', `${e.clientY - r.top}px`)
       })
     } else {
+      // phones: the card in the middle of the screen lights up and plays, and its soft light follows the scroll
       new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), {
-        rootMargin: '-35% 0px -35% 0px',
+        rootMargin: '-30% 0px -30% 0px',
       }).observe(cover)
+      const follow = () => { const r = cover.getBoundingClientRect(), q = (innerHeight / 2 - r.top) / r.height
+        cover.style.setProperty('--mx', `${r.width * 0.5}px`); cover.style.setProperty('--my', `${Math.max(0, Math.min(1, q)) * r.height}px`) }
+      addEventListener('scroll', follow, { passive: true }); follow()
     }
   })
   // the cards rise in as they scroll into view
@@ -1626,7 +1683,7 @@ document.querySelectorAll('.ledger-row').forEach((row) =>
         })
       }
       function tick() {
-        const k = still ? 1 : 0.085
+        const k = still ? 1 : sceneMode ? 0.055 : 0.085 // a slower, gentler turn
         t += (tTo - t) * k
         rot = rot.map((v, i) => v + (rotTo[i] - v) * k)
         draw()
@@ -1634,12 +1691,26 @@ document.querySelectorAll('.ledger-row').forEach((row) =>
         raf = done ? 0 : requestAnimationFrame(tick)
       }
       const go = () => !raf && (raf = requestAnimationFrame(tick))
+      // the full-site mock drives the fold from the scroll: 0 = flat map, 1 = globe turned to Amsterdam
+      let restT = 1
+      let restRot = REST.slice()
+      let sceneMode = false
+      window.__atlasScene = (e) => {
+        sceneMode = true
+        restT = 1 - e
+        restRot = [-5.3 * e, -52.4 * 0.75 * e]
+        if (active) return
+        t = tTo = restT
+        rot = restRot.slice()
+        rotTo = restRot.slice()
+        draw()
+      }
 
       function show(p) {
         active = p
         buttons.forEach((b) => b.classList.toggle('is-on', b.dataset.place === p))
         capName.textContent = p || ''
-        capNote.textContent = p ? NOTES[p] || (places.includes(p) ? '' : 'Not yet') : ''
+        capNote.textContent = p ? NOTES[p] || (places.includes(p) ? 'Been here' : 'Not yet') : ''
         root.classList.toggle('is-folded', !!p)
         const c = p && centre(p)
         if (c) {
@@ -1650,8 +1721,9 @@ document.querySelectorAll('.ledger-row').forEach((row) =>
           rotTo = [x, -c[1] * 0.75]
           tTo = 0
         } else {
-          rotTo = [0, 0]
-          tTo = 1
+          // with the scroll scene the globe stays turned to the last place instead of swinging back
+          if (!sceneMode) rotTo = restRot.slice()
+          tTo = restT
         }
         go()
       }
@@ -1666,8 +1738,11 @@ document.querySelectorAll('.ledger-row').forEach((row) =>
         b.addEventListener('pointerenter', (e) => {
           if (e.pointerType !== 'mouse' || pinned) return
           clearTimeout(leaveTimer)
-          show(b.dataset.place)
+          // only turn once the pointer rests on a place, so running down the list does not spin the globe
+          clearTimeout(b.__intent)
+          b.__intent = setTimeout(() => show(b.dataset.place), sceneMode ? 140 : 0)
         })
+        b.addEventListener('pointerleave', () => clearTimeout(b.__intent))
         b.addEventListener('focus', () => show(b.dataset.place))
         b.addEventListener('click', () => {
           pinned = pinned === b.dataset.place ? null : b.dataset.place
@@ -1705,14 +1780,15 @@ document.querySelectorAll('.ledger-row').forEach((row) =>
         rot = rotTo = [drag.rot[0] + dx * k, Math.max(-70, Math.min(70, drag.rot[1] - dy * k))]
         draw()
       })
+      let justDragged = false
       const endDrag = () => {
-        if (drag?.moved) pinned = active || pinned
+        if (drag?.moved) { pinned = active || pinned; justDragged = true; setTimeout(() => (justDragged = false), 0) }
         drag = null
       }
       svg.addEventListener('pointerup', endDrag)
       svg.addEventListener('pointercancel', endDrag)
       svg.addEventListener('click', (e) => {
-        if (drag?.moved) return
+        if (drag?.moved || justDragged) return // the end of a drag is not a click on a country
         const target = e.target.closest('path, circle')
         const name = target?.__p || target?.__f?.properties.name
         if (!name) return
