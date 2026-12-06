@@ -1248,6 +1248,8 @@ document.querySelectorAll('.topbar .pill:not(.pill-icon)').forEach((pill) => {
   const cards = [...document.querySelectorAll('[data-proj]')]
   if (!cards.length) return
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  // as scroll scenes (projects.js) the scroll decides when a demo plays, so the hover and mid-screen play stay off
+  const scenes = !!document.querySelector('[data-scenes]')
   const hover = matchMedia('(hover: hover)').matches
   const stops = []
   const starts = []
@@ -1264,7 +1266,7 @@ document.querySelectorAll('.topbar .pill:not(.pill-icon)').forEach((pill) => {
     clearTimeout(settle)
     settle = setTimeout(() => {
       scrolling = false
-      if (!hover || px < 0) return
+      if (scenes || !hover || px < 0) return
       const under = document.elementFromPoint(px, py)?.closest('[data-proj]')
       const k = cards.indexOf(under)
       if (k >= 0) starts[k]()
@@ -1323,7 +1325,9 @@ document.querySelectorAll('.topbar .pill:not(.pill-icon)').forEach((pill) => {
     stops[k] = stop
     starts[k] = start
     frame.addEventListener('load', () => (live ? set(0, true) : set(rest, false)))
-    if (hover) {
+    if (scenes) {
+      // nothing: projects.js drives play and rest
+    } else if (hover) {
       // play the moment the pointer is on the card; moving the mouse counts even mid-scroll
       card.addEventListener('pointerenter', () => !scrolling && start())
       card.addEventListener('pointermove', () => start())
@@ -1344,7 +1348,7 @@ document.querySelectorAll('.topbar .pill:not(.pill-icon)').forEach((pill) => {
     }
   })
   // the cards rise in as they scroll into view
-  if (!still) {
+  if (!still && !scenes) {
     const io = new IntersectionObserver(
       (es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('is-in'), io.unobserve(e.target))),
       { threshold: 0.15 },
@@ -1616,7 +1620,7 @@ document.querySelectorAll('.ledger-row').forEach((row) =>
   const CENTRE = { Netherlands: [5.3, 52.2], India: [78.9, 21.5], France: [2.5, 46.5], Argentina: [-64, -34.5], 'United Kingdom': [-2.5, 54], Chile: [-71, -33] }
   const places = buttons.map((b) => b.dataset.place)
 
-  fetch('data/countries-110m.json')
+  fetch('data/countries-50m.json')
     .then((r) => r.json())
     .then((topo) => {
       const feats = topojson.feature(topo, topo.objects.countries).features.filter((f) => f.properties.name !== 'Antarctica')
@@ -1667,10 +1671,11 @@ document.querySelectorAll('.ledger-row').forEach((row) =>
       let rotTo = REST.slice()
       let active = null
       let raf = 0
+      const CLIP_FLAT = 0.5 // above this the map is flat enough that the date-line cut is clean
       function draw() {
         mutate(t)
         // globe radius 150; the flat map fills the width
-        proj.scale(GLOBE + (W / (2 * Math.PI) - GLOBE) * t).translate([W / 2, frameH(t) / 2 + t * (14 * Math.PI / 180) * (W / (2 * Math.PI))]).rotate(rot).clipAngle(t < 0.98 ? 90 + 89 * t : null).precision(0.5)
+        proj.scale(GLOBE + (W / (2 * Math.PI) - GLOBE) * t).translate([W / 2, frameH(t) / 2 + t * (14 * Math.PI / 180) * (W / (2 * Math.PI))]).rotate(rot).clipAngle(t < CLIP_FLAT ? 90 + 89 * t : null).precision(0.5)
         if (phone) svg.setAttribute('viewBox', `0 0 ${W} ${frameH(t).toFixed(1)}`)
         sphere.setAttribute('d', path({ type: 'Sphere' }))
         shapes.forEach((n) => {

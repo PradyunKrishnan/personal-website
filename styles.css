@@ -2092,7 +2092,8 @@ html[data-frames="Neutral"] .proj-cover, html[data-frames="Neutral"] .work-demo 
 
 /* places: the map starts as the whole screen, then shrinks to the right, folds into a globe, and the list arrives */
 @media (min-width: 760px) {
-  html.full-atlas .atlas-map { transform-origin: 0 0; will-change: transform; background: none; position: relative; top: 0; }
+  html.full-atlas .atlas-map { transform-origin: 0 0; background: none; position: relative; top: 0; }
+  html.full-atlas .atlas-map svg { shape-rendering: geometricPrecision; }
   html.full-atlas .atlas { height: calc(100vh - 74px); overflow: hidden; }
   html.full-atlas .atlas-sphere { transition: none; }
   html.full-atlas .atlas-caption { min-height: 2.2rem; }
@@ -2192,4 +2193,47 @@ html.full-atlas .atlas-caption span { font-size: 15px; }
   #film .strip { margin: 0 0 .75rem; padding: 2.125rem .625rem; gap: .375rem; }
   #film .roll { margin-top: 2rem; }
   #film .roll-head { flex-wrap: wrap; row-gap: .75rem; }
+}
+
+/* ── Projects as scroll scenes (2026-12) ── */
+/* Each project in normal page flow: name and tagline top left, then its gradient frame (16:10, phones 4:3) holding a
+   Mac window (title bar, three dots, lowercase name) with the live demo, then the label and "View project".
+   projects.js adds .is-scene: each frame then starts with the window oversized and blurred inside it and the name
+   huge and white over it, and the first time the frame is well in view it settles once into the end state.
+   Without projects.js, or with reduced motion, the end state is all there is. */
+#projects[data-scenes] .proj-grid { display: block; max-width: none; margin: 0; }
+#projects[data-scenes] .proj { margin: 0 !important; opacity: 1 !important; transform: none !important; }
+#projects[data-scenes] .proj + .proj { margin-top: clamp(80px, 10vw, 136px) !important; }
+#projects[data-scenes] .proj-stage {
+  --ne: clamp(30px, 3.4vw, 46px); --te: 17px; --r: 20px; --bar: 30px;
+  /* the heading above and the frame fit in one screen together */
+  width: min(1120px, 100%, calc((100svh - 52px - var(--ne) * 1.05 - var(--te) * 1.35 - 120px) * 1.6)); margin: 0 auto;
+}
+#projects[data-scenes] .proj-top { position: relative; z-index: 3; align-items: flex-start; gap: 6px; margin-bottom: 20px; pointer-events: none; }
+#projects[data-scenes] .proj-name, #projects[data-scenes] .proj-desc { transform-origin: 0 0; pointer-events: auto; }
+#projects[data-scenes] .proj-name { font-size: var(--ne); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; color: var(--foreground); white-space: nowrap; }
+#projects[data-scenes] .proj-desc { font-size: var(--te); line-height: 1.35; max-width: none; }
+#projects[data-scenes] .proj-cover { aspect-ratio: 16 / 10 !important; border-radius: var(--r); overflow: hidden; contain: paint; filter: none !important; cursor: pointer; }
+#projects[data-scenes] .proj-cover::after { display: none; }
+#projects[data-scenes] .proj-win { left: 6%; right: 6%; top: 8%; bottom: 8%; border-radius: 12px; transform-origin: 50% 50%; transition: none !important;
+  box-shadow: 0 24px 60px -18px rgb(10 14 40 / .4), 0 2px 8px rgb(10 14 40 / .12); }
+#projects[data-scenes] .proj.is-live .proj-win { transform: none; }
+/* the Mac title bar: three muted dots and the project's name in the middle */
+#projects[data-scenes] .proj-bar { position: absolute; left: 0; right: 0; top: 0; height: var(--bar); display: flex; align-items: center; gap: 7px; padding: 0 12px; box-sizing: border-box; background: #f4f4f6; border-bottom: 1px solid #e6e6ea; z-index: 1; }
+#projects[data-scenes] .proj-bar i { width: 10px; height: 10px; border-radius: 50%; background: #ec6a5e; }
+#projects[data-scenes] .proj-bar i:nth-child(2) { background: #f1bd4f; }
+#projects[data-scenes] .proj-bar i:nth-child(3) { background: #62c454; }
+#projects[data-scenes] .proj-bar b { position: absolute; left: 50%; transform: translateX(-50%); font: 500 12px/1 var(--font-sans); letter-spacing: -0.005em; color: var(--foreground); white-space: nowrap; }
+#projects[data-scenes] .proj-win iframe { top: var(--bar); height: calc((100% - var(--bar)) / var(--s, 1)); }
+#projects[data-scenes] .proj-foot { margin-top: 14px; }
+#projects.is-scene .proj-name, #projects.is-scene .proj-desc, #projects.is-scene .proj-win { will-change: transform; }
+
+@media (max-width: 759px) {
+  #projects[data-scenes] .proj-stage { --ne: 28px; --te: 15px; --r: 16px; --bar: 22px; width: auto; margin: 0 calc(16px - var(--gutter, 24px)); }
+  #projects[data-scenes] .proj-cover { aspect-ratio: 4 / 3 !important; }
+  #projects[data-scenes] .proj-win { left: 4%; right: 4%; top: 6%; bottom: 6%; border-radius: 9px; }
+  #projects[data-scenes] .proj-bar { gap: 5px; padding: 0 8px; }
+  #projects[data-scenes] .proj-bar i { width: 7px; height: 7px; }
+  #projects[data-scenes] .proj-bar b { font-size: 10px; }
+  #projects[data-scenes] .proj + .proj { margin-top: 72px !important; }
 }

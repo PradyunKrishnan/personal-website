@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stance demo</title><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:#16171a;-webkit-font-smoothing:antialiased}
+*{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif!important}
+body{padding:14px}
+html *{font-style:normal !important}
+button,input{font:inherit;color:inherit}
+button{min-height:32px;padding:0 14px;border:1px solid #e5e5ea;border-radius:999px;background:#fff;cursor:pointer}
+:focus-visible{outline:2px solid #2f6fed;outline-offset:2px}
+</style><script>if(new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embed')</script>
+<style>
+/* embed: shown inside a project tile on the home page. No player controls; the demo fills the frame */
+html.embed,html.embed body{height:100%;background:transparent}
+html.embed body{padding:0}
+html.embed .ctrl{display:none}
+html.embed .how,html.embed .how-panel{display:none!important}
+html.embed #st{height:100%;display:flex;flex-direction:column;border:0;border-radius:0}
+html.embed #stage{flex:1;height:auto;min-height:0}
+</style>
+<style>
+/* control bar: one quiet toolbar under the demo, Apple-style */
+.ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding:8px 8px 8px 16px;border-radius:14px;background:#f5f5f7;font-size:14px;letter-spacing:-.01em;color:#1d1d1f}
+.ctrl>span{font-size:13px;font-weight:500;color:#6e6e73;white-space:nowrap}
+.ctrl button{min-height:36px;padding:0 18px;border-radius:999px;border:0;background:#fff;color:#1d1d1f;font-size:14px;font-weight:500;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);cursor:pointer;transition:background .2s,transform .1s}
+.ctrl button:active{transform:scale(.97)}
+.ctrl button#play{background:#1d1d1f;color:#fff;box-shadow:none;min-width:84px}
+.ctrl button#play:hover{background:#3a3a3c}
+.ctrl input[type=range]{-webkit-appearance:none;appearance:none;height:28px;background:transparent;cursor:pointer;--p:0%}
+.ctrl input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,#1d1d1f var(--p),#d2d2d7 var(--p))}
+.ctrl input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#d2d2d7}
+.ctrl input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:#1d1d1f}
+.ctrl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.2)}
+.ctrl input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.2)}
+.ctrl input[type=range]:focus-visible{outline:2px solid #0071e3;outline-offset:2px;border-radius:6px}
+@media (max-width:520px){.ctrl{padding:8px 10px}.ctrl input[type=range]{flex-basis:100%!important;order:3}}
+</style>
+<script>
+addEventListener('DOMContentLoaded',()=>{if(document.documentElement.classList.contains('embed'))return;const r=[...document.querySelectorAll('.ctrl input[type=range]')];const up=()=>r.forEach(x=>x.style.setProperty('--p',(x.value-x.min)/(x.max-x.min)*100+'%'));setInterval(up,80);up()});
+</script>
+</head><body>
+<style>
+#st{--ink:#16171a;--sub:#6e6e73;--faint:#aeaeb2;--line:#e5e5ea;--soft:#f5f5f7;--acc:oklch(0.4 0.2 264);--accbg:oklch(0.96 0.025 264);
+ --hi:#c4473a;--me:#d0812f;--lo:#3f8f5a;--na:#aeaeb2;--P:#1f7a80;--S:#d0812f;--M:#c9a23a;--U:#c7c7cc;
+ position:relative;background:#fff;color:var(--ink);border-radius:12px;border:.5px solid #ddd;overflow:hidden;font-size:13px}
+.hd{display:flex;align-items:center;gap:8px;padding:12px 14px 4px}
+.word{font-size:18px;font-weight:600;letter-spacing:-.02em}
+.tag{font-size:12px;color:var(--sub);margin-left:6px;padding-left:10px;border-left:1px solid var(--line);white-space:nowrap}
+.asof{margin-left:auto;font-size:12px;color:var(--sub);white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 3px;border-radius:999px;background:var(--soft);font-size:12px;color:var(--sub);white-space:nowrap}
+.ini{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;font-size:9px;font-weight:600;letter-spacing:.02em}
+.tabsw{border-bottom:1px solid var(--line);padding:0 14px}
+.tabs{position:relative;display:flex;gap:22px}
+.tabs button{height:38px;min-height:0;padding:0;border:0;border-radius:0;background:none;font-size:14px;color:var(--sub);cursor:pointer;transition:color .2s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);font-weight:600}
+.ind{position:absolute;bottom:-1px;left:0;height:2px;background:var(--ink);border-radius:2px;transition:transform .32s cubic-bezier(.2,.8,.2,1),width .32s cubic-bezier(.2,.8,.2,1)}
+#stage{position:relative;height:404px;overflow:hidden}
+.scene{position:absolute;inset:12px 14px;transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+html:not(.embed) .scene{bottom:50px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.bar b{font-weight:600}
+.cnt{color:var(--sub);transition:color .3s}
+.cnt.flash{color:var(--acc)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 11px;font-size:11px;color:var(--sub)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.rd{width:8px;height:8px;border-radius:50%;flex:none;background:var(--c,#fff);box-shadow:inset 0 0 0 1.5px var(--c,#c7c7cc);transition:background .3s,box-shadow .3s,transform .3s}
+.rd.pop{animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{40%{transform:scale(1.8)}}
+/* provisions */
+.pv{display:grid;grid-template-columns:200px 1fr;gap:12px;margin-top:10px;height:calc(100% - 30px)}
+.list{padding:4px;overflow:hidden}
+.it{display:flex;align-items:center;gap:8px;height:30px;padding:0 8px;border-radius:8px;font-size:12.5px;color:#3a3a3c;white-space:nowrap;overflow:hidden}
+.it .n{width:18px;color:var(--faint);font-variant-numeric:tabular-nums;font-size:11.5px}
+.it span:last-child{overflow:hidden;text-overflow:ellipsis}
+.it.sel{background:var(--accbg);color:var(--ink);font-weight:500}
+.it.sel .n{color:var(--acc)}
+.more{font-size:11px;color:var(--faint);padding:6px 8px}
+.det{padding:12px 14px;overflow:hidden;display:flex;flex-direction:column}
+.det>*{flex:none}.det>.disc{flex:1 1 auto}
+.eye{font-size:11px;color:var(--sub)}
+.ttl{font-size:17px;font-weight:600;letter-spacing:-.015em;margin-top:2px}
+.q{flex:none;margin:6px 0 0;font-size:12.5px;line-height:1.5;color:#3a3a3c;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lab{font-size:11px;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.05em}
+.risk{flex:none;display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.pills{display:flex;flex-wrap:wrap;gap:5px}
+.pill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;border:1px solid var(--line);font-size:11.5px;color:var(--sub);background:#fff;transition:background .3s,color .3s,border-color .3s}
+.pill.on{background:var(--c);border-color:var(--c);color:#fff;font-weight:500}
+.pill.on .rd{box-shadow:inset 0 0 0 1.5px #fff;background:#fff}
+.pill.nr.on{background:var(--soft);border-color:#d1d1d6;color:var(--ink)}
+.pill.nr.on .rd{background:#fff;box-shadow:inset 0 0 0 1.5px #c7c7cc}
+.disc{overflow:hidden;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;min-height:0}
+.note{display:flex;gap:8px;transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.note.hide{opacity:0;transform:translateY(6px)}
+.av{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:9.5px;font-weight:600;background:var(--soft);color:#3a3a3c}
+.note .who{font-size:12px;font-weight:600}.note .who span{font-weight:400;color:var(--sub)}
+.note .tx{font-size:12px;line-height:1.45;color:#3a3a3c;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.typing{font-size:11.5px;color:var(--sub);display:flex;align-items:center;gap:6px;transition:opacity .25s}
+.typing i{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--faint);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.25}}
+/* mosaic: hand-cut tiles */
+#s1{display:flex;flex-direction:column}
+.mh{text-align:center}
+.mh b{display:block;font-size:15px;font-weight:600;letter-spacing:-.015em}
+.mh p{margin:3px 0 0;font-size:11.5px;color:var(--sub)}
+.mh .dl{margin-top:3px;font-size:11px;color:var(--faint)}
+.mh .dl span{color:var(--acc);font-weight:500}
+.mleg{display:flex;gap:8px;margin-top:10px}
+.mleg>div{flex:1;display:flex;gap:6px;align-items:flex-start;min-width:0}
+.mleg svg{flex:none;margin-top:1px}
+.mleg b{display:block;font-size:10.5px;font-weight:600;line-height:1.25}
+.mleg span{display:block;font-size:9.5px;color:var(--sub);line-height:1.3}
+#mz{display:block;width:100%;flex:1;min-height:0;margin-top:8px}
+#mz .tl{fill:#ecebe8;transition:fill .35s}
+#mz .ln{display:none}
+#mz .lt{opacity:0;transition:opacity .3s}
+#mz g.on .tl{fill:var(--c)}
+#mz g.on .lt{opacity:1}
+/* meps */
+#hemi{display:block;width:100%;height:calc(100% - 26px);margin-top:2px}
+.grp{opacity:0;transition:opacity .45s}
+.grp.on{opacity:1}
+.lead circle.halo{opacity:0;transition:opacity .3s}
+.lead.hl circle.halo{opacity:1}
+.card{position:absolute;left:0;top:32px;transform:translateY(6px);white-space:nowrap;padding:8px 12px 8px 9px;display:flex;gap:9px;align-items:center;box-shadow:0 12px 30px -16px rgba(0,0,0,.35);opacity:0;transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.card.on{opacity:1;transform:none}
+.card .av{width:26px;height:26px;font-size:10px;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--S)}
+/* consultation */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.stat{padding:10px 12px;font-size:11.5px;color:var(--sub)}
+.stat b{display:block;font-size:22px;font-weight:600;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.drop{margin-top:8px;border:1.5px dashed #d1d1d6;border-radius:12px;background:#fafafa;padding:14px;display:flex;align-items:center;gap:12px}
+.drop .ic{width:36px;height:36px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.drop b{font-weight:600;font-size:13px}.drop div div{font-size:11.5px;color:var(--sub);margin-top:2px}
+.crow{margin-top:8px;padding:11px 14px;display:flex;align-items:center;gap:14px}
+.crow .m{flex:1;min-width:0}
+.crow .m b{font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .m span{display:block;font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{width:150px;flex:none}
+.prog .l{white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums;margin-bottom:5px}
+.track{height:5px;border-radius:3px;background:#ececf0;overflow:hidden}
+.track i{display:block;height:100%;width:72%;border-radius:3px;background:var(--acc);transition:width .25s}
+.badge{flex:none;height:22px;display:inline-flex;align-items:center;padding:0 9px;border-radius:999px;font-size:11px;background:var(--soft);color:var(--sub);transition:background .3s,color .3s}
+.badge.ok{background:#e4f1e8;color:#2d6b42}
+/* how */
+.how{position:absolute;right:12px;bottom:10px;z-index:3;min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;color:var(--ink);cursor:pointer;transition:border-color .2s}
+.how:hover{border-color:#9a9994}
+.how-panel{position:absolute;inset:56px 12px 12px;z-index:4;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;overflow:auto;box-shadow:0 18px 40px -20px rgba(0,0,0,.35);animation:howIn .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes howIn{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.how-panel p{margin:6px 0 10px;color:#3c3d40}
+.how-panel ol{margin:10px 0 0;padding-left:18px;line-height:1.55;color:#3c3d40}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px}
+.flow span{border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.flow span.t{border-color:var(--acc);color:var(--acc)}.flow i{color:#9a9994}
+.x{width:32px;height:32px;min-height:0;padding:0;border:0;border-radius:50%;background:var(--soft);font-size:18px;cursor:pointer}
+@media (pointer:coarse){.tabs button{height:44px}.how{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.ind,.scene,.how-panel,.note,.grp,.card,#mz .tl,#mz .lt{transition:none;animation:none}}
+/* narrow frames */
+@media (max-width:600px){.tag{display:none}}
+@media (max-width:520px){html:not(.embed) body{padding:6px}.tabs{gap:14px}.tabs button{font-size:13px}.pv{grid-template-columns:58px 1fr;gap:8px}.it{padding:0 4px;gap:6px;justify-content:center;font-size:12px}.it .n{width:16px}.it span:last-child,.more{display:none}.risk{flex-direction:column;align-items:flex-start;gap:6px}.mleg{gap:6px 12px;flex-wrap:wrap;justify-content:center}.mleg>div{flex:none;align-items:center}.mleg span{display:none}.mleg b{font-size:10.5px}#mz .lw{display:none}#mz .ln{display:inline}.mh p{font-size:10.5px}.pills{gap:4px}.pill{height:22px;padding:0 7px;font-size:11px}.pill .rd{display:none}.eye{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.prog{width:108px}.prog .l{font-size:11.5px}.note .tx{-webkit-line-clamp:1}#s2{display:flex;flex-direction:column}#hemi{flex:1;height:auto;min-height:0}.card{position:static;align-self:flex-start;margin-top:8px;transform:none!important;box-shadow:none}.badge{display:none}.stat b{font-size:19px}.legend{gap:3px 8px;font-size:10.5px}}
+</style>
+<div id="st">
+ <div class="hd">
+  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6" fill="none" stroke="#16171a" stroke-width="1.6"/><path d="M10 2.4a7.6 7.6 0 0 1 0 15.2z" fill="oklch(0.4 0.2 264)"/></svg>
+  <span class="word">stance</span>
+  <span class="tag">Work out where you stand on new EU law</span>
+  <span class="asof">As of 6 Dec 2026</span>
+  <span class="chip"><span class="ini">AV</span>· Owner</span>
+ </div>
+ <div class="tabsw">
+  <div class="tabs" role="tablist" aria-label="View" id="tabs">
+   <button role="tab" aria-selected="true" data-s="0">Provisions</button><button role="tab" aria-selected="false" data-s="1" tabindex="-1">Mosaic</button><button role="tab" aria-selected="false" data-s="2" tabindex="-1">MEPs</button><button role="tab" aria-selected="false" data-s="3" tabindex="-1">Consultation</button>
+   <span class="ind" id="ind"></span>
+  </div>
+ </div>
+ <div id="stage">
+  <div class="scene" id="s0" role="tabpanel">
+   <div class="bar"><div><b>AI Act</b> <span class="cnt" id="cnt">· 3 of 16 rated · 4 notes</span></div><div class="legend" id="rleg"></div></div>
+   <div class="pv">
+    <div class="panel list" id="list"></div>
+    <div class="panel det">
+     <div class="eye">Article 5 · Chapter II · Applies since 2 Feb 2025</div>
+     <div class="ttl">Prohibited practices</div>
+     <p class="q">AI systems that manipulate people with techniques beyond their awareness, exploit a person's age or situation, or score people on their social behaviour may not be placed on the market or used.</p>
+     <div class="risk"><span class="lab">Risk</span><div class="pills" id="pills"></div></div>
+     <div class="disc">
+      <div class="lab">Discussion <span id="dn" style="color:var(--faint)">1</span></div>
+      <div class="note"><div class="av">MR</div><div><div class="who">Mara R. <span>· Policy · 2 Dec</span></div><div class="tx">Run every product feature against the list before launch.</div></div></div>
+      <div class="note hide" id="newnote"><div class="av" style="background:var(--accbg);color:var(--acc)">JS</div><div><div class="who">Jonas S. <span>· Legal · now</span></div><div class="tx">The nudge in our onboarding flow could fall under this. I'd rate it High.</div></div></div>
+      <div class="typing" id="typing" style="opacity:0"><i></i><i></i><i></i>Jonas is writing a note</div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="scene" id="s1" role="tabpanel">
+   <div class="mh"><b>A mosaic of how the new act meets existing law</b><p>Rows are areas of the new act, columns are laws already in force. A tile marks where they meet; its colour says how.</p><div class="dl">6 Dec 2026 · <span>Open the document →</span></div></div>
+   <div class="mleg" id="mleg"></div>
+   <svg id="mz" viewBox="0 0 680 218" role="img" aria-label="Grid of 7 areas of the new act against 11 existing laws"></svg>
+  </div>
+  <div class="scene" id="s2" role="tabpanel">
+   <div class="bar"><div><b>38 MEPs</b> <span class="cnt">· 124 positions</span></div><div class="legend" id="sleg"></div></div>
+   <svg id="hemi" viewBox="0 0 520 248" role="img" aria-label="Hemicycle of 42 fictional MEPs grouped by political group and coloured by stance"></svg>
+   <div class="panel card" id="card"><div class="av">KB</div><div><div style="font-weight:600;font-size:12.5px">K. Brennvik <span style="font-weight:400;color:var(--sub)">· EPP</span></div><div style="font-size:12px;color:#3a3a3c;display:flex;align-items:center;gap:5px;margin-top:1px"><span class="rd" style="--c:var(--S)"></span>Lead negotiator · Simplification</div></div></div>
+  </div>
+  <div class="scene" id="s3" role="tabpanel">
+   <div class="bar"><div><b>Consultation</b> <span class="cnt">· answer from what the team already decided</span></div></div>
+   <div class="stats">
+    <div class="panel stat"><b>2</b>Open consultations</div><div class="panel stat"><b>12 days</b>Until the next closes</div><div class="panel stat"><b id="ans">18</b>Questions answered</div>
+   </div>
+   <div class="drop"><div class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="oklch(0.4 0.2 264)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5v8M5.8 7.4 9 10.6l3.2-3.2"/><path d="M2.5 11.5v2.2c0 .9.7 1.6 1.6 1.6h9.8c.9 0 1.6-.7 1.6-1.6v-2.2"/></svg></div><div><b>Drop the consultation form here</b><div>PDF or Word. Each question is matched to the provisions it asks about.</div></div></div>
+   <div class="panel crow"><div class="m"><b>AI Act: guidelines consultation</b><span>Commission · 25 questions · closes 18 Dec 2026</span></div><div class="prog"><div class="l" id="cl">18 of 25 answered</div><div class="track"><i id="cb"></i></div></div><span class="badge" id="badge">In progress</span></div>
+  </div>
+ </div>
+ <button class="how" id="howBtn" aria-expanded="false" aria-controls="how">How does this work?</button>
+ <div class="how-panel" id="how" role="dialog" aria-label="How Stance works" hidden>
+  <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">How does this work?</b><button class="x" id="howX" aria-label="Close">×</button></div>
+  <p>Once a new EU law is being tracked, Stance is where the team works out its position on it, article by article. All names and data in this demo are invented.</p>
+  <div class="flow"><span>Tracked law</span><i>→</i><span>Provisions</span><i>→</i><span>Risk and notes</span></div>
+  <div class="flow" style="margin-top:6px"><span>Risk and notes</span><i>→</i><span class="t">Mosaic</span><span class="t">MEPs</span><span class="t">Consultation</span></div>
+  <ol>
+   <li>The law is split into its articles. Each one gets a risk rating and a discussion thread, so the team's view is written down in one place.</li>
+   <li>The mosaic maps every part of the new law against the laws already in force: what it replaces, extends, or simply sits beside.</li>
+   <li>Public statements by MEPs are tagged to the articles they talk about, so you can see who will push for stronger protection and who for simplification.</li>
+   <li>When a consultation opens, you drop in the form. Each question is matched to the articles it touches and drafted from the team's ratings and notes, then a lawyer reviews every answer.</li>
+  </ol>
+ </div>
+</div>
+<div class="ctrl">
+ <span>Progress</span>
+ <input type="range" id="t" min="0" max="100" value="0" step="1" style="flex:1;min-width:160px" aria-label="Demo position">
+ <button id="play">Play</button>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const R={H:['High','var(--hi)'],M:['Medium','var(--me)'],L:['Low','var(--lo)'],A:['N/A','var(--na)'],N:['Not rated','']};
+const dot=c=>`<span class="rd"${c?` style="--c:${c}"`:''}></span>`;
+$('rleg').innerHTML=Object.values(R).map(([w,c])=>`<span>${dot(c)}${w}</span>`).join('');
+$('pills').innerHTML=Object.entries(R).map(([k,[w,c]])=>`<span class="pill${k==='N'?' nr':''}" data-k="${k}"${c?` style="--c:${c}"`:''}>${dot(c)}${w}</span>`).join('');
+const PV=[[5,'Prohibited practices','N'],[6,'High-risk classification','M'],[9,'Risk management','N'],[10,'Data governance','H'],[13,'Information for deployers','N'],[14,'Human oversight','N'],[26,'Deployer duties','L'],[50,'Chatbot transparency','N']];
+$('list').innerHTML=PV.map(([n,w,k],i)=>`<div class="it${i?'':' sel'}"><span class="rd" ${k!=='N'?`style="--c:${R[k][1]}"`:''}${i?'':' id="d10"'}></span><span class="n">${n}</span><span>${w}</span></div>`).join('')+'<div class="more">+ 8 more articles</div>';
+/* mosaic */
+const K={R:['Replaces','the act takes over the old rule','#2d2f5e','#fff'],A:['Adds to','the act asks for more than the old rule','#5b74d6','#fff'],O:['Overlaps','both rule books reach the same practice','#1f3fae','#fff'],F:['Fits with','the two were written to work together','#c9d3f2','#2d2f5e'],U:['Unclear','the text does not say how they meet','#6f7584','#fff']};
+let seed=7;const rj=()=>{seed=(seed*16807)%2147483647;return (seed/2147483647-.5)*2};
+const quad=(x,y,w,h,j)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]].map(([a,b])=>`${(a+rj()*j).toFixed(1)},${(b+rj()*j*.8).toFixed(1)}`).join(' ');
+$('mleg').innerHTML=Object.entries(K).map(([k,[w,g,c,f]])=>`<div><svg width="20" height="15" viewBox="0 0 20 15"><polygon points="${quad(1.5,1.5,17,12,1.2)}" fill="${c}"/><text x="10" y="10.6" text-anchor="middle" font-size="8.5" font-weight="600" fill="${f}">${k}</text></svg><div><b>${w}</b><span>${g}</span></div></div>`).join('');
+const COLS=['GDPR','DSA','PLD','CDSM','NIS2','CRA','Data Act','GPSR','MDR','DMA','RED'];
+const ROWS=[['Prohibited practices', 'manipulation, scoring', 'OO.....A.OU', 'Prohibited'], ['High-risk systems', 'classification and duties', '.F.A.AF.AF.', 'High-risk'], ['Transparency', 'chatbots and deepfakes', '.O....U...A', 'Transparency'], ['General-purpose models', 'training data, copyright', 'O..A...O...', 'GPAI models'], ['Human oversight', '', 'F..R....F..', 'Oversight'], ['Data and records', 'logging, data quality', 'A...F.O....', 'Data'], ['Market surveillance', 'fines and authorities', '.O.R..F..U.', 'Enforcement']];
+$('mz').innerHTML=COLS.map((c,i)=>`<text x="${239+i*42}" y="11" text-anchor="middle" font-size="8" font-weight="600" letter-spacing=".5" fill="#8e8e93">${c.toUpperCase()}</text>`).join('')+ROWS.map(([a,b,s,sh],r)=>{const y=22+r*28,n=s.replace(/\./g,'').length;
+ return `<g><title>${a}${b?': '+b:''}</title><g class="lw"><text x="0" y="${y+12.5}" font-size="11.5" fill="#16171a">${a}</text><text x="0" y="${y+23.5}" font-size="8.5" fill="#8e8e93">${b?b+' · ':''}${n} laws</text></g><text class="ln" x="212" y="${y+18}" text-anchor="end" font-size="12" fill="#16171a">${sh}</text></g>`+[...s].map((k,ci)=>{const x=221+ci*42,pts=quad(x,y+3,36,22,2.6);
+  return k==='.'?`<polygon class="tl" points="${pts}"/>`:`<g data-r="${r}" style="--c:${K[k][2]}"><title>${a} / ${COLS[ci]}: ${K[k][0]}</title><polygon class="tl" points="${pts}" style="transition-delay:${ci*40}ms"/><text class="lt" x="${x+18}" y="${y+17.8}" text-anchor="middle" font-size="10" font-weight="600" fill="${K[k][3]}" style="transition-delay:${ci*40}ms">${k}</text></g>`}).join('')}).join('');
+/* hemicycle */
+const SC={P:['Protection','var(--P)'],S:['Simplification','var(--S)'],M:['Mixed','var(--M)'],U:['No position','var(--U)']};
+$('sleg').innerHTML=Object.values(SC).map(([w,c])=>`<span><svg width="12" height="12"><circle cx="6" cy="6" r="4.4" fill="#fff" stroke="${c}" stroke-width="2.2"/></svg>${w}</span>`).join('');
+const G=[['LEFT','PPP'],['S&D','PPMPUPPM'],['GREENS','PPPP'],['RENEW','MPSUMS'],['EPP','SSMSUSSMS'],['ECR','SSUS'],['PFE','SUSS'],['ESN','UU'],['NI','US']];
+const LEADS={'S&D':['Aurell','IA','P'],'GREENS':['Delacour','TD','P'],'EPP':['Brennvik','KB','S'],'ECR':['Szandor','LS','M']};
+(function(){const cx=260,cy=232,seats=[];[[96,10],[130,14],[164,18]].forEach(([r,n],row)=>{for(let i=0;i<n;i++){const a=Math.PI*(1-(i+.5)/n);seats.push({a,r,row,x:cx+r*Math.cos(a),y:cy-r*Math.sin(a)})}});
+ seats.sort((p,q)=>q.a-p.a);const L='ABCDEFGHJKLMNOPRSTVW';let k=0,h='';
+ G.forEach(([g,st],gi)=>{const ss=seats.slice(k,k+st.length);k+=st.length;
+  const front=ss.filter(s=>s.row===0),lead=LEADS[g]&&(front[0]||ss[0]);
+  const a0=Math.max(...ss.map(s=>s.a))+.03,a1=Math.min(...ss.map(s=>s.a))-.03,AR=186,p=a=>[cx+AR*Math.cos(a),cy-AR*Math.sin(a)];const[x0,y0]=p(a0),[x1,y1]=p(a1),m=(a0+a1)/2;
+  h+=`<g class="grp" data-g="${gi}"><path d="M${x0.toFixed(1)} ${y0.toFixed(1)}A${AR} ${AR} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="#c7c7cc" stroke-width="1.5" stroke-linecap="round"/><text x="${(cx+201*Math.cos(m)).toFixed(1)}" y="${(cy-201*Math.sin(m)+3).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="600" letter-spacing=".6" fill="#8e8e93">${g}</text>`;
+  ss.forEach((s,i)=>{if(s===lead)return;const c=SC[st[i]][1],ini=L[(gi*7+i*3)%20]+L[(gi*5+i*11+3)%20];
+   h+=`<g><circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="9.5" fill="#f5f5f7" stroke="${c}" stroke-width="2.2"/><text x="${s.x.toFixed(1)}" y="${(s.y+2.8).toFixed(1)}" text-anchor="middle" font-size="7.5" fill="#3a3a3c">${ini}</text></g>`});
+  if(lead){const[nm,ini,stc]=LEADS[g],c=SC[stc][1],lx=cx+(lead.r-30)*Math.cos(lead.a),ly=cy-(lead.r-30)*Math.sin(lead.a);
+   h+=`<g class="lead" ${g==='EPP'?'id="hl"':''}><circle class="halo" cx="${lead.x.toFixed(1)}" cy="${lead.y.toFixed(1)}" r="19" fill="none" stroke="${c}" stroke-width="1.5" opacity=".5"/><circle cx="${lead.x.toFixed(1)}" cy="${lead.y.toFixed(1)}" r="13.5" fill="#fff" stroke="${c}" stroke-width="3"/><text x="${lead.x.toFixed(1)}" y="${(lead.y+3.5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#16171a">${ini}</text><text x="${lx.toFixed(1)}" y="${(ly+3).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="500" fill="#3a3a3c" stroke="#fff" stroke-width="3" paint-order="stroke">${nm}</text></g>`}
+  h+='</g>'});
+ $('hemi').innerHTML=h})();
+const mq=matchMedia('(max-width:520px)'),mzv=()=>$('mz').setAttribute('viewBox',mq.matches?'116 0 564 218':'0 0 680 218');mq.addEventListener('change',mzv);mzv();
+/* scenes and tabs */
+let sc=-1;
+function moveInd(){const b=document.querySelector(`#tabs button[data-s="${sc}"]`);if(!b)return;$('ind').style.width=b.offsetWidth+'px';$('ind').style.transform=`translateX(${b.offsetLeft}px)`}
+function show(n){if(n===sc)return;sc=n;document.querySelectorAll('.scene').forEach((s,i)=>{s.style.opacity=i===n?1:0;s.style.transform=i===n?'none':`translateY(${i<n?-10:10}px)`;s.style.pointerEvents=i===n?'auto':'none';s.setAttribute('aria-hidden',String(i!==n))});
+ document.querySelectorAll('#tabs button').forEach(b=>{const on=+b.dataset.s===n;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});moveInd()}
+let last={};
+function render(t){show(t<32?0:t<55?1:t<78?2:3);
+ /* provisions: a note arrives, Article 10 is rated High */
+ $('typing').style.opacity=t>=2&&t<7?1:0;$('newnote').classList.toggle('hide',t<7);$('dn').textContent=t<7?1:2;
+ const hi=t>=14;document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('on',p.dataset.k===(hi?'H':'N')));
+ const d=t>=17,d10=$('d10');if(last.d!==d){last.d=d;d10.style.setProperty('--c',d?'var(--hi)':'');d10.classList.remove('pop');if(d){void d10.offsetWidth;d10.classList.add('pop')}}
+ const c=t>=20;if(last.c!==c){last.c=c;$('cnt').textContent=c?'· 4 of 16 rated · 5 notes':'· 3 of 16 rated · 4 notes';$('cnt').classList.toggle('flash',c&&t<30)}
+ if(t>=30)$('cnt').classList.remove('flash');
+ /* mosaic: rows fill one by one */
+ document.querySelectorAll('#mz g[data-r]').forEach(e=>e.classList.toggle('on',t>=34+2.4*e.dataset.r));
+ /* MEPs: groups come in, then one lead is picked out */
+ document.querySelectorAll('.grp').forEach(e=>e.classList.toggle('on',t>=56+1.6*e.dataset.g));
+ const h=t>=71;$('hl').classList.toggle('hl',h);$('card').classList.toggle('on',h);
+ /* consultation: answers tick up to 25 */
+ const n=t<82?18:Math.min(25,18+Math.floor((t-82)/2));$('ans').textContent=n;$('cl').textContent=`${n} of 25 answered`;$('cb').style.width=n/25*100+'%';
+ $('badge').textContent=n>=25?'Ready for review':'In progress';$('badge').classList.toggle('ok',n>=25)}
+const at=[24,52,76,100];
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{$('t').value=at[+b.dataset.s];render(+$('t').value)}));
+$('tabs').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const n=(sc+d+4)%4;$('t').value=at[n];render(at[n]);document.querySelector(`#tabs button[data-s="${n}"]`).focus()});
+$('t').addEventListener('input',()=>render(+$('t').value));
+addEventListener('resize',moveInd);document.fonts&&document.fonts.ready.then(moveInd);
+let timer=null;$('play').addEventListener('click',e=>{if(timer){clearInterval(timer);timer=null;e.target.textContent='Play';return}if(+$('t').value>=100)$('t').value=0;e.target.textContent='Pause';timer=setInterval(()=>{$('t').value=+$('t').value+1;render(+$('t').value);if(+$('t').value>=100){clearInterval(timer);timer=null;e.target.textContent='Play'}},90)});
+const howBtn=$('howBtn'),how=$('how');
+function setHow(o){how.hidden=!o;howBtn.setAttribute('aria-expanded',String(o));howBtn.textContent=o?'Back to the demo':'How does this work?';if(o)$('howX').focus();else howBtn.focus()}
+howBtn.addEventListener('click',()=>setHow(how.hidden));$('howX').addEventListener('click',()=>setHow(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!how.hidden)setHow(false)});
+render(0);
+</script>
+<script>
+addEventListener('message',e=>{if(e.origin!==location.origin)return;const p=document.getElementById('play');const d=e.data||{};
+ if(d.demo==='play'&&p&&!/pause/i.test(p.textContent))p.click();
+ if(d.demo==='seek'){const r=document.getElementById('t');if(r&&+r.value!==d.v){if(p&&/pause/i.test(p.textContent))p.click();r.value=d.v;r.dispatchEvent(new Event('input'))}}
+ if(d.demo==='pause'&&p&&/pause/i.test(p.textContent))p.click();});
+</script>
+</body></html>
