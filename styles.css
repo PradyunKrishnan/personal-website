@@ -2182,3 +2182,7 @@ html.full-atlas .atlas-caption span { font-size: 15px; }
   .opening .kai-down { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
   .opening .kai-down > p { margin: 0; text-align: right; font-size: 13px; line-height: 1.4; font-variant-numeric: tabular-nums; }
 }
+@media (max-width: 759px) {
+  /* with the clock moved to the bottom, Amsterdam and the coordinates stay top right, beside the titles */
+  .opening .kai-top > p:nth-child(3) { grid-column: 2 !important; }
+}
