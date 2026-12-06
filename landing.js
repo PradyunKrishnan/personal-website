@@ -46,6 +46,13 @@
   guess()
   setInterval(guess, 60000)
 
+  // phones: the clock sits bottom right, next to "Projects ↓", where it is easier to read
+  const when = panel.querySelector('.kai-top p:last-child'), top = panel.querySelector('.kai-top'), down = panel.querySelector('.kai-down')
+  const placeClock = (m) => (m.matches ? down.append(when) : top.append(when))
+  const phone = matchMedia('(max-width: 759px)')
+  placeClock(phone)
+  phone.addEventListener('change', placeClock)
+
   // every word turns bold and blue under the pointer (styles.css reserves the bold width)
   const split = (node) => [...node.childNodes].forEach((n) => {
     if (n.nodeType === 3) {

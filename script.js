@@ -37,7 +37,7 @@
     const swap = () => {
       root.classList.add('theme-switching')
       themes.forEach((t) => root.classList.toggle(t, t === theme && theme !== 'mono'))
-      try { localStorage.setItem('theme', theme) } catch {}
+      try { localStorage.setItem('site-theme', theme) } catch {}
       mark()
       requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switching')))
     }

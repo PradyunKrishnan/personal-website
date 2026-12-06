@@ -2176,3 +2176,9 @@ html.full-atlas .atlas-caption span { font-size: 15px; }
   #film .film-hint { display: block; margin: .35rem 0 0; padding: 0; border-radius: 0; background: none; font-size: 15px; line-height: 1.45; }
   #film .roll-title { font-size: 1.5rem; }
 }
+
+/* phones: "Projects ↓" on the left and the clock on the right share the bottom row */
+@media (max-width: 759px) {
+  .opening .kai-down { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .opening .kai-down > p { margin: 0; text-align: right; font-size: 13px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+}
