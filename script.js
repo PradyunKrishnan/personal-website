@@ -1710,7 +1710,7 @@ document.querySelectorAll('.ledger-row').forEach((row) =>
         active = p
         buttons.forEach((b) => b.classList.toggle('is-on', b.dataset.place === p))
         capName.textContent = p || ''
-        capNote.textContent = p ? NOTES[p] || (places.includes(p) ? 'Been here' : 'Not yet') : ''
+        capNote.textContent = p ? NOTES[p] || (places.includes(p) ? 'Been there' : 'Not yet') : ''
         root.classList.toggle('is-folded', !!p)
         const c = p && centre(p)
         if (c) {
@@ -1789,7 +1789,9 @@ document.querySelectorAll('.ledger-row').forEach((row) =>
       svg.addEventListener('pointercancel', endDrag)
       svg.addEventListener('click', (e) => {
         if (drag?.moved || justDragged) return // the end of a drag is not a click on a country
-        const target = e.target.closest('path, circle')
+        // the press captured the pointer on the svg, so find what is actually under it
+        const under = document.elementFromPoint(e.clientX, e.clientY)
+        const target = (under && svg.contains(under) ? under : e.target).closest('path, circle')
         const name = target?.__p || target?.__f?.properties.name
         if (!name) return
         pinned = name
