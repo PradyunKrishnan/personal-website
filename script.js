@@ -1492,120 +1492,75 @@ document.querySelectorAll('.ledger-row').forEach((row) =>
   })
 })()
 
-// § 02 Experience and education: a year rail on the left lights up the
-// active role's span of time; big names in the middle; a card beside the
-// active name. Hover, focus or scroll chooses the role. Tabs switch between
-// experience and education. Names open the organisation's site in a new tab.
-;(function timeline() {
-  const root = document.querySelector('[data-timeline]')
+// § 02 Background: each entry opens in one Mac window. The menu on the left
+// (or the arrow keys) picks the entry; the page itself never stops scrolling.
+// The window opens on the paper the first time it comes into view, so the
+// book turns in. Every card takes the FORSEE card's height. On phones the
+// cards are simply stacked, each drawn as its own small window by CSS.
+;(function background() {
+  const root = document.querySelector('[data-bgw]')
   if (!root) return
-  const section = root.closest('section')
-  const tabs = [...section.querySelectorAll('.tl-tabs [role="tab"]')]
-  const ind = section.querySelector('.tl-ind')
-  const rail = root.querySelector('.tl-rail')
-  const span = root.querySelector('.tl-span')
-  const card = root.querySelector('.tl-card')
-  const narrow = matchMedia('(max-width: 760px)')
-  const Y0 = 2022
-  const Y1 = 2027 // "now"
-  const pct = (v) => ((Math.min(Y1, Math.max(Y0, v)) - Y0) / (Y1 - Y0)) * 100
-  for (let y = Y0; y <= Y1; y++) {
-    const t = document.createElement('span')
-    t.className = 'tl-year'
-    t.textContent = y === Y1 ? 'now' : y
-    t.style.setProperty('--p', `${pct(y)}%`)
-    rail.append(t)
-  }
-  let list = root.querySelector('.tl-list:not([hidden])')
-  let active = null
+  const body = root.querySelector('.bgw-body')
+  const title = root.querySelector('.bgw-title')
+  const pages = [...root.querySelectorAll('.bgw-page')]
+  const items = [...root.querySelectorAll('.bgw-mi')]
+  const groups = [...root.querySelectorAll('.bgw-mbar [data-g]')]
+  const groupOf = (k) => root.querySelector(`.bgw-page[data-k="${k}"]`).dataset.title.split(' / ')[1]
+  const phone = matchMedia('(max-width: 760px)')
+  let cur = -1
 
-  function select(row) {
-    if (!row || row === active) return
-    active = row
-    list.querySelectorAll('.tl-row').forEach((r) => r.classList.toggle('is-on', r === row))
-    const a = pct(+row.dataset.start)
-    const b = pct(+row.dataset.end)
-    span.style.setProperty('--a', `${a}%`)
-    span.style.setProperty('--b', `${Math.max(b - a, 2)}%`)
-    card.innerHTML = ''
-    const inner = document.createElement('div')
-    inner.className = 'tl-card-inner'
-    const role = Object.assign(document.createElement('p'), { className: 'tl-role', textContent: row.dataset.role })
-    const meta = Object.assign(document.createElement('p'), { className: 'tl-meta', textContent: row.dataset.meta })
-    const line = Object.assign(document.createElement('p'), { className: 'tl-desc', textContent: row.dataset.line })
-    inner.append(role, meta, line)
-    card.append(inner)
-    if (narrow.matches) row.append(card)
-    else {
-      root.querySelector('.tl-lists').append(card)
-      card.style.top = `${row.offsetTop}px`
-    }
+  const set = (i) => {
+    if (i === cur || i < 0) return
+    cur = i
+    const page = pages[i], k = page.dataset.k, g = groupOf(k)
+    pages.forEach((p) => p.classList.toggle('is-on', p === page))
+    items.forEach((b) => { const on = b.dataset.k === k; b.classList.toggle('is-on', on); on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current') })
+    groups.forEach((b) => b.classList.toggle('is-on', b.dataset.g === g))
+    // phones have room for the entry's name only
+    title.textContent = phone.matches ? page.dataset.name : page.dataset.title
   }
 
-  function wire(l) {
-    l.querySelectorAll('.tl-row').forEach((row) => {
-      row.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && select(row))
-      row.querySelector('.tl-name').addEventListener('focus', () => select(row))
-      // a click or tap opens the details for that role
-      row.querySelector('.tl-name').addEventListener('click', () => select(row))
-    })
+  // every card is as tall as the FORSEE one, with its text centred
+  const fit = () => {
+    if (phone.matches) return body.style.removeProperty('--h')
+    body.style.removeProperty('--h')
+    body.style.setProperty('--h', root.querySelector('.bgw-page[data-k="forsee"]').offsetHeight + 'px')
   }
-  root.querySelectorAll('.tl-list').forEach(wire)
+  fit()
+  addEventListener('resize', fit)
+  ;(document.fonts?.ready || Promise.resolve()).then(fit)
 
-  // scrolling picks the name that has reached the upper part of the screen
-  let ticking = false
-  addEventListener('scroll', () => {
-    if (ticking) return
-    ticking = true
-    requestAnimationFrame(() => {
-      ticking = false
-      const rect = root.getBoundingClientRect()
-      if (rect.bottom < 0 || rect.top > innerHeight) return
-      const line = innerHeight * 0.42
-      let pick = null
-      list.querySelectorAll('.tl-row').forEach((r) => {
-        if (r.getBoundingClientRect().top <= line) pick = r
-      })
-      if (pick) select(pick)
-    })
-  }, { passive: true })
+  // on a phone the card sits under the menu, so a tap brings it into view
+  const win = root.querySelector('.bgw-win')
+  const reveal = () => {
+    if (!phone.matches || win.getBoundingClientRect().top < innerHeight * 0.55) return
+    const y = win.getBoundingClientRect().top + scrollY - 80
+    window.__lenis ? window.__lenis.scrollTo(y) : scrollTo({ top: y, behavior: 'smooth' })
+  }
+  items.forEach((b) => b.addEventListener('click', () => { set(pages.findIndex((p) => p.dataset.k === b.dataset.k)); reveal() }))
+  groups.forEach((b) => b.addEventListener('click', () => set(pages.findIndex((p) => groupOf(p.dataset.k) === b.dataset.g))))
 
-  function moveInd() {
-    const t = tabs.find((x) => x.getAttribute('aria-selected') === 'true')
-    ind.style.width = `${t.offsetWidth}px`
-    ind.style.transform = `translateX(${t.offsetLeft}px)`
-  }
-  function choose(tab) {
-    tabs.forEach((t) => {
-      const on = t === tab
-      t.setAttribute('aria-selected', String(on))
-      t.tabIndex = on ? 0 : -1
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on
-    })
-    list = document.getElementById(tab.getAttribute('aria-controls'))
-    active = null
-    moveInd()
-    select(list.querySelector('.tl-row'))
-    window.ScrollTrigger?.refresh()
-  }
-  tabs.forEach((t) => t.addEventListener('click', () => choose(t)))
-  section.querySelector('.tl-tabs').addEventListener('keydown', (e) => {
-    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
-    if (!d) return
+  // left and right step through the cards while the section is on screen
+  document.addEventListener('keydown', (e) => {
+    if (cur < 0 || phone.matches || !/^Arrow(Left|Right)$/.test(e.key) || e.metaKey || e.altKey || e.ctrlKey) return
+    if (document.querySelector('html.demo-big') || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return
+    if (document.querySelector('.film-viewer:not([hidden]), [role="dialog"]:not([hidden])')) return
+    const r = root.getBoundingClientRect()
+    if (r.bottom < innerHeight * 0.2 || r.top > innerHeight * 0.8) return
     e.preventDefault()
-    const i = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true')
-    const next = tabs[(i + d + tabs.length) % tabs.length]
-    choose(next)
-    next.focus()
+    set((cur + (e.key === 'ArrowRight' ? 1 : pages.length - 1)) % pages.length)
   })
-  addEventListener('resize', () => {
-    moveInd()
-    const r = active
-    active = null
-    select(r)
-  })
-  ;(document.fonts?.ready || Promise.resolve()).then(moveInd)
-  select(list.querySelector('.tl-row'))
+
+  // shut until it first comes into view, then open on the paper
+  const start = pages.findIndex((p) => p.dataset.k === 'ec')
+  if (phone.matches || !('IntersectionObserver' in window)) return set(start)
+  root.classList.add('is-shut')
+  new IntersectionObserver((es, io) => {
+    if (!es[0].isIntersecting) return
+    io.disconnect()
+    root.classList.remove('is-shut')
+    set(start)
+  }, { threshold: 0.4 }).observe(root)
 })()
 
 // § 05 Places: the Atlas. A flat map of the places I've been; hover (or tap)
