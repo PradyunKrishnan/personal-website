@@ -2226,7 +2226,8 @@ html.full-atlas .atlas-caption span { font-size: 15px; }
 #projects[data-scenes] .proj-bar b { position: absolute; left: 50%; transform: translateX(-50%); font: 500 12px/1 var(--font-sans); letter-spacing: -0.005em; color: var(--foreground); white-space: nowrap; }
 #projects[data-scenes] .proj-win iframe { top: var(--bar); height: calc((100% - var(--bar)) / var(--s, 1)); }
 #projects[data-scenes] .proj-foot { margin-top: 14px; }
-#projects.is-scene .proj-name, #projects.is-scene .proj-desc, #projects.is-scene .proj-win { will-change: transform; }
+/* only the window gets its own layer: a layer on the enlarged name would be drawn small and stretched, which blurs it */
+#projects.is-scene .proj-win { will-change: transform; }
 
 @media (max-width: 759px) {
   #projects[data-scenes] .proj-stage { --ne: 28px; --te: 15px; --r: 16px; --bar: 22px; width: auto; margin: 0 calc(16px - var(--gutter, 24px)); }
@@ -2248,4 +2249,28 @@ html.full-atlas .atlas-caption span { font-size: 15px; }
 @media (max-width: 759px) {
   .work-demo { margin-left: -8px; margin-right: -8px; padding: 8px; border-radius: 18px; }
   .work-demo iframe { border-radius: 11px; }
+}
+
+
+/* ── Project pages: the demo in a Mac window, with a green button that enlarges it ── */
+.work-demo .mac { position: relative; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 30px 70px -30px rgb(0 0 0 / .45); }
+.work-demo .mac iframe { border-radius: 0; box-shadow: none; height: min(780px, 80vh); }
+.mac-bar { position: relative; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; background: #f4f4f6; border-bottom: 1px solid #e6e6ea; }
+.mac-bar b { position: absolute; left: 50%; transform: translateX(-50%); font: 500 13px/1 var(--font-sans); color: var(--foreground); }
+.mac-dot { width: 12px; height: 12px; padding: 0; border: 0; border-radius: 50%; background: #ec6a5e; }
+.mac-min { background: #f1bd4f; }
+.mac-zoom { background: #62c454; cursor: pointer; position: relative; }
+.mac-close { cursor: pointer; }
+.mac-dot:focus-visible { outline: 2px solid var(--kb); outline-offset: 2px; }
+/* the macOS hint: arrows appear in the green button on hover */
+.mac-zoom::after { content: ''; position: absolute; inset: 3px; opacity: 0; transition: opacity .15s; background: linear-gradient(135deg, transparent 42%, rgb(0 0 0 / .55) 42% 58%, transparent 58%); }
+.mac-bar:hover .mac-zoom::after { opacity: 1; }
+.work-demo.is-big { position: fixed; inset: 0; z-index: 400; margin: 0 !important; padding: clamp(12px, 3vw, 40px); border-radius: 0; background: var(--bg); display: flex; }
+.work-demo.is-big .mac { flex: 1; display: flex; flex-direction: column; }
+.work-demo.is-big .mac iframe { flex: 1; height: auto; }
+html.demo-big, html.demo-big body { overflow: hidden; }
+@media (max-width: 759px) {
+  .mac-bar { height: 26px; padding: 0 10px; gap: 6px; } .mac-dot { width: 9px; height: 9px; } .mac-bar b { font-size: 11px; }
+  .work-demo .mac iframe { height: min(640px, 76vh); }
+  .work-demo.is-big { padding: 8px; }
 }

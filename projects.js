@@ -39,7 +39,7 @@
   const send = (s, msg) => { try { s.frame.contentWindow.postMessage(msg, location.origin) } catch {} }
   // after the reveal: play while the frame is on screen, pause while it is away
   const sync = (s) => {
-    if (!s.done || !s.loaded) return
+    if (!s.done || !s.loaded || s.manual) return
     const want = s.seen >= 0.25
     if (want === s.playing) return
     if (want && !s.started) { s.started = true; send(s, { demo: 'seek', v: 0 }) }
@@ -54,10 +54,10 @@
   // where the name and tagline start (over the middle of the frame), relative to where they end
   const measure = (s) => {
     const { cover, name, desc } = s
-    const keep = [name.style.transform, desc.style.transform]
-    name.style.transform = desc.style.transform = ''
+    const keep = [name.style.transform, desc.style.transform, name.style.fontSize, desc.style.fontSize]
+    name.style.transform = desc.style.transform = name.style.fontSize = desc.style.fontSize = ''
     const fr = cover.getBoundingClientRect(), nr = name.getBoundingClientRect(), tr = desc.getBoundingClientRect()
-    name.style.transform = keep[0]; desc.style.transform = keep[1]
+    ;[name.style.transform, desc.style.transform, name.style.fontSize, desc.style.fontSize] = keep
     const ns = Math.max(1, Math.min((fr.width * 0.7) / nr.width, (fr.height * 0.34) / nr.height))
     const ts = Math.max(1, Math.min(1.25, (fr.width * 0.88) / tr.width))
     const gap = innerWidth < 760 ? 8 : 14
@@ -81,8 +81,12 @@
     s.win.style.opacity = e >= 1 ? '' : lerp(0.35, 1, clamp((e - 0.15) / 0.6)).toFixed(3)
     // the name and tagline: from the middle of the frame up to the top left
     const ns = lerp(m.ns, 1, q), ts = lerp(m.ts, 1, q)
-    s.name.style.transform = q >= 1 ? '' : `translate(${(m.n.dx * r).toFixed(2)}px, ${(m.n.dy * r).toFixed(2)}px) scale(${ns.toFixed(4)})`
-    s.desc.style.transform = q >= 1 ? '' : `translate(${(m.t.dx * r).toFixed(2)}px, ${(m.t.dy * r).toFixed(2)}px) scale(${ts.toFixed(4)})`
+    // the size changes through font-size, not a scale transform, so the letters are drawn sharp at every size
+    s.name.style.transform = q >= 1 ? '' : `translate(${(m.n.dx * r).toFixed(2)}px, ${(m.n.dy * r).toFixed(2)}px)`
+    // a larger name pushes the tagline down in the page flow, so take that push back out
+    s.desc.style.transform = q >= 1 ? '' : `translate(${(m.t.dx * r).toFixed(2)}px, ${(m.t.dy * r - m.nh * (ns - 1)).toFixed(2)}px)`
+    s.name.style.fontSize = q >= 1 ? '' : `calc(var(--ne) * ${ns.toFixed(4)})`
+    s.desc.style.fontSize = q >= 1 ? '' : `calc(var(--te) * ${ts.toFixed(4)})`
     // white over the frame, black once their middle has passed above its top edge
     const nmid = m.n.top + m.n.dy * r + (m.nh * ns) / 2, tmid = m.t.top + m.t.dy * r + (m.th * ts) / 2
     const nk = q >= 1 ? 1 : clamp((m.ftop - nmid) / 28 + 0.5), tk = q >= 1 ? 1 : clamp((m.ftop - tmid) / 20 + 0.5)
@@ -101,6 +105,7 @@
     const end = () => {
       s.q = 1; render(s); s.done = true
       ;[s.name, s.desc, s.win].forEach((el) => { el.style.willChange = 'auto'; el.style.transition = '' })
+      s.cover.classList.add('is-ready')
       sync(s)
     }
     if (instant) return end()

@@ -64,8 +64,29 @@ addEventListener('DOMContentLoaded',()=>{if(document.documentElement.classList.c
 .tabs span{padding:5px 10px;border-radius:999px;cursor:pointer}.tabs span.on{background:var(--coral-s)}
 .pill{border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:#fff;cursor:pointer;font:inherit;color:var(--ink)}
 .pill.c{background:var(--coral-s);border-color:#d9d4f5}
-#stage{position:relative;height:360px;overflow:hidden}
-.scene{position:absolute;inset:14px;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+#stage{position:relative;height:360px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(18,17,16,.2) transparent}
+#stage::-webkit-scrollbar{width:6px}#stage::-webkit-scrollbar-track{background:transparent}#stage::-webkit-scrollbar-thumb{background:rgba(18,17,16,.2);border-radius:3px}
+/* the current scene sits in the flow so the stage can scroll it; the others wait on top, clipped to the frame */
+.scene{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;padding:14px;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.scene.cur{position:relative;bottom:auto;overflow:visible;min-height:100%}
+html:not(.embed) .scene.cur{padding-bottom:54px}
+html.embed{overscroll-behavior:none}
+/* manual mode: the visitor drives the app */
+.tabs span:hover:not(.on){background:var(--th)}
+.pill:hover{border-color:#cfc8f3;background:#faf9fe}.pill.c:hover{background:var(--coral-s)}
+#ip .srch{display:block;width:100%;margin-top:8px;min-height:32px;padding:0 12px 0 30px;border:1px solid var(--line);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%2345413d' stroke-width='1.6'%3E%3Ccircle cx='6' cy='6' r='4.6'/%3E%3Cpath d='M9.5 9.5 13 13'/%3E%3C/svg%3E") no-repeat 11px 50%;font:inherit;color:var(--ink);outline:none}
+#ip .srch:focus{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-s)}
+html.manual #tbl tbody tr:not(.det){cursor:pointer}
+html.manual #tbl tbody tr:not(.det):not(.sel):hover td{background:#faf9fe}
+#tbl tr.sel td{background:var(--coral-s)}
+tr.det td{background:#fcfbff;white-space:normal!important;font-weight:400!important;max-width:none!important;padding:10px 12px}
+.dl{display:grid;grid-template-columns:110px 1fr;gap:5px 10px;animation:land .35s cubic-bezier(.2,.8,.2,1) both}.dl b{font-size:10.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding-top:1px}
+.empty{padding:14px 4px;color:var(--muted)}
+#renN{margin-top:8px;display:flex;gap:6px}#renN span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px}#renN span.on{border-color:var(--coral);background:var(--coral-s);color:#3f3590}
+html:not(.manual) #renN{display:none}
+#ip .act{min-height:24px;padding:0 10px;font-size:12px;border:1px solid #d9d4f5;border-radius:999px;background:#fff;color:#3f3590;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+#ip .act:hover{background:var(--coral-s);border-color:var(--coral)}
+#tbl2 td.actc{white-space:nowrap;color:inherit;font-weight:400}#tbl2 .ok{color:#2f7a45;font-weight:600;font-size:12px}
 .cert{max-width:430px;margin:6px auto 0;border:1.5px solid #c9c2b8;border-radius:4px;padding:16px 18px;background:#fff;font-family:Georgia,serif;position:relative}
 .cert .f{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;margin-top:8px;font-size:13px}
 .cert .f b{font-family:-apple-system,system-ui,sans-serif;font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
@@ -92,14 +113,17 @@ tr.due td{background:#fff6f5}tr.new td{animation:land .5s cubic-bezier(.34,1.56,
 @media (max-width:440px){
  .top{gap:8px;padding:10px 12px}.wm{font-size:17px}#askbtn{display:none}
  .tabs{padding:2px;font-size:12px}.tabs span{padding:4px 8px}
- .scene{inset:12px}
+ .scene{padding:12px}
+ .dl{grid-template-columns:78px 1fr}
+ html.manual #tbl2 th:nth-child(4),html.manual #tbl2 td:nth-child(4){display:none}
+ #tbl2 tr.due td.exp{color:var(--coral);font-weight:600}
  .stats{gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:5px 10px;border-radius:10px}.stat small{font-size:10px;letter-spacing:.04em;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}.stat div{font-size:20px}
  #s1>div:nth-child(2){display:none!important}
  th,td{padding:4px 6px;font-size:11px;line-height:1.3}td:first-child,td:last-child{white-space:nowrap}
  td:nth-child(4){max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  tr.due td:last-child{color:var(--coral);font-weight:600}
  #s2>div:first-child{font-size:15px!important}#s2>div:nth-child(2){font-size:11.5px;line-height:1.35}
- html:not(.embed) #stage{height:412px}html:not(.embed) .scene{bottom:52px}
+ html:not(.embed) #stage{height:412px}html:not(.embed) .scene.cur{padding-bottom:52px}
  @media (max-width:360px){th:nth-child(4),td:nth-child(4){display:none}}
  .cert{padding:12px 14px}.cert .f{grid-template-columns:84px 1fr}.seal{width:54px;height:54px;font-size:7.5px;right:10px;top:10px}.cert>div:nth-child(3){padding-right:52px;font-size:17px!important}
 }
@@ -122,11 +146,13 @@ tr.due td{background:#fff6f5}tr.new td{animation:land .5s cubic-bezier(.34,1.56,
   <div class="scene" id="s1">
    <div class="stats"><div class="stat on"><small>ROWS SHOWN</small><div id="nRows">0</div></div><div class="stat"><small>TRADEMARKS</small><div id="nTm">0</div></div><div class="stat"><small>DOMAINS</small><div id="nDom">0</div></div></div>
    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px"><small style="font-size:10px;letter-spacing:.08em;color:var(--muted);font-weight:600">BY COUNTRY</small><span id="chips"></span></div>
+   <input class="srch" id="q2" type="search" placeholder="Search by mark, country or class" aria-label="Search the register" autocomplete="off">
    <div id="tbl"></div>
   </div>
   <div class="scene" id="s2">
    <div style="font-size:18px;font-weight:600">Renewals due in the next 12 months</div>
    <div style="color:var(--muted);margin-top:2px">Rows turn coral when a mark expires soon, so nobody misses a deadline.</div>
+   <div id="renN"></div>
    <div id="tbl2"></div>
   </div>
   <div class="scene" id="s3">
@@ -161,40 +187,72 @@ const $=id=>document.getElementById(id);
 const R=[['LUMEN','Trademark','EU','Registered','9, 42','2027-02-14'],['LUMEN','Trademark','UK','Registered','9, 42','2027-03-02'],['LUMEN','Trademark','US','Registered','9','2031-06-11'],['LUMEN','Trademark','Brazil','Registered','42','2029-09-30'],['LUMEN AI','Trademark','India','Ready for examination','9, 42','—'],['LUMEN AI','Trademark','Switzerland','Registered','42','2026-12-20'],['ORBITA','Trademark','EU','Application under examination','35','—'],['ORBITA','Trademark','Benelux','Registration published','35','2034-01-08'],['lumen.ai','Domain','—','Active','—','2027-01-05'],['lumen-app.com','Domain','—','Active','—','2028-04-17'],['getlumen.eu','Domain','—','Active','—','2026-12-01'],['lumen.store','Domain','—','Parked','—','2027-08-22']];
 const now=new Date('2026-11-14');const due=r=>r[5]!=='—'&&(new Date(r[5])-now)/864e5<365;
 let country=null,shown=0;
-function rows(list,cls){return `<table><thead><tr><th>Asset</th><th>Type</th><th>Country</th><th>Status</th><th>Classes</th><th>Expires</th></tr></thead><tbody>${list.map((r,i)=>`<tr class="${(cls&&due(r))?'due':''} ${i>=shown-1&&cls==='fill'?'new':''}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
-function filtered(){const q=$('q').value.trim().toLowerCase();return R.filter(r=>(!country||r[2]===country)&&(!q||r.join(' ').toLowerCase().includes(q.replace('class ',''))))}
+/* manual mode: after the first touch the view follows the visitor's clicks, not the timeline */
+let manual=false,view=0,openRow=-1,renewed={},lastSc=-1;
+const NUM=['019 384 552','UK00003271904','5 882 107','920 114 336','4617202','771 309','019 902 448','1 503 877'];
+const CLS={9:'apps and software',35:'advertising and retail',42:'online services'};
+const exp=i=>renewed[i]||R[i][5],isDue=i=>!renewed[i]&&due(R[i]);
+const fmt=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+function rows(list,cls){return `<table><thead><tr><th>Asset</th><th>Type</th><th>Country</th><th>Status</th><th>Classes</th><th>Expires</th></tr></thead><tbody>${list.map((r,i)=>`<tr data-i="${R.indexOf(r)}" class="${(cls&&due(r))?'due':''} ${i>=shown-1&&cls==='fill'?'new':''}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+function detail(i){const r=R[i],tm=r[1]==='Trademark',d=r[5]!=='—'?Math.round((new Date(exp(i))-now)/864e5):null;
+ const next=renewed[i]?'Renewed, nothing to do':r[5]==='—'?'Wait for the examiner\'s report':isDue(i)?`Renew within ${d} days`:'Nothing due this year';
+ return `<tr class="det"><td colspan="7"><div class="dl"><b>${tm?'Number':'Registrar'}</b><span>${tm?NUM[i]:'Namewell (sample)'}</span><b>Owner</b><span>Lumen Labs B.V. (sample)</span><b>${tm?'Office':'Type'}</b><span>${tm?r[2]+' trade mark office':'Domain name'} · ${r[3]}</span>${tm?`<b>Classes</b><span>${r[4].split(/,\s*/).map(c=>c+' '+(CLS[c]||'')).join(', ')}</span>`:''}<b>Expires</b><span>${exp(i)==='—'?'Not registered yet':fmt(exp(i))+(d!==null?` · in ${d} days`:'')}</span><b>Next step</b><span${isDue(i)?' style="color:var(--coral);font-weight:600"':''}>${next}</span></div></td></tr>`}
+function regRows(list){if(!list.length)return '<div class="empty">No mark, country or class matches that search.</div>';return `<table><thead><tr><th>Asset</th><th>Type</th><th>Country</th><th>Status</th><th>Classes</th><th>Expires</th></tr></thead><tbody>${list.map(r=>{const i=R.indexOf(r);return `<tr data-i="${i}" tabindex="0" role="button" aria-expanded="${openRow===i}" class="${isDue(i)?'due':''} ${openRow===i?'sel':''}">${r.slice(0,5).map(c=>`<td>${c}</td>`).join('')}<td>${exp(i)}</td></tr>`+(openRow===i?detail(i):'')}).join('')}</tbody></table>`}
+function renRows(){const ids=R.map((r,i)=>i).filter(i=>due(R[i]));return `<table><thead><tr><th>Asset</th><th>Type</th><th>Country</th><th>Status</th><th>Classes</th><th>Expires</th><th></th></tr></thead><tbody>${ids.map(i=>{const r=R[i];return `<tr class="${isDue(i)?'due':''}">${r.slice(0,5).map(c=>`<td>${c}</td>`).join('')}<td class="exp">${exp(i)}</td><td class="actc">${renewed[i]?'<span class="ok">Renewed ✓</span>':`<button class="act" data-renew="${i}">Mark as renewed</button>`}</td></tr>`}).join('')}</tbody></table>`}
+function query(){return $('q').value.trim().toLowerCase()}
+function match(r,q){if(!q)return true;const m=q.match(/^(?:class\s*)?(\d{1,2})$/);if(m)return r[4].split(/,\s*/).includes(m[1]);return [r[0],r[1],r[2]].join(' ').toLowerCase().includes(q.replace(/^class\s*/,''))}
+function filtered(){const q=query();return R.filter(r=>(!country||r[2]===country)&&match(r,q))}
 function chips(){const c={};R.filter(r=>r[1]==='Trademark').forEach(r=>c[r[2]]=(c[r[2]]||0)+1);$('chips').innerHTML=Object.entries(c).map(([k,v])=>`<button class="pill ${country===k?'c':''}" data-c="${k}">${k} ${v}</button>`).join(' ')}
 function counts(list){$('nRows').textContent=list.length;$('nTm').textContent=list.filter(r=>r[1]==='Trademark').length;$('nDom').textContent=list.filter(r=>r[1]==='Domain').length}
-const QA=[['Which marks expire in the next year?',()=>{const d=R.filter(due);return `${d.length} assets: `+d.map(r=>`<b>${r[0]}</b> (${r[2]==='—'?'domain':r[2]}, ${new Date(r[5]).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})})`).join(', ')+'. Earliest is getlumen.eu on 1 Dec 2026.'}],['Is LUMEN protected in the US?',()=>'Yes. LUMEN is registered in the US for class 9 until 11 Jun 2031. Class 42 is not covered there; you may want to file.'],['What is still pending?',()=>'2 applications: LUMEN AI in India (ready for examination) and ORBITA in the EU (under examination).']];
+const QA=[['Which marks expire in the next year?',()=>{const d=R.map((r,i)=>i).filter(isDue).sort((a,b)=>new Date(R[a][5])-new Date(R[b][5]));if(!d.length)return 'Nothing. Every mark and domain due in the next year has been renewed.';return `${d.length} asset${d.length>1?'s':''}: `+d.map(i=>`<b>${R[i][0]}</b> (${R[i][2]==='—'?'domain':R[i][2]}, ${fmt(R[i][5])})`).join(', ')+`. Earliest is ${R[d[0]][0]} on ${fmt(R[d[0]][5])}.`}],['Is LUMEN protected in the US?',()=>'Yes. LUMEN is registered in the US for class 9 until 11 Jun 2031. Class 42 is not covered there; you may want to file.'],['What is still pending?',()=>'2 applications: LUMEN AI in India (ready for examination) and ORBITA in the EU (under examination).']];
 function ask(i){$('chat').innerHTML=`<div style="text-align:right"><span class="bub" style="background:var(--coral-s)">${QA[i][0]}</span></div><div><span class="bub" id="ans"></span></div>`;const a=QA[i][1]();let k=0;const el=$('ans');const iv=setInterval(()=>{k+=4;el.innerHTML=a.slice(0,k).replace(/<[^>]*$/,'');if(k>=a.length){el.innerHTML=a;clearInterval(iv)}},18)}
 $('qs').innerHTML=QA.map((q,i)=>`<button class="pill" data-q="${i}">${q[0]}</button>`).join('');
 $('qs').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)ask(+b.dataset.q)});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;country=country===b.dataset.c?null:b.dataset.c;chips();draw()});
-$('askbtn').addEventListener('click',()=>{$('t').value=92;render(92);ask(0)});
-function draw(){const list=filtered().slice(0,Math.max(shown,0));$('tbl').innerHTML=rows(list,'fill');counts(filtered().slice(0,shown));$('tbl2').innerHTML=rows(R.filter(due),'due')}
-function render(v){const t=v/100,sc=t<.25?0:t<.55?1:t<.78?2:3;
- document.querySelectorAll('.scene').forEach((s,i)=>{s.style.opacity=i===sc?1:0;s.style.transform=i===sc?'none':`translateY(${i<sc?-14:14}px)`;s.style.pointerEvents=i===sc?'auto':'none'});
+$('askbtn').addEventListener('click',()=>{if(manual){view=3;render(+$('t').value);ask(0);return}$('t').value=92;render(92);ask(0)});
+function renCount(){const ids=R.map((r,i)=>i).filter(i=>due(R[i])),left=ids.filter(isDue).length;$('renN').innerHTML=`<span class="${left?'on':''}">${left} due</span><span>${ids.length-left} renewed</span>`}
+function draw(){if(manual){const l=filtered();$('tbl').innerHTML=regRows(l);counts(l);$('tbl2').innerHTML=renRows();renCount();return}
+ const list=filtered().slice(0,Math.max(shown,0));$('tbl').innerHTML=rows(list,'fill');counts(filtered().slice(0,shown));$('tbl2').innerHTML=rows(R.filter(due),'due')}
+function enterManual(){if(manual)return;if(timer)$('play').click();const t=+$('t').value/100;view=t<.25?0:t<.55?1:t<.78?2:3;manual=true;document.documentElement.classList.add('manual');openRow=-1;
+ /* keep the register rows in place when they are all there, so the click that started manual mode still lands */
+ if(shown<R.length){shown=R.length;draw()}else{counts(filtered());$('tbl2').innerHTML=renRows();renCount();document.querySelectorAll('#tbl tbody tr').forEach(r=>{r.tabIndex=0;r.setAttribute('role','button')})}
+ render(+$('t').value)}
+function leaveManual(){if(!manual)return;manual=false;document.documentElement.classList.remove('manual');openRow=-1;renewed={};country=null;$('q').value=$('q2').value='';chips();draw()}
+function render(v){const t=manual?1:v/100,sc=manual?view:t<.25?0:t<.55?1:t<.78?2:3;
+ if(sc!==lastSc){lastSc=sc;$('stage').scrollTop=0}
+ document.querySelectorAll('.scene').forEach((s,i)=>{s.classList.toggle('cur',i===sc);s.style.opacity=i===sc?1:0;s.style.transform=i===sc?'none':`translateY(${i<sc?-14:14}px)`;s.style.pointerEvents=i===sc?'auto':'none'});
  document.querySelectorAll('[data-tab]').forEach(s=>s.classList.toggle('on',+s.dataset.tab===sc));
  const a=Math.min(1,t/.22);document.querySelectorAll('.strike').forEach(s=>{s.style.textDecoration=a>.25?'line-through':'none';s.style.textDecorationColor='#6a5acd';s.style.opacity=a>.5?.35:1});
  document.querySelectorAll('.fv').forEach((f,i)=>{const on=a>.35+i*.1;f.style.background=on?'#eeebfb':'transparent';f.style.transform=on?'translateX(4px)':'none'});
  $('seal').style.setProperty('--s',a>.85?1:0);
+ if(manual)return;
  const n=Math.round(Math.max(0,Math.min(1,(t-.25)/.25))*R.length);if(n!==shown){shown=n;draw()}
  if(sc===3&&!$('chat').innerHTML)ask(0)}
-$('q').addEventListener('input',()=>{if(shown<R.length){shown=R.length;$('t').value=50;render(50)}draw()});
-document.querySelectorAll('[data-tab]').forEach(s=>s.addEventListener('click',()=>{$('t').value=[12,50,66,92][+s.dataset.tab];render(+$('t').value)}));
-$('t').addEventListener('input',()=>render(+$('t').value));
+function onSearch(src,other){other.value=src.value;openRow=-1;if(manual){view=1;render(+$('t').value);draw();return}if(shown<R.length){shown=R.length;$('t').value=50;render(50)}draw()}
+$('q').addEventListener('input',()=>onSearch($('q'),$('q2')));$('q2').addEventListener('input',()=>onSearch($('q2'),$('q')));
+document.querySelectorAll('[data-tab]').forEach(s=>s.addEventListener('click',()=>{if(manual){view=+s.dataset.tab;render(+$('t').value);return}$('t').value=[12,50,66,92][+s.dataset.tab];render(+$('t').value)}));
+$('tbl').addEventListener('click',e=>{if(!manual)return;const r=e.target.closest('tbody tr[data-i]');if(!r)return;const i=+r.dataset.i;openRow=openRow===i?-1:i;draw()});
+$('tbl').addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('tbody tr[data-i]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();r.click();const n=$('tbl').querySelector(`tr[data-i="${r.dataset.i}"]`);if(n)n.focus()}});
+$('tbl2').addEventListener('click',e=>{const b=e.target.closest('[data-renew]');if(!b||!manual)return;const i=+b.dataset.renew,d=new Date(R[i][5]);d.setFullYear(d.getFullYear()+(R[i][1]==='Domain'?1:10));renewed[i]=d.toISOString().slice(0,10);draw()});
+$('t').addEventListener('input',()=>{leaveManual();render(+$('t').value)});
 const howBtn=$('howBtn'),how=$('how');
 function setHow(o){how.hidden=!o;howBtn.setAttribute('aria-expanded',String(o));howBtn.textContent=o?'Back to the demo':'How does this work?';if(o)$('howX').focus();else howBtn.focus()}
 howBtn.addEventListener('click',()=>setHow(how.hidden));$('howX').addEventListener('click',()=>setHow(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!how.hidden)setHow(false)});
-let timer=null;$('play').addEventListener('click',e=>{if(timer){clearInterval(timer);timer=null;e.target.textContent='Play';return}if(+$('t').value>=100)$('t').value=0;e.target.textContent='Pause';timer=setInterval(()=>{$('t').value=+$('t').value+1;render(+$('t').value);if(+$('t').value>=100){clearInterval(timer);timer=null;e.target.textContent='Play'}},90)});
+let timer=null;$('play').addEventListener('click',e=>{if(timer){clearInterval(timer);timer=null;e.target.textContent='Play';return}if(+$('t').value>=100)$('t').value=0;leaveManual();e.target.textContent='Pause';timer=setInterval(()=>{$('t').value=+$('t').value+1;render(+$('t').value);if(+$('t').value>=100){clearInterval(timer);timer=null;e.target.textContent='Play'}},90)});
+/* the first touch, scroll or key press inside the demo hands it to the visitor (the player bar below is the story's own) */
+const firstTouch=e=>{if(e.target.closest&&e.target.closest('.ctrl'))return;enterManual()};
+['pointerdown','wheel','keydown'].forEach(n=>document.addEventListener(n,firstTouch,{capture:true,passive:true}));
+/* on the home page the wheel never reaches the page behind: it scrolls the demo's own content or nothing */
+if(document.documentElement.classList.contains('embed'))document.addEventListener('wheel',e=>{const st=$('stage'),can=st.scrollHeight>st.clientHeight+1;if(st.contains(e.target)&&can)return;e.preventDefault();if(can)st.scrollTop+=e.deltaMode===1?e.deltaY*16:e.deltaY},{passive:false});
 chips();render(0);
 </script>
 
 <script>
 addEventListener('message',e=>{if(e.origin!==location.origin)return;const p=document.getElementById('play');const d=e.data||{};
  if(d.demo==='play'&&p&&!/pause/i.test(p.textContent))p.click();
- if(d.demo==='seek'){const r=document.getElementById('t');if(r&&+r.value!==d.v){if(p&&/pause/i.test(p.textContent))p.click();r.value=d.v;r.dispatchEvent(new Event('input'))}}
- if(d.demo==='pause'&&p&&/pause/i.test(p.textContent))p.click();});
+ if(d.demo==='seek'){const r=document.getElementById('t');if(typeof leaveManual==='function'&&manual){leaveManual();render(+r.value)}if(r&&+r.value!==d.v){if(p&&/pause/i.test(p.textContent))p.click();r.value=d.v;r.dispatchEvent(new Event('input'))}}
+ if(d.demo==='pause'&&p&&/pause/i.test(p.textContent))p.click();
+ if(d.demo==='manual'&&typeof enterManual==='function')enterManual();});
 </script>
 </body></html>

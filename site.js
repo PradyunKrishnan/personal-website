@@ -90,3 +90,40 @@
   if (document.readyState === 'complete') settle()
   else addEventListener('load', settle, { once: true })
 })()
+
+// Project pages: the demo sits in a Mac-style window. It plays its short story once when it comes
+// into view, then the visitor can click around in it. The green button enlarges the window to fill
+// the screen; the green button again, the red one, or Escape brings it back.
+;(() => {
+  const box = document.querySelector('.work-demo')
+  const frame = box && box.querySelector('iframe')
+  if (!frame) return
+  const name = (document.querySelector('.work-title')?.textContent || '').trim().toLowerCase()
+  // embed mode hides the demo's own Play button and progress bar
+  if (!/[?&]embed/.test(frame.getAttribute('src'))) frame.setAttribute('src', frame.getAttribute('src').replace('?', '?embed&'))
+  const win = document.createElement('div')
+  win.className = 'mac'
+  win.innerHTML = `<div class="mac-bar"><button type="button" class="mac-dot mac-close" aria-label="Shrink the demo"></button><span class="mac-dot mac-min" aria-hidden="true"></span><button type="button" class="mac-dot mac-zoom" aria-label="Enlarge the demo" aria-pressed="false"></button><b>${name}</b></div>`
+  frame.replaceWith(win)
+  win.append(frame)
+  const zoom = win.querySelector('.mac-zoom')
+  const set = (big) => {
+    box.classList.toggle('is-big', big)
+    document.documentElement.classList.toggle('demo-big', big)
+    zoom.setAttribute('aria-pressed', String(big))
+    zoom.setAttribute('aria-label', big ? 'Shrink the demo' : 'Enlarge the demo')
+  }
+  zoom.addEventListener('click', () => set(!box.classList.contains('is-big')))
+  win.querySelector('.mac-close').addEventListener('click', () => set(false))
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false) })
+  // play the story once, the first time the demo is well in view
+  const send = (msg) => { try { frame.contentWindow.postMessage(msg, location.origin) } catch {} }
+  let played = false
+  const io = new IntersectionObserver(([e]) => {
+    if (played || !e.isIntersecting) return
+    played = true
+    send({ demo: 'seek', v: 0 }); send({ demo: 'play' })
+    io.disconnect()
+  }, { threshold: 0.5 })
+  frame.addEventListener('load', () => io.observe(win))
+})()
