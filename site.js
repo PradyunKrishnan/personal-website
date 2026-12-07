@@ -107,17 +107,23 @@
   frame.replaceWith(win)
   win.append(frame)
   const zoom = win.querySelector('.mac-zoom')
+  const send = (msg) => { try { frame.contentWindow.postMessage(msg, location.origin) } catch {} }
+  let keepY = 0
   const set = (big) => {
+    if (big === box.classList.contains('is-big')) return
+    // hiding the page's overflow can reset its scroll, so put the visitor back where they were
+    if (big) keepY = scrollY
     box.classList.toggle('is-big', big)
     document.documentElement.classList.toggle('demo-big', big)
+    send({ demo: 'big', v: big })
     zoom.setAttribute('aria-pressed', String(big))
     zoom.setAttribute('aria-label', big ? 'Shrink the demo' : 'Enlarge the demo')
+    if (!big) { if (window.__lenis) window.__lenis.scrollTo(keepY, { immediate: true, force: true }); else scrollTo(0, keepY) }
   }
   zoom.addEventListener('click', () => set(!box.classList.contains('is-big')))
   win.querySelector('.mac-close').addEventListener('click', () => set(false))
   addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false) })
   // play the story once, the first time the demo is well in view
-  const send = (msg) => { try { frame.contentWindow.postMessage(msg, location.origin) } catch {} }
   let played = false
   const io = new IntersectionObserver(([e]) => {
     if (played || !e.isIntersecting) return
@@ -127,3 +133,11 @@
   }, { threshold: 0.5 })
   frame.addEventListener('load', () => io.observe(win))
 })()
+
+// a demo that is not enlarged hands the wheel back: scroll the page as if the pointer were over it
+addEventListener('message', (e) => {
+  if (e.origin !== location.origin || typeof (e.data || {}).demoWheel !== 'number') return
+  const l = window.__lenis
+  if (l && !document.documentElement.classList.contains('demo-big')) l.scrollTo(l.targetScroll + e.data.demoWheel)
+  else if (!document.documentElement.classList.contains('demo-big')) scrollBy(0, e.data.demoWheel)
+})

@@ -120,6 +120,7 @@ html.manual #s2 .tr:hover{border-color:#b9c3d0;background:#fafbfc}
  html:not(.embed) #stage{height:400px}html:not(.embed) .scene.cur{padding-bottom:54px}
  #cc .toast{position:relative;left:auto;right:auto;bottom:auto;width:auto;margin-top:8px;padding:6px 10px;font-size:11.5px}#tmsg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px!important}
 }
+html.embed:not(.big) #stage{overflow-y:hidden!important}
 </style>
 <div id="cc">
  <div class="top">
@@ -242,5 +243,12 @@ addEventListener('message',e=>{if(e.origin!==location.origin)return;const p=docu
  if(d.demo==='seek'){const r=document.getElementById('t');if(typeof leaveManual==='function'&&manual){leaveManual();render(+r.value)}if(r&&+r.value!==d.v){if(p&&/pause/i.test(p.textContent))p.click();r.value=d.v;r.dispatchEvent(new Event('input'))}}
  if(d.demo==='pause'&&p&&/pause/i.test(p.textContent))p.click();
  if(d.demo==='manual'&&typeof enterManual==='function')enterManual();});
+</script>
+<script>
+/* embedded and not enlarged: the demo does not scroll inside, the wheel scrolls the page around it */
+;(()=>{const H=document.documentElement;if(!H.classList.contains('embed'))return;let big=false;
+addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data||{};if(d.demo==='big'){big=!!d.v;H.classList.toggle('big',big)}});
+addEventListener('wheel',e=>{if(big)return;e.stopImmediatePropagation();e.preventDefault();try{parent.postMessage({demoWheel:e.deltaY*(e.deltaMode===1?16:1)},location.origin)}catch{}},{capture:true,passive:false});
+})()
 </script>
 </body></html>

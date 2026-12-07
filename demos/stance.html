@@ -196,6 +196,7 @@ button.qst:hover{border-color:#9a9994}
    type, and the hemicycle cropped to its seats */
 @media (max-width:440px){.hd{padding:10px 14px 2px}.hd svg{flex:none}.word{font-size:17px}.asof{display:none}.tabs{gap:12px}.tabs button{font-size:12.5px}html:not(.embed) #stage{height:480px}.mh p{font-size:11px}.mh .dl{font-size:11px}.mleg{margin-top:8px}
  html.embed .chip{display:none}html.embed .tabs button{height:34px}html.embed .scene{inset:10px 12px}}
+html.embed:not(.big) .scene{overflow-y:hidden!important}
 </style>
 <div id="st">
  <div class="hd">
@@ -424,5 +425,12 @@ addEventListener('message',e=>{if(e.origin!==location.origin)return;const p=docu
  if(d.demo==='play'&&p&&!/pause/i.test(p.textContent))p.click();
  if(d.demo==='seek'){const r=document.getElementById('t');if(r&&+r.value!==d.v){if(p&&/pause/i.test(p.textContent))p.click();r.value=d.v;r.dispatchEvent(new Event('input'))}}
  if(d.demo==='pause'&&p&&/pause/i.test(p.textContent))p.click();});
+</script>
+<script>
+/* embedded and not enlarged: the demo does not scroll inside, the wheel scrolls the page around it */
+;(()=>{const H=document.documentElement;if(!H.classList.contains('embed'))return;let big=false;
+addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data||{};if(d.demo==='big'){big=!!d.v;H.classList.toggle('big',big)}});
+addEventListener('wheel',e=>{if(big)return;e.stopImmediatePropagation();e.preventDefault();try{parent.postMessage({demoWheel:e.deltaY*(e.deltaMode===1?16:1)},location.origin)}catch{}},{capture:true,passive:false});
+})()
 </script>
 </body></html>

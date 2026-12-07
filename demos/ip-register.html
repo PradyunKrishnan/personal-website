@@ -127,6 +127,7 @@ tr.due td{background:#fff6f5}tr.new td{animation:land .5s cubic-bezier(.34,1.56,
  @media (max-width:360px){th:nth-child(4),td:nth-child(4){display:none}}
  .cert{padding:12px 14px}.cert .f{grid-template-columns:84px 1fr}.seal{width:54px;height:54px;font-size:7.5px;right:10px;top:10px}.cert>div:nth-child(3){padding-right:52px;font-size:17px!important}
 }
+html.embed:not(.big) #stage{overflow-y:hidden!important}
 </style>
 <div id="ip">
  <div class="top">
@@ -254,5 +255,12 @@ addEventListener('message',e=>{if(e.origin!==location.origin)return;const p=docu
  if(d.demo==='seek'){const r=document.getElementById('t');if(typeof leaveManual==='function'&&manual){leaveManual();render(+r.value)}if(r&&+r.value!==d.v){if(p&&/pause/i.test(p.textContent))p.click();r.value=d.v;r.dispatchEvent(new Event('input'))}}
  if(d.demo==='pause'&&p&&/pause/i.test(p.textContent))p.click();
  if(d.demo==='manual'&&typeof enterManual==='function')enterManual();});
+</script>
+<script>
+/* embedded and not enlarged: the demo does not scroll inside, the wheel scrolls the page around it */
+;(()=>{const H=document.documentElement;if(!H.classList.contains('embed'))return;let big=false;
+addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data||{};if(d.demo==='big'){big=!!d.v;H.classList.toggle('big',big)}});
+addEventListener('wheel',e=>{if(big)return;e.stopImmediatePropagation();e.preventDefault();try{parent.postMessage({demoWheel:e.deltaY*(e.deltaMode===1?16:1)},location.origin)}catch{}},{capture:true,passive:false});
+})()
 </script>
 </body></html>

@@ -56,7 +56,11 @@
     const { cover, name, desc } = s
     const keep = [name.style.transform, desc.style.transform, name.style.fontSize, desc.style.fontSize]
     name.style.transform = desc.style.transform = name.style.fontSize = desc.style.fontSize = ''
+    // the header keeps its finished height while the name is large, so a large name never pushes the frame down
+    const head = name.parentElement
+    head.style.height = ''
     const fr = cover.getBoundingClientRect(), nr = name.getBoundingClientRect(), tr = desc.getBoundingClientRect()
+    head.style.height = head.offsetHeight + 'px'
     ;[name.style.transform, desc.style.transform, name.style.fontSize, desc.style.fontSize] = keep
     const ns = Math.max(1, Math.min((fr.width * 0.7) / nr.width, (fr.height * 0.34) / nr.height))
     const ts = Math.max(1, Math.min(1.25, (fr.width * 0.88) / tr.width))
@@ -104,6 +108,7 @@
     measure(s)
     const end = () => {
       s.q = 1; render(s); s.done = true
+      s.name.parentElement.style.height = ''
       ;[s.name, s.desc, s.win].forEach((el) => { el.style.willChange = 'auto'; el.style.transition = '' })
       s.cover.classList.add('is-ready')
       sync(s)
@@ -126,7 +131,16 @@
   // the reveal waits until the frame itself is centred on screen: its middle reaches the middle of the window.
   // ScrollTrigger is already kept in step with the smooth scrolling, so it fires at the right moment.
   const centred = () => scenes.forEach((s) => {
-    if (window.ScrollTrigger) ScrollTrigger.create({ trigger: s.cover, start: 'center center', once: true, onEnter: () => reveal(s) })
+    // settle as soon as the whole frame is on screen (or, for a frame taller than the screen, once its top is near the top),
+    // and right away if the page opens with it already in view
+    if (window.ScrollTrigger) ScrollTrigger.create({
+      trigger: s.cover, once: true, onEnter: () => reveal(s),
+      start: () => {
+        const top = s.cover.getBoundingClientRect().top + scrollY, h = s.cover.offsetHeight, vh = innerHeight
+        // whichever comes first: the whole frame in view, or its top near the top of the screen
+        return Math.min(top + h - vh * 0.96, top - vh * 0.45)
+      },
+    })
     else reveal(s, true)
   })
   scenes.forEach((s) => { s.name.style.transition = s.desc.style.transition = 'none'; render(s); io.observe(s.cover) })

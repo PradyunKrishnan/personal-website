@@ -194,6 +194,7 @@ html.manual .inner{transform:none!important;transition:none!important}
 .cbtn:hover{background:#3a3a3c}
 .pempty{padding:18px 12px;text-align:center;color:var(--sub);font-size:12px}
 @media (prefers-reduced-motion:reduce){.ind,.scene,.inner,.pb,.toast{transition:none}.ring,.lat li.new,.how-panel{animation:none}}
+html.embed:not(.big) .scene{overflow-y:hidden!important}
 </style>
 <script>
 addEventListener('DOMContentLoaded',()=>{if(document.documentElement.classList.contains('embed'))return;const r=[...document.querySelectorAll('.ctrl input[type=range]')];const up=()=>r.forEach(x=>x.style.setProperty('--p',(x.value-x.min)/(x.max-x.min)*100+'%'));setInterval(up,80);up()});
@@ -452,5 +453,12 @@ addEventListener('message',e=>{if(e.origin!==location.origin)return;const p=docu
  if(d.demo==='play'&&p&&!/pause/i.test(p.textContent))p.click();
  if(d.demo==='seek'){const r=document.getElementById('t');if(r&&+r.value!==d.v){if(p&&/pause/i.test(p.textContent))p.click();r.value=d.v;r.dispatchEvent(new Event('input'))}}
  if(d.demo==='pause'&&p&&/pause/i.test(p.textContent))p.click();});
+</script>
+<script>
+/* embedded and not enlarged: the demo does not scroll inside, the wheel scrolls the page around it */
+;(()=>{const H=document.documentElement;if(!H.classList.contains('embed'))return;let big=false;
+addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data||{};if(d.demo==='big'){big=!!d.v;H.classList.toggle('big',big)}});
+addEventListener('wheel',e=>{if(big)return;e.stopImmediatePropagation();e.preventDefault();try{parent.postMessage({demoWheel:e.deltaY*(e.deltaMode===1?16:1)},location.origin)}catch{}},{capture:true,passive:false});
+})()
 </script>
 </body></html>
