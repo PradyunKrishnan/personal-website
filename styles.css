@@ -2230,10 +2230,22 @@ html.full-atlas .atlas-caption span { font-size: 15px; }
 
 @media (max-width: 759px) {
   #projects[data-scenes] .proj-stage { --ne: 28px; --te: 15px; --r: 16px; --bar: 22px; width: auto; margin: 0 calc(16px - var(--gutter, 24px)); }
-  #projects[data-scenes] .proj-cover { aspect-ratio: 4 / 3 !important; }
-  #projects[data-scenes] .proj-win { left: 4%; right: 4%; top: 6%; bottom: 6%; border-radius: 9px; }
+  /* a taller 4:5 frame and a slimmer inset, so the demo (laid out 420px wide, about 480px tall) shows its whole story */
+  #projects[data-scenes] .proj-cover { aspect-ratio: 4 / 5 !important; }
+  #projects[data-scenes] .proj-win { left: 4%; right: 4%; top: 4.5%; bottom: 4.5%; border-radius: 9px; }
   #projects[data-scenes] .proj-bar { gap: 5px; padding: 0 8px; }
   #projects[data-scenes] .proj-bar i { width: 7px; height: 7px; }
   #projects[data-scenes] .proj-bar b { font-size: 10px; }
   #projects[data-scenes] .proj + .proj { margin-top: 72px !important; }
+}
+
+/* the note a contact link shows when it copies the address */
+.mail-note { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 200; transform: translate(-50%, 12px); padding: 10px 16px; border-radius: 999px; background: var(--foreground); color: var(--background); font: 400 14px/1.3 var(--font-sans); opacity: 0; pointer-events: none; transition: opacity .25s, transform .35s cubic-bezier(.2,.8,.2,1); max-width: calc(100vw - 32px); text-align: center; }
+.mail-note.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* phones: the project page's demo frame lines up with the home page frames (16px from the screen edges) and keeps a
+   slim 8px border of gradient, so the demo inside gets about 30px more width */
+@media (max-width: 759px) {
+  .work-demo { margin-left: -8px; margin-right: -8px; padding: 8px; border-radius: 18px; }
+  .work-demo iframe { border-radius: 11px; }
 }

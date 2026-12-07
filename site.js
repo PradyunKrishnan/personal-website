@@ -70,3 +70,23 @@
   // the map draws after its data loads; wait for that before measuring
   const wait = () => window.__atlasScene ? startScene() : setTimeout(wait, 150); wait()
 })()
+
+// Coming back from a project page (index.html#projects) the browser would start at the top and the
+// landing would play again. Once the page has laid itself out, go straight to the section instead.
+;(() => {
+  const id = location.hash.slice(1)
+  if (!id || !document.querySelector('[data-opening]')) return
+  const target = document.getElementById(id)
+  if (!target) return
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+  window.__jumping = true
+  const go = () => {
+    window.ScrollTrigger && ScrollTrigger.refresh()
+    const y = target.getBoundingClientRect().top + scrollY - 72
+    if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true, force: true })
+    else scrollTo(0, y)
+  }
+  const settle = () => { go(); setTimeout(() => { go(); window.__jumping = false }, 350) }
+  if (document.readyState === 'complete') settle()
+  else addEventListener('load', settle, { once: true })
+})()

@@ -5,10 +5,29 @@
 ;(function mail() {
   const parts = ['moc.liamg', 'nuydarp.nanhsirk'] // reversed: domain, name
   const address = () => `${parts[1].split('').reverse().join('')}@${parts[0].split('').reverse().join('')}`
+  // A contact link opens the mail app and also copies the address, with a small note saying so,
+  // because many browsers have no mail app set and the click would otherwise seem to do nothing.
+  // It must not scroll the page to the footer either, so it stops the smooth-scroll anchor handling.
+  let note = null, hide = 0
+  const tell = (text) => {
+    if (!note) {
+      note = document.createElement('div')
+      note.className = 'mail-note'
+      note.setAttribute('role', 'status')
+      document.body.append(note)
+    }
+    note.textContent = text
+    note.classList.add('on')
+    clearTimeout(hide)
+    hide = setTimeout(() => note.classList.remove('on'), 3200)
+  }
   document.querySelectorAll('[data-mail]').forEach((link) => {
     link.addEventListener('click', (e) => {
       e.preventDefault()
-      location.href = `mailto:${address()}`
+      e.stopImmediatePropagation()
+      const a = address()
+      try { navigator.clipboard?.writeText(a).then(() => tell(`${a} copied. Your mail app should open too.`), () => tell(a)) } catch { tell(a) }
+      location.href = `mailto:${a}`
     })
   })
 })()
@@ -1216,7 +1235,7 @@ document.querySelectorAll('.topbar .pill:not(.pill-icon)').forEach((pill) => {
         // the name lands on the way down, scrolling stops there for a moment.
         onUpdate: (self) => {
           if (self.progress < 0.08) gated = false
-          if (gated || self.direction < 0 || self.progress < HOLD) return
+          if (gated || window.__jumping || self.direction < 0 || self.progress < HOLD) return
           gated = true
           const y = self.start + (self.end - self.start) * (HOLD + 0.03)
           const block = (e) => e.preventDefault()

@@ -87,6 +87,22 @@ tr.due td{background:#fff6f5}tr.new td{animation:land .5s cubic-bezier(.34,1.56,
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px}
 .flow span{border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:var(--th)}.flow span.t{border-color:var(--coral);color:#3f3590}.flow i{font-style:normal;color:#a19c96}
 .x{width:32px;height:32px;border:0;border-radius:50%;background:var(--th);font-size:18px;cursor:pointer}
+/* phones (the home page lays the demo out 420px wide): the header on one line, slim counters, no country chips, and a
+   four-column table (asset, country, status, expiry) with the expiry kept on one line and flagged in colour when due */
+@media (max-width:440px){
+ .top{gap:8px;padding:10px 12px}.wm{font-size:17px}#askbtn{display:none}
+ .tabs{padding:2px;font-size:12px}.tabs span{padding:4px 8px}
+ .scene{inset:12px}
+ .stats{gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:5px 10px;border-radius:10px}.stat small{font-size:10px;letter-spacing:.04em;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}.stat div{font-size:20px}
+ #s1>div:nth-child(2){display:none!important}
+ th,td{padding:4px 6px;font-size:11px;line-height:1.3}td:first-child,td:last-child{white-space:nowrap}
+ td:nth-child(4){max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ tr.due td:last-child{color:var(--coral);font-weight:600}
+ #s2>div:first-child{font-size:15px!important}#s2>div:nth-child(2){font-size:11.5px;line-height:1.35}
+ html:not(.embed) #stage{height:412px}html:not(.embed) .scene{bottom:52px}
+ @media (max-width:360px){th:nth-child(4),td:nth-child(4){display:none}}
+ .cert{padding:12px 14px}.cert .f{grid-template-columns:84px 1fr}.seal{width:54px;height:54px;font-size:7.5px;right:10px;top:10px}.cert>div:nth-child(3){padding-right:52px;font-size:17px!important}
+}
 </style>
 <div id="ip">
  <div class="top">

@@ -155,11 +155,26 @@ h3{font-size:13px;font-weight:600;margin:0}
  html:not(.embed) body{padding:6px}
  .tagl,.asof{display:none}
  .tabs{gap:16px}.tabs button{font-size:13px}
- .mapw{gap:12px}#map{width:150px;height:175px}
- .mapw:has(.geo){flex-direction:column}#map.geo{width:100%;max-width:330px}.mapw:has(.geo) .mside{width:100%}
+ .top{padding:8px 12px 0}.tabs{margin-top:2px}.tabs button{height:40px}
+ .inner{padding:10px 12px 12px}.hrow{margin-bottom:6px}
+ .stats{gap:6px}.stats:not(.three){grid-template-columns:1fr 1fr}.stats:not(.three) .st:nth-child(5){display:none}
+ .st{display:flex;flex-direction:column;padding:7px 10px 8px}.st .bar{margin-top:auto}
+ .lb{font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;min-height:0;line-height:1.2}
+ .st b{font-size:19px;margin:2px 0 5px}
+ .card{padding:10px 12px;margin-top:8px}.two .card{margin-top:8px}
+ .pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:7px -12px 8px;padding:0 12px}.pills::-webkit-scrollbar{display:none}.pill{flex:none}
+ .mapw{gap:10px}#map{width:150px;height:175px}#map.geo{width:58%;height:auto}
+ .legend{flex-direction:column;gap:4px}
+ .rank{margin-top:10px}.rank li{font-size:11.5px;margin-bottom:6px}.rank li:nth-child(n+4){display:none}
  .two{grid-template-columns:1fr}
- .ph .law,.flag .sub{display:none}
+ .tg,.tl div{font-size:11px}
+ .ph{padding:8px 10px}.ph .law,.flag .sub{display:none}
+ .pbi{padding:2px 10px 10px}.pbi>.tl{display:none}
+ .pbi>.sub{margin-top:6px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .w{margin-top:6px;padding:8px 10px;font-size:12.5px;line-height:1.5}
+ .flag{margin-top:8px}
  .ch .sub{display:none}
+ .toast{top:auto;bottom:10px;right:12px}
 }
 @media (prefers-reduced-motion:reduce){.ind,.scene,.inner,.pb,.toast{transition:none}.ring,.lat li.new,.how-panel{animation:none}}
 </style>
@@ -175,7 +190,7 @@ addEventListener('DOMContentLoaded',()=>{if(document.documentElement.classList.c
    <div class="meta"><span class="asof">As of 6 Dec 2026</span><span class="chip"><span class="ini">AV</span>Owner</span></div>
   </div>
   <div class="tabs" role="tablist" aria-label="View" id="tabs">
-   <button role="tab" aria-selected="true" data-s="0">Home</button><button role="tab" aria-selected="false" data-s="1" tabindex="-1">Digital Fairness Act</button><button role="tab" aria-selected="false" data-s="2" tabindex="-1">Text tracker</button>
+   <button role="tab" aria-selected="true" data-s="0">Home</button><button role="tab" aria-selected="false" data-s="1" tabindex="-1">Digital Networks Act</button><button role="tab" aria-selected="false" data-s="2" tabindex="-1">Text tracker</button>
    <span class="ind" id="ind"></span>
   </div>
  </div>
@@ -190,7 +205,7 @@ addEventListener('DOMContentLoaded',()=>{if(document.documentElement.classList.c
     <div class="st"><span class="lb">Confirmed in 24 EU countries</span><b id="sConf">143</b><span class="bar"><span style="width:89%"></span></span></div>
     <div class="st"><span class="lb">Due in 14 days</span><b>2</b><span class="bar"><span style="width:25%"></span></span></div>
    </div>
-   <div class="card">
+   <div class="card" id="mc">
     <div class="ch"><h3>Regulatory developments across Europe</h3><span class="sub" id="mTot"></span></div>
     <div class="pills" id="mp"><button class="pill on" data-f="all">All</button><button class="pill" data-f="nat">National laws</button><button class="pill" data-f="reg">Regulator guidance</button><button class="pill" data-f="con">Consultations</button><button class="pill" data-f="court">Court rulings</button></div>
     <div class="mapw">
@@ -206,17 +221,17 @@ addEventListener('DOMContentLoaded',()=>{if(document.documentElement.classList.c
     <div class="card"><h3>Latest changes</h3><ul class="lat" id="lat"></ul></div>
    </div>
   </div></section>
-  <section class="scene" id="s1" role="tabpanel" aria-label="Digital Fairness Act"><div class="inner">
-   <div class="lawh"><div><h2>Digital Fairness Act</h2><div class="sub" style="margin-top:3px">Proposal COM(2026) 418 · Consumer protection online</div></div><span class="ok">Priority 1</span></div>
-   <div class="card"><div class="tl" style="margin-top:2px"><div class="done"><i></i>Commission<br>12 Mar</div><div class="cur"><i></i>Council<br>6 Dec</div><div><i></i>Parliament<br>Feb 2027</div><div><i></i>Trilogue<br>–</div></div></div>
+  <section class="scene" id="s1" role="tabpanel" aria-label="Digital Networks Act"><div class="inner">
+   <div class="lawh"><div><h2>Digital Networks Act</h2><div class="sub" style="margin-top:3px">Proposal COM(2026) 418 · Electronic communications</div></div><span class="ok">Priority 1</span></div>
+   <div class="card"><div class="tl" style="margin-top:2px"><div class="done"><i></i>Commission proposal<br>21 Jan</div><div class="cur"><i></i>Council<br>6 Dec</div><div><i></i>Parliament<br>Feb 2027</div><div><i></i>Trilogue<br>–</div></div></div>
    <div class="stats three" style="margin-top:10px">
-    <div class="st"><span class="lb">Provisions watched</span><b>31</b></div><div class="st"><span class="lb">Changed this week</span><b>5</b></div><div class="st"><span class="lb">Positions drafted</span><b>9</b></div>
+    <div class="st"><span class="lb">Provisions watched</span><b>38</b></div><div class="st"><span class="lb">Changed this week</span><b>5</b></div><div class="st"><span class="lb">Positions drafted</span><b>7</b></div>
    </div>
    <div class="card"><h3>Key issues</h3><ul class="iss2">
-    <li><span>Dark patterns · Art. 4–6</span><span class="stt ch">Changed in Council</span></li>
-    <li><span>Cancelling subscriptions · Art. 7–9</span><span class="stt">No change</span></li>
-    <li><span>Personalised pricing · Art. 11</span><span class="stt">Position agreed</span></li>
-    <li><span>Influencer marketing · Art. 15</span><span class="stt">Consultation open</span></li>
+    <li><span>Spectrum licence duration · Art. 12</span><span class="stt ch">Changed in Council</span></li>
+    <li><span>Network fee dispute resolution · Art. 23</span><span class="stt">Position agreed</span></li>
+    <li><span>Copper switch-off dates · Art. 31</span><span class="stt">No change</span></li>
+    <li><span>Single market for connectivity · Art. 40</span><span class="stt">Consultation open</span></li>
    </ul></div>
   </div></section>
   <section class="scene" id="s2" role="tabpanel" aria-label="Text tracker"><div class="inner" id="in2">
@@ -229,17 +244,17 @@ addEventListener('DOMContentLoaded',()=>{if(document.documentElement.classList.c
    <div class="pills"><button class="pill on">All</button><button class="pill">Changed</button><button class="pill">Needs a check</button><button class="pill">Confirmed</button></div>
    <div class="plist">
     <div class="prow" id="p1">
-     <div class="ph"><span class="law">DFA</span><span class="nm"><b>Art. 4(1)</b>Definition of “dark pattern”</span><span class="stt" id="pst">No change</span></div>
+     <div class="ph"><span class="law">DNA</span><span class="nm"><b>Art. 12(2)</b>Spectrum licence duration</span><span class="stt" id="pst">No change</span></div>
      <div class="pb"><div><div class="pbi">
       <div class="tl"><div class="done"><i></i>Commission proposal</div><div class="cur"><i></i>Council</div><div><i></i>Parliament</div><div><i></i>Trilogue</div></div>
       <div class="sub" style="margin-top:8px">Council text ST 14872/26 · received 6 Dec 2026 · compared with COM(2026) 418</div>
-      <div class="w" id="wd">“Dark pattern” means any practice in the design, structure or operation of an online interface that <del>materially distorts</del><ins> distorts or is likely to distort</ins> the ability of consumers to make <del>a free and informed</del><ins> an autonomous and informed</ins> decision<ins>, including through the timing, repetition or default setting of choices</ins>.</div>
+      <div class="w" id="wd">Rights of use for radio spectrum shall be granted for <del>at least 15 years</del><ins> 25 years</ins> and <del>may be renewed</del><ins> shall be renewed by default</ins> where coverage obligations are met<ins>, unless the authority gives reasons</ins>.</div>
       <div class="flag" id="flag"></div>
      </div></div></div>
     </div>
-    <div class="prow"><div class="ph"><span class="law">DFA</span><span class="nm"><b>Art. 7(2)</b>Cancelling a subscription online</span><span class="stt">No change</span></div></div>
-    <div class="prow"><div class="ph"><span class="law">AI Act</span><span class="nm"><b>Art. 50(1)</b>Telling people they are talking to an AI</span><span class="stt">Confirmed · 28 Nov</span></div></div>
-    <div class="prow"><div class="ph"><span class="law">Omnibus</span><span class="nm"><b>Art. 3(4)</b>GDPR: browser consent signals</span><span class="stt ch">Changed · Parliament</span></div></div>
+    <div class="prow"><div class="ph"><span class="law">DNA</span><span class="nm"><b>Art. 23(1)</b>Dispute resolution between networks and content providers</span><span class="stt">No change</span></div></div>
+    <div class="prow"><div class="ph"><span class="law">DNA</span><span class="nm"><b>Art. 31(3)</b>Copper switch-off</span><span class="stt">Confirmed · 28 Nov</span></div></div>
+    <div class="prow"><div class="ph"><span class="law">DNA</span><span class="nm"><b>Art. 40(1)</b>Authorisation regime</span><span class="stt ch">Changed · Parliament</span></div></div>
    </div>
   </div></section>
  </div>
@@ -300,16 +315,18 @@ function drawGeo(arr,ring){const m=$('map');m.setAttribute('viewBox','0 0 300 25
   Object.entries(LP).forEach(([c,ll])=>{const p=pr(ll);if(p)g.lp[c]=[p[0],p[1],['NL','LT','LV','EE','SK','CZ','AT','HU','IE','BG','PT','GR'].includes(c)]});
   if(!Object.keys(g.eu).length)throw 0;G=g;drawMap(st.arr,false)}).catch(()=>{})})();
 $('mp').addEventListener('click',e=>{const b=e.target.closest('.pill');if(!b)return;flt=b.dataset.f;$('mp').querySelectorAll('.pill').forEach(p=>p.classList.toggle('on',p===b));drawMap(st.arr,false)});
-const L=[['6 Dec','Council text ST 14872/26 received; 12 articles changed, including Article 4(1).','Council text'],['4 Dec','Commission opens a call for evidence on subscription traps under the Digital Fairness Act.','Consultation'],['2 Dec','National consumer authority publishes draft guidance on AI literacy duties.','Regulator guidance']];
+const L=[['6 Dec','Council text ST 14872/26 received; 9 Digital Networks Act articles changed, including Article 12.','Council text'],['4 Dec','Commission opens a call for evidence on permit deadlines under the Gigabit Infrastructure Act.','Consultation'],['2 Dec','National cybersecurity agency publishes draft guidance on certifying 5G equipment under the Cybersecurity Act revision.','Regulator guidance']];
 function latest(nw,anim){$('lat').innerHTML=L.slice(nw?0:1).map((r,i)=>`<li class="${nw&&i===0?(anim?'new':'')+' fresh':''}"><span class="d">${r[0]}</span><span>${r[1]}<br><span class="tg">${r[2]}</span></span></li>`).join('')}
-function issues(nw){const I=[['Digital Fairness Act',nw?5:4],['AI Act',2],['Digital Omnibus',1]];$('iss').innerHTML=I.map(([n,v])=>`<div>${n}<b>${v}</b><span class="bar"><span style="width:${v/6*100}%"></span></span></div>`).join('')}
+function issues(nw){const I=[['Digital Networks Act',nw?5:4],['Gigabit Infrastructure Act',2],['Cybersecurity Act revision',1]];$('iss').innerHTML=I.map(([n,v])=>`<div>${n}<b>${v}</b><span class="bar"><span style="width:${v/6*100}%"></span></span></div>`).join('')}
 // scenes and tabs
 let sc=-1,curT=0;
 function moveInd(){const b=document.querySelector(`#tabs button[data-s="${sc}"]`);if(!b)return;$('ind').style.width=b.offsetWidth+'px';$('ind').style.transform=`translateX(${b.offsetLeft}px)`}
 function show(n){if(n===sc)return;const prev=sc;sc=n;document.querySelectorAll('.scene').forEach((s,i)=>{s.style.opacity=i===n?1:0;s.style.transform=i===n?'none':`translateY(${i<n?-10:10}px)`;s.style.pointerEvents=i===n?'auto':'none';s.setAttribute('aria-hidden',String(i!==n))});
  document.querySelectorAll('#tabs button').forEach(b=>{const on=+b.dataset.s===n;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});moveInd()}
 function fit(){const H=$('stage').clientHeight,i0=$('in0'),i2=$('in2'),p=$('p1');
- const o0=curT>=16&&curT<40?Math.max(0,i0.offsetHeight-H):0;i0.style.transform=`translateY(${-o0}px)`;
+ const mx0=Math.max(0,i0.offsetHeight-H),mc=$('mc');let o0=0;
+ if(curT>=16&&curT<40)o0=Math.min(mx0,$('lat').closest('.card').offsetTop-8);else if(curT>=10&&curT<16)o0=Math.max(0,Math.min(mc.offsetTop-8,mc.offsetTop+mc.offsetHeight-H+8,mx0));
+ i0.style.transform=`translateY(${-o0}px)`;
  let o2=0;if(curT>=42)o2=Math.max(0,Math.min(p.offsetTop-8,p.offsetTop+p.offsetHeight-H+14));i2.style.transform=`translateY(${-o2}px)`}
 $('p1').addEventListener('transitionend',fit);
 const st={};const setTxt=(id,v)=>{const e=$(id);if(e.textContent!==String(v))e.textContent=v};
