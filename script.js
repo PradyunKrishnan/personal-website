@@ -1639,10 +1639,11 @@ document.querySelectorAll('.ledger-row').forEach((row) =>
   const CENTRE = { Netherlands: [5.3, 52.2], India: [78.9, 21.5], France: [2.5, 46.5], Argentina: [-64, -34.5], 'United Kingdom': [-2.5, 54], Chile: [-71, -33] }
   const places = buttons.map((b) => b.dataset.place)
 
-  fetch('data/countries-50m.json')
-    .then((r) => r.json())
-    .then((topo) => {
+  // two sets of outlines: a light one drawn while the map is moving, the detailed one once it is still
+  Promise.all(['data/countries-50m.json', 'data/countries-110m.json'].map((u) => fetch(u).then((r) => r.json())))
+    .then(([topo, lite]) => {
       const feats = topojson.feature(topo, topo.objects.countries).features.filter((f) => f.properties.name !== 'Antarctica')
+      const liteBy = Object.fromEntries(topojson.feature(lite, lite.objects.countries).features.map((f) => [f.properties.name, f]))
       const byPlace = {}
       places.forEach((p) => {
         const f = feats.find((x) => x.properties.name === (ALIAS[p] || p))
@@ -1673,6 +1674,11 @@ document.querySelectorAll('.ledger-row').forEach((row) =>
         const p = placeOf.get(f)
         const n = el('path', { class: p ? (HOME.includes(p) ? 'is-home' : 'is-visited') : '' })
         n.__f = f
+        n.__l = liteBy[f.properties.name] || f
+        // a rough circle round the country, to skip it while it is on the far side of the globe
+        const b = d3.geoBounds(f)
+        n.__c = d3.geoCentroid(f)
+        n.__r = Math.max(d3.geoDistance(n.__c, b[0]), d3.geoDistance(n.__c, b[1]), d3.geoDistance(n.__c, [b[0][0], b[1][1]]), d3.geoDistance(n.__c, [b[1][0], b[0][1]]))
         n.__p = p
         land.append(n)
         return n
@@ -1691,14 +1697,34 @@ document.querySelectorAll('.ledger-row').forEach((row) =>
       let active = null
       let raf = 0
       const CLIP_FLAT = 0.5 // above this the map is flat enough that the date-line cut is clean
-      function draw() {
+      // moving: light outlines and a coarser curve, so each frame stays cheap; then the detail comes back
+      let fine = 0, gen = 0
+      // the detail comes back a few dozen countries per frame, so the switch never stalls a frame
+      function refine() {
+        const g = ++gen
+        proj.precision(0.5)
+        let i = 0
+        const step = () => {
+          if (g !== gen) return
+          const end = Math.min(shapes.length, i + 40)
+          for (; i < end; i++) { const n = shapes[i]; if (!n.__hid) n.setAttribute('d', path(n.__f) || '') }
+          if (i < shapes.length) requestAnimationFrame(step)
+        }
+        requestAnimationFrame(step)
+      }
+      function draw(detail) {
+        clearTimeout(fine)
+        gen++
+        fine = setTimeout(refine, 140)
         mutate(t)
         // globe radius 150; the flat map fills the width
-        proj.scale(GLOBE + (W / (2 * Math.PI) - GLOBE) * t).translate([W / 2, frameH(t) / 2 + t * (14 * Math.PI / 180) * (W / (2 * Math.PI))]).rotate(rot).clipAngle(t < CLIP_FLAT ? 90 + 89 * t : null).precision(0.5)
+        proj.scale(GLOBE + (W / (2 * Math.PI) - GLOBE) * t).translate([W / 2, frameH(t) / 2 + t * (14 * Math.PI / 180) * (W / (2 * Math.PI))]).rotate(rot).clipAngle(t < CLIP_FLAT ? 90 + 89 * t : null).precision(0)
         if (phone) svg.setAttribute('viewBox', `0 0 ${W} ${frameH(t).toFixed(1)}`)
         sphere.setAttribute('d', path({ type: 'Sphere' }))
+        const eye = [-rot[0], -rot[1]], back = t < 0.25, edge = ((90 + 89 * t) * Math.PI) / 180 // nearly a globe: what lies past its edge cannot show
         shapes.forEach((n) => {
-          n.setAttribute('d', path(n.__f) || '')
+          if (back && n.__r < 1.2 && d3.geoDistance(n.__c, eye) > edge + n.__r + 0.05) { if (n.__hid !== 1) { n.setAttribute('d', ''); n.__hid = 1 } }
+          else { n.__hid = 0; n.setAttribute('d', path(n.__l) || '') }
           n.classList.toggle('is-active', !!active && (n.__p || n.__f.properties.name) === active)
         })
         const view = [-rot[0], -rot[1]]
