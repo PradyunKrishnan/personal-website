@@ -46,9 +46,9 @@
     let from = null
     const sphere = () => fig.querySelector('.atlas-sphere')
     // the whole flat map fits on screen at the start: as wide as the page allows, never taller than the window
-    const measure = () => { fig.style.transform = ''; const r = fig.getBoundingClientRect(), a = atlas.getBoundingClientRect(), pad = Math.max(24, Math.min(innerWidth * 0.05, 72))
+    const measure = () => { fig.style.transform = fig.style.width = fig.style.maxWidth = ''; const r = fig.getBoundingClientRect(), a = atlas.getBoundingClientRect(), pad = Math.max(24, Math.min(innerWidth * 0.05, 72))
       const s = Math.min((innerWidth - 2 * pad) / r.width, (innerHeight - 74 - 40) / r.height)
-      from = { s, x: (innerWidth - r.width * s) / 2 - r.left, y: r.top - a.top, h: r.height } }
+      from = { s, w: r.width, x: (innerWidth - r.width * s) / 2 - r.left, y: r.top - a.top, h: r.height } }
     // the scene and then the list both play inside one pin, so the globe never moves once it has settled:
     // first the map glides right and folds into a globe, then the list scrolls up beside the still globe
     const SCENE = () => innerHeight * 1.2
@@ -57,7 +57,11 @@
       const total = SCENE() + OVER(), at = p * total, sp = clamp(at / SCENE()), lp = OVER() ? clamp((at - SCENE()) / OVER()) : 0
       const m = ease(clamp((sp - 0.08) / 0.7))
       const vy = (innerHeight - 74 - from.h * from.s) / 2 - from.y
-      fig.style.transform = `translate(${from.x * (1 - m)}px, ${vy * (1 - m)}px) scale(${1 + (from.s - 1) * (1 - m)})`
+      // the map is made larger through its width, not a scale transform, so the browser redraws the lines sharp at every size
+      const sc = 1 + (from.s - 1) * (1 - m)
+      fig.style.transform = `translate(${(from.x * (1 - m)).toFixed(2)}px, ${(vy * (1 - m)).toFixed(2)}px)`
+      fig.style.maxWidth = 'none'
+      fig.style.width = m >= 1 ? '' : `${(from.w * sc).toFixed(2)}px`
       window.__atlasScene && window.__atlasScene(m)
       const sph = sphere(); if (sph) sph.style.opacity = clamp((m - 0.5) * 2) // no outline box around the flat map
       groups.forEach((g, i) => { const q = ease(clamp((sp - 0.55 - i * 0.05) / 0.3)); g.style.opacity = q; g.style.transform = `translateY(${(1 - q) * 12}px)` })
