@@ -2306,7 +2306,7 @@ html.demo-big, html.demo-big body { overflow: hidden; }
 .bgw-win { position: relative; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 30px 70px -30px rgb(0 0 0 / .45); transform-origin: 0% 50%; transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .5s ease; }
 .bgw.is-shut .bgw-win { transform: scale(.6) translateX(-12%); opacity: 0; }
 .bgw-body { position: relative; height: var(--h, auto); }
-.bgw-page { position: absolute; inset: 0 0 auto; min-height: var(--h, 0); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); align-items: center; padding: clamp(28px, 3vw, 40px) clamp(28px, 3.2vw, 44px); opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .45s ease, transform .55s cubic-bezier(.2,.8,.2,1); }
+.bgw-page { position: absolute; inset: 0 0 auto; min-height: var(--h, 0); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); align-items: center; align-content: center; padding: clamp(28px, 3vw, 40px) clamp(28px, 3.2vw, 44px); opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .45s ease, transform .55s cubic-bezier(.2,.8,.2,1); }
 .bgw-page.is-on { opacity: 1; transform: none; pointer-events: auto; }
 .bgw-page > div:first-child { align-self: end; }
 .bgw-org { margin: 0; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .01em; color: var(--foreground); }
@@ -2315,6 +2315,7 @@ html.demo-big, html.demo-big body { overflow: hidden; }
 .bgw-facts { align-self: end; }
 .bgw-facts p { margin: 0; }
 .bgw-facts-row { display: flex; flex-wrap: wrap; gap: .2rem 1.6rem; margin-top: 1.2rem; }
+.bgw-chips { display: none; }
 .bgw-page a { color: var(--bgw-blue); text-decoration: none; }
 .bgw-page a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -2339,14 +2340,24 @@ html.demo-big, html.demo-big body { overflow: hidden; }
 .bk-pages { top: 1.2%; right: 0; width: var(--d); height: 97.6%; transform: translateX(calc(var(--d) / 2)) rotateY(90deg); background: repeating-linear-gradient(90deg, #f7f7f5 0 2px, #dcdcd8 2px 3px); }
 
 /* narrower screens: the menu sits above the window */
-@media (max-width: 1023px) and (min-width: 761px) {
+@media (max-width: 1023px) {
   .bgw { grid-template-columns: minmax(0, 1fr); }
   .bgw-menu { display: none; }
+  .bgw-chips { display: flex; gap: 8px; overflow-x: auto; margin: 6px 0 16px; scrollbar-width: none; }
+  .bgw-chips::-webkit-scrollbar { display: none; }
+  .bgw-chip { flex: none; min-height: 36px; padding: 0 15px; border: 0; border-radius: 18px; box-shadow: inset 0 0 0 .5px rgb(0 0 0 / .2); background: none; font: inherit; font-size: 15px; white-space: nowrap; color: var(--foreground); cursor: pointer; }
+  .bgw-chip.is-on { background: var(--foreground); color: #fff; box-shadow: none; font-weight: 500; }
+  .bgw-chip:not([data-g-on]) { display: none; }
 }
 /* phones: the menu becomes an iPhone menu, and one window under it shows the chosen entry */
 @media (max-width: 760px) {
   .bgw { display: block; }
-  .bgw-mbar { display: none; }
+  .bgw-mbar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 2px; border-radius: 9px; background: rgb(118 118 128 / .12); font-size: 15px; }
+  .bgw-mbar b { display: none; }
+  .bgw-mbar button { min-height: 34px; padding: 0 4px; border-radius: 7px; text-align: center; }
+  .bgw-mbar button:hover { color: var(--foreground); }
+  .bgw-mbar button.is-on { background: #fff; color: var(--foreground); font-weight: 600; box-shadow: 0 0 0 .5px rgb(0 0 0 / .04), 0 3px 8px rgb(0 0 0 / .12); }
+  .bgw-chips { margin: 14px 0 0; }
   .bgw-menu { width: auto; padding: 0; border-radius: 14px; overflow: hidden; background: color-mix(in oklch, #f2f2f4 86%, transparent); box-shadow: 0 0 0 .5px rgb(0 0 0 / .12), 0 16px 40px -20px rgb(0 0 0 / .35); font-size: 17px; }
   .bgw-mh { padding: 12px 16px 6px; font-size: 13px; font-weight: 600; }
   .bgw-menu hr { margin: 0; border: 0; height: 8px; background: rgb(0 0 0 / .07); }
@@ -2356,7 +2367,7 @@ html.demo-big, html.demo-big body { overflow: hidden; }
   .bgw-mi.is-on { font-weight: 600; }
   .bgw-mi:hover { background: none; color: var(--foreground); }
   .bgw-mi:active, .bgw-mi:focus-visible { background: rgb(0 0 0 / .08); color: var(--foreground); }
-  .bgw-win { margin-top: 22px; border-radius: 12px; scroll-margin-top: 80px; }
+  .bgw-win { margin-top: 14px; border-radius: 12px; scroll-margin-top: 80px; }
   .bgw.is-shut .bgw-win { transform: none; opacity: 1; }
   .bgw-body { height: auto !important; }
   .bgw-page { position: relative; inset: auto; min-height: 0 !important; display: none; padding: 20px 20px 22px; }
@@ -2366,8 +2377,17 @@ html.demo-big, html.demo-big body { overflow: hidden; }
   .bgw-facts { margin-top: 1rem; }
   .bgw-facts-row { gap: .2rem 1.2rem; }
   .bgw-facts a { display: inline-block; padding: 12px 0; margin: -12px 0; }
-  .bgw-scene { justify-items: start; padding: 1.4rem 0 .4rem 1.6rem; }
-  .bgw-book { --w: 132px; --d: 18px; }
+  /* the paper sits to the right of the words, as on desktop */
+  .bgw-page.has-book.is-on { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center; }
+  .bgw-page.has-book .bgw-facts-row { flex-direction: column; gap: 0; }
+  .bgw-scene { padding: 0 8px 0 4px; }
+  .bgw-book { --w: 86px; --d: 12px; }
+  .bgw-book .bk-in { padding: 12% 10% 9%; }
+  .bgw-book .bk-in small { font-size: 5px; }
+  .bgw-book .bk-in b { font-size: 9.5px; margin-bottom: 4px; }
+  .bgw-book .bk-bands i { height: 4px; } .bgw-book .bk-bands i:nth-child(5) { height: 7px; }
+  .bgw-book .bk-spine > span { font-size: 4.5px; padding: 8px 0; } .bgw-book .bk-spine b { font-size: 6px; }
+  .bk-shadow { filter: blur(12px); transform: translateZ(calc(var(--d) / -2 - 2px)) translate(10px, 12px); }
 }
 @keyframes bgwIn { from { opacity: 0; transform: translateY(10px); } }
 @media (prefers-reduced-motion: reduce) { .bgw-win, .bgw-page, .bgw-book { transition: none !important; } }

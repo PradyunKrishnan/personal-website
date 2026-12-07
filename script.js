@@ -1509,6 +1509,17 @@ document.querySelectorAll('.ledger-row').forEach((row) =>
   const phone = matchMedia('(max-width: 760px)')
   let cur = -1
 
+  // smaller screens: the entries of the open group as a row of chips
+  const chipRow = document.createElement('div')
+  chipRow.className = 'bgw-chips'
+  const chips = items.map((b) => {
+    const c = document.createElement('button')
+    c.type = 'button'; c.className = 'bgw-chip'; c.dataset.k = b.dataset.k; c.textContent = b.textContent
+    c.addEventListener('click', () => set(pages.findIndex((p) => p.dataset.k === c.dataset.k)))
+    return chipRow.appendChild(c)
+  })
+  root.querySelector('.bgw-mbar').after(chipRow)
+
   const set = (i) => {
     if (i === cur || i < 0) return
     cur = i
@@ -1516,6 +1527,7 @@ document.querySelectorAll('.ledger-row').forEach((row) =>
     pages.forEach((p) => p.classList.toggle('is-on', p === page))
     items.forEach((b) => { const on = b.dataset.k === k; b.classList.toggle('is-on', on); on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current') })
     groups.forEach((b) => b.classList.toggle('is-on', b.dataset.g === g))
+    chips.forEach((c) => { const on = c.dataset.k === k; c.classList.toggle('is-on', on); c.toggleAttribute('data-g-on', groupOf(c.dataset.k) === g); on ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current') })
     // phones have room for the entry's name only
     title.textContent = phone.matches ? page.dataset.name : page.dataset.title
   }
