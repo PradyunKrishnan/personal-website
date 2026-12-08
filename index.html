@@ -19,12 +19,14 @@
     <meta name="twitter:description" content="Legal tech projects, experience in EU digital regulation, film photography and the places I've been." />
     <link rel="icon" href="favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css?v=160" />
+    <link rel="stylesheet" href="styles.css?v=161" />
     <script>
       // apply the saved ink color before first paint so there's no flash
       try {
         const theme = localStorage.getItem('site-theme')
         if (theme === 'blue') document.documentElement.classList.add(theme)
+        // hide the system cursor before first paint; the brick takes over
+        if (matchMedia('(hover: hover) and (pointer: fine)').matches) document.documentElement.classList.add('has-brick')
         if (sessionStorage.getItem('visited')) document.documentElement.dataset.visited = ''
         sessionStorage.setItem('visited', '1')
       } catch {}
@@ -394,7 +396,7 @@
     <script src="vendor/d3-array.min.js"></script>
     <script src="vendor/d3-geo.min.js"></script>
     <script src="vendor/topojson-client.min.js"></script>
-    <script src="script.js?v=158"></script>
+    <script src="script.js?v=161"></script>
   
     <script src="landing.js?v=145"></script>
     <script src="site.js?v=147"></script>

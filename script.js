@@ -1839,3 +1839,62 @@ document.querySelectorAll('.ledger-row').forEach((row) =>
     })
     .catch(() => root.classList.add('is-offline'))
 })()
+
+// ── Cursor: a small square in the accent that follows the mouse ─────
+;(function brick() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return
+  const root = document.documentElement
+  const el = document.createElement('div')
+  el.className = 'brick'
+  el.setAttribute('aria-hidden', 'true')
+  el.append(document.createElement('i'))
+  document.body.append(el)
+  root.classList.add('has-brick')
+
+  const CLICK = 'a, button, [role="button"], [role="tab"], [role="menuitemradio"], summary, label, select, .reveal, .frame[data-developed], .proj-cover, .tile-cover, .atlas-land path'
+  const FIELD = 'input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, [contenteditable="true"]'
+  // over text means the point sits on a run of letters, not just inside
+  // a block that has some
+  const overText = (px, py) => {
+    let node = null
+    if (document.caretPositionFromPoint) node = document.caretPositionFromPoint(px, py)?.offsetNode
+    else if (document.caretRangeFromPoint) node = document.caretRangeFromPoint(px, py)?.startContainer
+    if (!node || node.nodeType !== 3 || !node.textContent.trim()) return false
+    const r = document.createRange()
+    r.selectNodeContents(node)
+    for (const b of r.getClientRects()) if (px >= b.left && px <= b.right && py >= b.top && py <= b.bottom) return true
+    return false
+  }
+  let x = 0, y = 0, queued = false
+  let target = null
+  const place = () => {
+    queued = false
+    el.style.transform = `translate3d(${x}px, ${y}px, 0)`
+    const link = !!(target && target.closest(CLICK))
+    el.classList.toggle('is-link', link)
+    el.classList.toggle('is-text', !link && !!target && (!!target.closest(FIELD) || overText(x, y)))
+  }
+
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return
+    x = e.clientX; y = e.clientY
+    target = e.target instanceof Element ? e.target : null
+    if (!queued) { queued = true; requestAnimationFrame(place) }
+    el.classList.add('is-on')
+  }, { passive: true })
+  // a click that opens another page: the brick waits there in the same
+  // spot, so there is never a moment with no cursor at all
+  try {
+    const was = JSON.parse(sessionStorage.getItem('brick') || 'null')
+    if (was) { x = was[0]; y = was[1]; place(); el.classList.add('is-on') }
+  } catch {}
+  addEventListener('pagehide', () => { try { sessionStorage.setItem('brick', JSON.stringify([x, y])) } catch {} })
+  addEventListener('pointerdown', () => el.classList.add('is-down'), { passive: true })
+  addEventListener('pointerup', () => el.classList.remove('is-down'), { passive: true })
+  // gone when the mouse leaves the window or moves into a live demo,
+  // where the demo's own cursor takes over
+  document.addEventListener('mouseout', (e) => {
+    const to = e.relatedTarget
+    if (!to || to.tagName === 'IFRAME') el.classList.remove('is-on')
+  })
+})()

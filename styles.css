@@ -2391,3 +2391,20 @@ html.demo-big, html.demo-big body { overflow: hidden; }
 }
 @keyframes bgwIn { from { opacity: 0; transform: translateY(10px); } }
 @media (prefers-reduced-motion: reduce) { .bgw-win, .bgw-page, .bgw-book { transition: none !important; } }
+
+/* ── Cursor and highlight ─────────────────────────────────────────── */
+/* highlighted text takes the accent: a light wash, the words in colour */
+::selection { background: color-mix(in oklab, var(--accent) 14%, transparent); color: var(--accent); }
+
+/* a small square in the accent follows the mouse: a thin caret over
+   text, a smaller square over anything clickable. Mouse and trackpad
+   only; phones keep their own touch */
+@media (hover: hover) and (pointer: fine) {
+  html.has-brick, html.has-brick * { cursor: none !important; }
+}
+.brick { position: fixed; left: 0; top: 0; z-index: 2147483646; pointer-events: none; opacity: 0; transition: opacity .2s ease-out; }
+.brick.is-on { opacity: 1; }
+.brick i { display: block; width: 12px; height: 12px; background: var(--accent); transform: translate(-50%, -50%); transition: width .12s ease-out, height .12s ease-out, transform .1s ease-out; }
+.brick.is-text i { width: 3px; height: 20px; }
+.brick.is-link i { width: 7px; height: 7px; }
+.brick.is-down i { transform: translate(-50%, -50%) scale(.8); }
