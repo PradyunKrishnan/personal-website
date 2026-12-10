@@ -4,11 +4,12 @@
    a home screen whose Notes app opens full screen. */
 
 .dk-wrap, .pl { --dk-wall: #f5f5f7; --dk-ink: #1d1d1f; --dk-ease: cubic-bezier(.16, 1, .3, 1); --nt-yellow: #f2c230; }
-.dk-stage { height: clamp(520px, calc(100vh - 150px), 820px); box-sizing: border-box; padding: 0 16px 16px; }
+.dk-stage { height: clamp(520px, min(calc(100vh - 150px), 62vw), 1400px); box-sizing: border-box; padding: 0 16px 16px; }
 .dk-box { position: relative; width: 100%; height: 100%; container-type: size; }
 /* the screen is a real box whose edges grow, so its border and corners stay crisp; what is inside never moves */
 .dk-scr { position: absolute; inset: calc((1 - var(--open, 0)) * 30%) calc((1 - var(--open, 0)) * 32%); overflow: hidden; border-radius: 20px; background: var(--dk-wall); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06); }
-.dk-in { position: absolute; left: 50%; top: 50%; width: 100cqw; height: 100cqh; transform: translate(-50%, -50%); container-type: size; color: var(--dk-ink); }
+/* the desktop is laid out at laptop size and scaled up as a whole on bigger screens (--s, set in desk.js) */
+.dk-in { position: absolute; left: 50%; top: 50%; width: calc(100cqw / var(--s, 1)); height: calc(100cqh / var(--s, 1)); transform: translate(-50%, -50%) scale(var(--s, 1)); container-type: size; color: var(--dk-ink); }
 .dk-in > * { opacity: var(--on, 0); }
 .dk-in > .dk-menu { transform: translateY(calc((1 - var(--on, 0)) * -100%)); }
 .dk-in > .dk-dock { translate: 0 calc((1 - var(--on, 0)) * 4cqh); }
@@ -124,7 +125,7 @@
 .pl .nt-two { grid-template-columns: 1fr; }
 .pl .dk-veil { z-index: 9; }
 
-.lk-soon { max-width: 1240px; margin: 20px auto 0; font-size: 1rem; line-height: 1.45; }
+.lk-soon { margin: 20px auto 0; font-size: 1rem; line-height: 1.45; }
 .lk-soon a { font-weight: 600; }
 
 @media (max-width: 900px) { .dk-wrap { display: none; } .pl { display: block; } }

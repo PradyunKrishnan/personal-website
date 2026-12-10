@@ -16,6 +16,13 @@
     window.__lenis ? window.__lenis.scrollTo(0, { force: true }) : scrollTo({ top: 0, behavior: 'smooth' })
   })
 
+  // on screens bigger than a laptop the whole desktop grows with the space, text and all
+  const box = root.querySelector('.dk-box')
+  new ResizeObserver(([e]) => {
+    const { width: w, height: h } = e.contentRect
+    box.style.setProperty('--s', Math.max(1, Math.min(w / 1280, h / 780)).toFixed(3))
+  }).observe(box)
+
   // the screen opens once, quickly, when it comes into view; the desktop wakes as it reaches full size
   const scr = root.querySelector('.dk-scr')
   const set = (t) => {
