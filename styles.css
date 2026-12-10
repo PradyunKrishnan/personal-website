@@ -2439,7 +2439,8 @@ html.demo-big, html.demo-big body { overflow: hidden; }
 .section .section-title, .footer-close .footer-hello { font-size: clamp(2rem, 3.4vw, 3rem); }
 
 /* ── Background: tabs, then each place once with its roles; details in a small Mac window ── */
-.bgr { --bgr-blue: var(--kb, oklch(0.4 0.2 264)); }
+/* the whole panel (tabs, list and window) is as wide as it needs to be, centred like the Projects desktop */
+.bgr { --bgr-blue: var(--kb, oklch(0.4 0.2 264)); max-width: 1008px; margin-inline: auto; }
 .bgr-tabs { position: relative; display: flex; gap: 32px; margin: 0 0 28px; border-bottom: 1px solid color-mix(in oklch, var(--foreground) 10%, transparent); }
 .bgr-tabs [role='tab'] { min-height: 44px; padding: 10px 0 12px; border: 0; background: none; font: 500 1.05rem/1 var(--font-sans); color: var(--foreground); cursor: pointer; transition: color .2s; }
 .bgr-tabs [role='tab'][aria-selected='true'], .bgr-tabs [role='tab']:hover { color: var(--bgr-blue); }
