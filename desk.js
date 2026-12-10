@@ -1,4 +1,4 @@
-// § Projects as a desktop (see desk.css). The screen opens with the scroll.
+// § Projects as a desktop (see desk.css). The screen opens quickly when it comes into view.
 // Notes is open; the four project apps are locked until they are signed off,
 // and clicking one shows an alert that says so. On phones the same Notes
 // window moves into a home screen and opens full screen.
@@ -16,16 +16,39 @@
     window.__lenis ? window.__lenis.scrollTo(0, { force: true }) : scrollTo({ top: 0, behavior: 'smooth' })
   })
 
-  // the screen opens as you scroll in; the desktop wakes once it is nearly full size
+  // the screen opens once, quickly, when it comes into view; the desktop wakes as it reaches full size
   const scr = root.querySelector('.dk-scr')
-  const draw = () => {
-    const p = still ? 1 : -root.getBoundingClientRect().top / (root.offsetHeight - innerHeight)
-    scr.style.setProperty('--open', ease(clamp((p + 0.6) / 0.9)))
-    scr.style.setProperty('--on', ease(clamp((p - 0.2) / 0.3)))
+  const set = (t) => {
+    scr.style.setProperty('--open', ease(clamp(t / 0.6)))
+    scr.style.setProperty('--on', ease(clamp((t - 0.45) / 0.55)))
   }
-  let raf = 0
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw() }) }, { passive: true })
-  addEventListener('resize', draw); draw()
+  if (still) set(1)
+  else {
+    set(0)
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      io.disconnect()
+      // on the way down, the page settles with Projects at the top and holds still while the desktop opens
+      const head = document.getElementById('projects')
+      if (head && !window.__jumping && e.boundingClientRect.top > 0) {
+        const y = head.getBoundingClientRect().top + scrollY - 72
+        const block = (ev) => ev.preventDefault()
+        addEventListener('wheel', block, { passive: false })
+        addEventListener('touchmove', block, { passive: false })
+        if (window.__lenis) { window.__lenis.scrollTo(y, { duration: 0.45, force: true, lock: true }); setTimeout(() => window.__lenis.stop(), 460) }
+        else scrollTo({ top: y, behavior: 'smooth' })
+        setTimeout(() => {
+          removeEventListener('wheel', block)
+          removeEventListener('touchmove', block)
+          if (window.__lenis) window.__lenis.start()
+        }, 1100)
+      }
+      const t0 = performance.now(), ms = 900
+      const tick = (now) => { const t = clamp((now - t0) / ms); set(t); if (t < 1) requestAnimationFrame(tick) }
+      requestAnimationFrame(tick)
+    }, { threshold: 0.35 })
+    io.observe(root.querySelector('.dk-box'))
+  }
 
   // Notes: pick a note; the checklist can be ticked
   const nt = root.querySelector('.nt')

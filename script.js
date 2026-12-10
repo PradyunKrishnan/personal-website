@@ -1029,7 +1029,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
   // project pages scroll natively: their live demo sits in an iframe, and plain
   // scrolling (and the browser's swipe-back) feels best there
   if (reducedMotion || !window.Lenis || document.querySelector('.work-page')) return
-  const lenis = new Lenis({ lerp: 0.13, wheelMultiplier: 1, anchors: { offset: -80 }, allowNestedScroll: true })
+  const lenis = new Lenis({ lerp: 0.28, wheelMultiplier: 1, anchors: { offset: -80 }, allowNestedScroll: true })
   document.documentElement.classList.add('has-lenis')
   window.__lenis = lenis
   if (window.gsap && window.ScrollTrigger) {
@@ -1213,8 +1213,8 @@ document.querySelectorAll('.topbar .pill:not(.pill-icon)').forEach((pill) => {
     // the scroll drives a small tween, so on phones the name eases after
     // the finger instead of snapping to it
     const state = { p: 0 }
-    // the name finishes its move in the first part of the pin; the rest holds the landing still
-    const HOLD = small ? 0.43 : 0.48
+    // the name finishes its move in most of the pin; a short hold, then Projects is one scroll away
+    const HOLD = small ? 0.86 : 0.88
     let gated = false
     gsap.to(state, {
       p: 1,
@@ -1223,7 +1223,7 @@ document.querySelectorAll('.topbar .pill:not(.pill-icon)').forEach((pill) => {
       scrollTrigger: {
         trigger: stage,
         start: 'top top',
-        end: small ? '+=150%' : '+=230%',
+        end: small ? '+=75%' : '+=125%',
         pin: true,
         anticipatePin: 1,
         scrub: small ? 0.7 : 1,

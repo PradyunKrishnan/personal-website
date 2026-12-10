@@ -1815,7 +1815,7 @@ button.tl-name { padding: 0; border: 0; background: none; font-family: inherit; 
 @media (min-width: 901px) { .proj-cover { aspect-ratio: 3 / 2; } }
 
 /* "…and a lot more": an editorial row under the cards, a hairline above */
-.proj-more { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; max-width: 1240px; margin: clamp(72px, 8vw, 112px) auto 0; padding-top: 24px; border-top: 1px solid color-mix(in oklch, var(--ink) 18%, var(--sheet)); color: var(--ink); text-decoration: none; }
+.proj-more { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; max-width: 1240px; margin: clamp(72px, 8vw, 112px) auto 0; color: var(--ink); text-decoration: none; }
 .proj-more-text { display: flex; flex-direction: column; gap: 6px; }
 .proj-more-title { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
 .proj-more-sub { font-size: 1rem; line-height: 1.45; color: color-mix(in oklch, var(--ink) 60%, var(--sheet)); }
