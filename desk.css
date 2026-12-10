@@ -4,8 +4,9 @@
    a home screen whose Notes app opens full screen. */
 
 .dk-wrap, .pl { --dk-wall: #f5f5f7; --dk-ink: #1d1d1f; --dk-ease: cubic-bezier(.16, 1, .3, 1); --nt-yellow: #f2c230; }
-.dk-stage { height: clamp(520px, min(calc(100vh - 150px), 62vw), 1400px); box-sizing: border-box; padding: 0 16px 16px; }
-.dk-box { position: relative; width: 100%; height: 100%; container-type: size; }
+.dk-stage { --dkh: clamp(520px, min(calc(100vh - 150px), 62vw), 1400px); height: var(--dkh); box-sizing: border-box; padding: 0 16px 16px; }
+/* a laptop-shaped screen (16:10), centred, never wider than the section */
+.dk-box { position: relative; width: 100%; max-width: calc((var(--dkh) - 16px) * 1.6); height: 100%; margin-inline: auto; container-type: size; }
 /* the screen is a real box whose edges grow, so its border and corners stay crisp; what is inside never moves */
 .dk-scr { position: absolute; inset: calc((1 - var(--open, 0)) * 30%) calc((1 - var(--open, 0)) * 32%); overflow: hidden; border-radius: 20px; background: var(--dk-wall); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06); }
 /* the desktop is laid out at laptop size and scaled up as a whole on bigger screens (--s, set in desk.js) */
@@ -26,7 +27,7 @@
 .dk-clock { margin-left: auto; font-weight: 500; font-style: normal; font-variant-numeric: tabular-nums; }
 
 /* Notes */
-.nt { position: absolute; left: 50%; top: 52px; width: min(900px, 88cqw); height: calc(100cqh - 52px - 100px); display: grid; grid-template-columns: 250px 1fr; overflow: hidden; border-radius: 14px; background: #fff; color: var(--dk-ink); box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 24px 60px -30px rgb(0 0 0 / .25); }
+.nt { position: absolute; left: 50%; top: 52px; width: min(1180px, 82cqw); height: calc(100cqh - 52px - 100px); display: grid; grid-template-columns: 250px 1fr; overflow: hidden; border-radius: 14px; background: #fff; color: var(--dk-ink); box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 24px 60px -30px rgb(0 0 0 / .25); }
 .nt-side { display: flex; flex-direction: column; padding: 0 8px 12px; background: #f6f6f8; box-shadow: inset -1px 0 0 rgb(0 0 0 / .06); }
 .nt-dots { display: flex; align-items: center; gap: 7px; height: 44px; padding-left: 6px; }
 .nt-dots i { width: 11px; height: 11px; border-radius: 50%; background: #ec6a5e; }
