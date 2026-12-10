@@ -94,7 +94,7 @@
 
 /* phones: a home screen; Notes opens full screen */
 .pl { display: none; }
-.pl-scr { position: relative; box-sizing: border-box; height: min(560px, calc(100svh - 100px)); overflow: hidden; border: 10px solid #1d1d1f; border-radius: 44px; background: var(--dk-wall); color: var(--dk-ink); box-shadow: 0 0 0 1px rgb(128 128 128 / .35), 0 24px 50px -30px rgb(0 0 0 / .35); container-type: size; }
+.pl-scr { position: relative; box-sizing: border-box; height: min(560px, calc(100svh - 100px)); overflow: hidden; border: 6px solid #1d1d1f; border-radius: 40px; background: var(--dk-wall); color: var(--dk-ink); box-shadow: 0 0 0 1px rgb(128 128 128 / .35), 0 24px 50px -30px rgb(0 0 0 / .35); container-type: size; }
 .pl-status { display: flex; justify-content: center; align-items: center; height: 44px; font: 600 15px/1 var(--font-sans); }
 .pl-status .dk-clock { margin: 0; }
 .pl-widget { all: unset; box-sizing: border-box; display: block; width: 88cqw; margin: 8px 6cqw 0; padding: 16px 18px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .05); cursor: pointer; }
