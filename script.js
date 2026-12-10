@@ -1029,9 +1029,14 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
   // project pages scroll natively: their live demo sits in an iframe, and plain
   // scrolling (and the browser's swipe-back) feels best there
   if (reducedMotion || !window.Lenis || document.querySelector('.work-page')) return
-  const lenis = new Lenis({ lerp: 0.28, wheelMultiplier: 1, anchors: { offset: -80 }, allowNestedScroll: true })
+  const lenis = new Lenis({ lerp: 0.13, wheelMultiplier: 1, anchors: { offset: -80 }, allowNestedScroll: true })
   document.documentElement.classList.add('has-lenis')
   window.__lenis = lenis
+  // the landing keeps the slower, softer glide; from Projects on, the scroll catches up faster
+  const projects = document.getElementById('projects')
+  if (projects) lenis.on('scroll', ({ scroll }) => {
+    lenis.options.lerp = scroll < projects.getBoundingClientRect().top + scroll - innerHeight ? 0.13 : 0.28
+  })
   if (window.gsap && window.ScrollTrigger) {
     lenis.on('scroll', ScrollTrigger.update)
     gsap.ticker.add((t) => lenis.raf(t * 1000))
