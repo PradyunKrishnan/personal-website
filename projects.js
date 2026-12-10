@@ -9,6 +9,8 @@
 ;(() => {
   const section = document.querySelector('#projects[data-scenes]')
   if (!section || !window.gsap) return
+  // the cards are only shown on phones; larger screens get the desktop (desk.js)
+  if (matchMedia('(min-width: 901px)').matches) return
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
   const clamp = (x) => (x < 0 ? 0 : x > 1 ? 1 : x)

@@ -1,0 +1,139 @@
+/* § Projects as a desktop. A light screen opens out from the middle as you
+   scroll, then wakes: a menu bar, a Notes window and a Dock. The four project
+   apps are locked until they are signed off; clicking one says so. Phones get
+   a home screen whose Notes app opens full screen. */
+
+.dk-wrap, .pl { --dk-wall: #f5f5f7; --dk-ink: #1d1d1f; --dk-ease: cubic-bezier(.16, 1, .3, 1); --nt-yellow: #f2c230; }
+.dk { height: 220vh; }
+.dk-stage { position: sticky; top: 0; height: 100vh; box-sizing: border-box; padding: 72px 16px 16px; }
+.dk-box { position: relative; width: 100%; height: 100%; container-type: size; }
+/* the screen is a real box whose edges grow, so its border and corners stay crisp; what is inside never moves */
+.dk-scr { position: absolute; inset: calc((1 - var(--open, 0)) * 30%) calc((1 - var(--open, 0)) * 32%); overflow: hidden; border-radius: 20px; background: var(--dk-wall); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06); }
+.dk-in { position: absolute; left: 50%; top: 50%; width: 100cqw; height: 100cqh; transform: translate(-50%, -50%); container-type: size; color: var(--dk-ink); }
+.dk-in > * { opacity: var(--on, 0); }
+.dk-in > .dk-menu { transform: translateY(calc((1 - var(--on, 0)) * -100%)); }
+.dk-in > .dk-dock { translate: 0 calc((1 - var(--on, 0)) * 4cqh); }
+.dk-in > .nt { translate: -50% calc((1 - var(--on, 0)) * 3cqh); }
+
+/* the menu bar */
+.dk-menu { position: absolute; left: 0; right: 0; top: 0; z-index: 3; display: flex; align-items: center; gap: 20px; height: 28px; padding: 0 16px; font: 500 13px/1 var(--font-sans); }
+.dk-menu b { font-weight: 800; margin-right: 4px; }
+.dk-menu .is-on { font-weight: 700; }
+.dk-lk { all: unset; display: inline-flex; align-items: center; gap: 5px; margin: 0 -8px; padding: 5px 8px; border-radius: 6px; cursor: pointer; }
+.dk-lk:hover { background: rgb(0 0 0 / .06); }
+.dk-lk:focus-visible { outline: 2px solid var(--dk-ink); }
+.lk-i { width: 9px; height: 11px; flex: none; }
+.dk-clock { margin-left: auto; font-style: normal; font-variant-numeric: tabular-nums; }
+
+/* Notes */
+.nt { position: absolute; left: 50%; top: 52px; width: min(900px, 88cqw); height: calc(100cqh - 52px - 100px); display: grid; grid-template-columns: 250px 1fr; overflow: hidden; border-radius: 14px; background: #fff; color: var(--dk-ink); box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 24px 60px -30px rgb(0 0 0 / .25); }
+.nt-side { display: flex; flex-direction: column; padding: 0 8px 12px; background: #f6f6f8; box-shadow: inset -1px 0 0 rgb(0 0 0 / .06); }
+.nt-dots { display: flex; align-items: center; gap: 7px; height: 44px; padding-left: 6px; }
+.nt-dots i { width: 11px; height: 11px; border-radius: 50%; background: #ec6a5e; }
+.nt-dots i:nth-child(2) { background: #f1bd4f; } .nt-dots i:nth-child(3) { background: #62c454; }
+.nt-head { margin: 0; padding: 4px 10px 10px; font: 700 13px/1 var(--font-sans); }
+.nt-item { all: unset; display: block; padding: 9px 10px; border-radius: 8px; cursor: pointer; }
+.nt-item b { display: block; font: 600 13.5px/1.25 var(--font-sans); }
+.nt-item span { display: block; margin-top: 3px; overflow: hidden; font: 400 12.5px/1.3 var(--font-sans); white-space: nowrap; text-overflow: ellipsis; }
+.nt-item.is-on { background: var(--nt-yellow); }
+.nt-item:focus-visible { outline: 2px solid var(--dk-ink); }
+.nt-body { overflow: auto; overscroll-behavior: contain; padding: 40px 56px; }
+.nt-page { display: none; }
+.nt-page.is-on { display: block; }
+.nt-page time { display: block; margin-bottom: 24px; text-align: center; font: 500 12px/1 var(--font-sans); }
+.nt-page h3 { margin: 0 0 14px; font: 700 28px/1.15 var(--font-sans); letter-spacing: -0.02em; }
+.nt-page p, .nt-page li { font: 400 16px/1.5 var(--font-sans); }
+.nt-page p { max-width: 60ch; margin: 0 0 14px; }
+.nt-page ul { margin: 0 0 16px; padding-left: 20px; list-style: disc; }
+.nt-page li { margin: 0 0 6px; }
+.nt-page .nt-lbl { margin: 22px 0 10px; font: 700 13px/1 var(--font-sans); letter-spacing: .04em; text-transform: uppercase; }
+.nt-page h3 + .nt-lbl { margin-top: 0; }
+.nt-bp { display: flex; align-items: stretch; gap: 6px; margin: 0 0 8px; padding: 16px; border-radius: 10px; background-color: #f2f6fd; background-image: linear-gradient(rgb(31 63 168 / .08) 1px, transparent 1px), linear-gradient(90deg, rgb(31 63 168 / .08) 1px, transparent 1px); background-size: 14px 14px; color: #1d3b8f; }
+.nt-bp div { flex: 1; padding: 10px 8px; border: 1.5px solid currentColor; border-radius: 6px; background: #fff; text-align: center; }
+.nt-bp b { display: block; font: 700 13px/1.2 var(--font-sans); }
+.nt-bp span { display: block; margin-top: 4px; font: 400 11.5px/1.3 var(--font-sans); hyphens: auto; }
+.nt-bp i { align-self: center; font-style: normal; font-weight: 700; }
+.nt-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; margin-top: 18px; }
+.nt-two .nt-lbl { margin-top: 0; }
+.nt-page .nt-ck { list-style: none; padding: 0; }
+.nt-ck li { position: relative; padding-left: 30px; cursor: pointer; }
+.nt-ck li::before { content: ""; position: absolute; left: 0; top: 3px; width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #b9b9be; }
+.nt-ck li.is-done::before { background: #e5ac10 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.6L13 6.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); box-shadow: none; }
+.nt-back, .nt-close { display: none; }
+
+/* the Dock */
+.dk-dock { position: absolute; left: 50%; bottom: 14px; z-index: 3; transform: translateX(-50%); display: flex; align-items: flex-end; gap: 10px; padding: 8px 10px 6px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .05), 0 10px 30px -18px rgb(0 0 0 / .2); }
+.dk-app-btn { all: unset; position: relative; display: grid; justify-items: center; cursor: pointer; }
+.dk-ic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(180deg, color-mix(in oklab, var(--c) 82%, #fff), var(--c)); box-shadow: inset 0 0 0 .5px rgb(0 0 0 / .15), 0 1px 2px rgb(0 0 0 / .15); transition: width .22s var(--dk-ease), height .22s var(--dk-ease); }
+.dk-ic svg { width: 62%; height: 62%; }
+.dk-app-btn:hover .dk-ic { width: 56px; height: 56px; }
+.dk-app-btn:focus-visible .dk-ic { outline: 2px solid var(--dk-ink); outline-offset: 2px; }
+.dk-dot { width: 4px; height: 4px; margin-top: 4px; border-radius: 50%; background: var(--dk-ink); opacity: 0; }
+.dk-app-btn.is-on .dk-dot { opacity: 1; }
+.dk-tip { position: absolute; bottom: calc(100% + 10px); padding: 6px 10px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 6px 16px -8px rgb(0 0 0 / .2); font: 400 13px/1 var(--font-sans); white-space: nowrap; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.dk-app-btn:hover .dk-tip { opacity: 1; }
+.dk-sep { width: 1px; align-self: stretch; margin: 4px 2px 10px; background: rgb(0 0 0 / .12); }
+/* locked: grey, with a lock */
+.is-locked .dk-ic { filter: grayscale(1); opacity: .45; }
+.dk-app-btn.is-locked:hover .dk-ic { width: 48px; height: 48px; }
+.dk-lock { position: absolute; right: -4px; top: 32px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #fff; color: var(--dk-ink); box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 1px 3px rgb(0 0 0 / .15); }
+
+/* the alert a locked app shows */
+.dk-veil { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; background: rgb(0 0 0 / .08); transition: opacity .2s; pointer-events: none; }
+.dk-in > .dk-veil, .dk-veil { opacity: 0; }
+.dk-in > .dk-veil.is-on, .dk-veil.is-on { opacity: 1; pointer-events: auto; }
+.dk-alert { width: 280px; padding: 22px 18px 16px; border-radius: 16px; background: #fff; color: var(--dk-ink); text-align: center; box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 30px 70px -20px rgb(0 0 0 / .35); transform: scale(.94); transition: transform .3s var(--dk-ease); }
+.dk-veil.is-on .dk-alert { transform: none; }
+.dk-alert .dk-ic { width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 14px; }
+.dk-alert b { display: block; font: 700 15px/1.3 var(--font-sans); }
+.dk-alert p { margin: 6px 0 16px; font: 400 13px/1.4 var(--font-sans); }
+.dk-alert-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dk-alert-row > * { all: unset; padding: 9px 0; border-radius: 8px; background: #e8e8ed; color: var(--dk-ink); font: 500 13px/1 var(--font-sans); text-align: center; cursor: pointer; }
+.dk-alert-row > a { background: var(--dk-ink); color: #fff; }
+.dk-alert-row > *:focus-visible { outline: 2px solid var(--dk-ink); outline-offset: 2px; }
+
+/* phones: a home screen; Notes opens full screen */
+.pl { display: none; }
+.pl-scr { position: relative; height: min(540px, calc(100svh - 120px)); overflow: hidden; border-radius: 28px; background: var(--dk-wall); color: var(--dk-ink); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06); container-type: size; }
+.pl-status { display: flex; justify-content: center; align-items: center; height: 44px; font: 600 15px/1 var(--font-sans); }
+.pl-status .dk-clock { margin: 0; }
+.pl-widget { all: unset; box-sizing: border-box; display: block; width: 88cqw; margin: 8px 6cqw 0; padding: 16px 18px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .05); cursor: pointer; }
+.pl-widget b { display: block; font: 700 22px/1.1 var(--font-sans); letter-spacing: -0.02em; }
+.pl-widget span { display: block; margin-top: 6px; font: 400 15px/1.35 var(--font-sans); }
+.pl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 4cqw; margin: 28px 6cqw 0; }
+.pl-app { all: unset; position: relative; display: grid; justify-items: center; gap: 6px; cursor: pointer; }
+.pl-app .dk-ic { width: 16cqw; height: 16cqw; max-width: 64px; max-height: 64px; border-radius: 3.8cqw; }
+.pl-app:active .dk-ic { transform: scale(.92); }
+.pl-app .dk-lock { top: auto; bottom: 18px; right: 2px; }
+.pl-label { max-width: 100%; overflow: hidden; font: 500 12px/1.1 var(--font-sans); white-space: nowrap; text-overflow: ellipsis; }
+.pl-pane { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; padding-top: 44px; background: #fff; opacity: 0; transform: scale(.2); transform-origin: 20% 28%; transition: transform .5s cubic-bezier(.32, .72, 0, 1), opacity .25s ease; pointer-events: none; }
+.pl.is-open .pl-pane { opacity: 1; transform: none; pointer-events: auto; }
+.pl-slot { position: relative; flex: 1; min-height: 0; }
+.pl .nt { position: absolute; inset: 0; width: auto; height: auto; translate: none; display: block; border-radius: 0; box-shadow: none; opacity: 1; }
+.pl .nt-side { height: 100%; padding: 0 16px; background: #fff; box-shadow: none; }
+.pl .nt-dots { display: none; }
+.pl .nt-close, .pl .nt-back { all: unset; display: block; padding: 6px 0 4px; font: 500 16px/1 var(--font-sans); color: #9a6b00; cursor: pointer; }
+.pl .nt-head { padding: 8px 0 14px; font-size: 30px; letter-spacing: -0.02em; }
+.pl .nt-item, .pl .nt-item.is-on { margin-bottom: 8px; padding: 12px 14px; border-radius: 12px; background: #f5f5f7; }
+.pl .nt-body { position: absolute; inset: 0; padding: 0 20px 32px; background: #fff; transform: translateX(100%); transition: transform .4s cubic-bezier(.32, .72, 0, 1); }
+.pl .nt.is-reading .nt-body { transform: none; }
+.pl .nt-page time { margin: 8px 0 16px; }
+.pl .nt-page h3 { font-size: 24px; }
+.pl .nt-page p, .pl .nt-page li { font-size: 15px; }
+.pl .nt-bp { flex-direction: column; padding: 12px; }
+.pl .nt-bp i { text-align: center; transform: rotate(90deg); }
+.pl .nt-two { grid-template-columns: 1fr; }
+.pl .dk-veil { z-index: 9; }
+
+.lk-soon { max-width: 1240px; margin: 20px auto 0; font-size: 1rem; line-height: 1.45; }
+.lk-soon a { font-weight: 600; }
+
+@media (max-width: 900px) { .dk-wrap { display: none; } .pl { display: block; } }
+@media (min-width: 901px) { .lk-soon { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-pane, .pl .nt-body, .dk-veil, .dk-alert { transition: none; }
+}
+
+/* the bar, the Dock and the lists are controls, not text to select */
+.dk-menu, .dk-dock, .pl-grid, .nt-side { -webkit-user-select: none; user-select: none; }

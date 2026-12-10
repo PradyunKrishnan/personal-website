@@ -1974,7 +1974,6 @@ main:has(.footer-close) { padding-bottom: 0; }
       html[data-bar]:not([data-bar="Current"]) .topbar { padding: 4px calc(var(--bpad) - 0.5rem); }
       html[data-bar]:not([data-bar="Current"]) .topbar .pill { font: 400 15px/1 var(--font-sans); }
       html[data-bar]:not([data-bar="Current"]) .topbar .topbar-mark { font-weight: 600; transition: opacity .3s; }
-      html[data-bar="Quiet"] .topbar .topbar-mark { display: none; }
       /* the name lands inside the bar, with the menu to its right; the PK mark takes over once the landing has gone */
       html[data-bar="Name in the bar"] .topbar-start, html[data-bar="After the landing"] .topbar-start, html[data-bar="Two links"] .topbar-start { flex: 1; }
       html[data-bar="Name in the bar"] .topbar-mark, html[data-bar="After the landing"] .topbar-mark, html[data-bar="Two links"] .topbar-mark { margin-right: auto; opacity: 0; pointer-events: none; }
@@ -2057,7 +2056,8 @@ main:has(.footer-close) { padding-bottom: 0; }
 html { --bpad: clamp(24px, 5vw, 72px); }
 .topbar { padding: 4px calc(var(--bpad) - 0.5rem); }
 .topbar .pill { font: 400 15px/1 var(--font-sans); }
-.topbar .topbar-mark { display: none; }
+/* PK, left of Jump to…, takes you home */
+.topbar .topbar-mark { margin-right: 2px; font-weight: 700; letter-spacing: -0.01em; }
 .topbar .pill:hover { color: var(--kb); }
 .pill-greeting [data-greeting], .pill-greeting .roll-text { display: none !important; }
 .topbar .pill.pill-greeting { width: auto !important; min-width: 0; }
@@ -2408,3 +2408,10 @@ html.demo-big, html.demo-big body { overflow: hidden; }
 .brick.is-text i { width: 3px; height: 20px; }
 .brick.is-link i { width: 7px; height: 7px; }
 .brick.is-down i { transform: translate(-50%, -50%) scale(.8); }
+
+/* phones: the top bar keeps to five quiet items. PK at the bar's own weight,
+   and Theme shows just its dot */
+@media (max-width: 39.99rem) {
+  .topbar .topbar-mark { font-weight: 600; letter-spacing: 0; }
+  .topbar .theme-pill-label { display: none; }
+}
