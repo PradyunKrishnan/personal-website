@@ -16,14 +16,14 @@
 .dk-in > .nt { translate: -50% calc((1 - var(--on, 0)) * 3cqh); }
 
 /* the menu bar */
-.dk-menu { position: absolute; left: 0; right: 0; top: 0; z-index: 3; display: flex; align-items: center; gap: 20px; height: 28px; padding: 0 16px; font: 500 13px/1 var(--font-sans); }
-.dk-menu b { font-weight: 800; margin-right: 4px; }
+.dk-menu { position: absolute; left: 0; right: 0; top: 0; z-index: 3; display: flex; align-items: center; gap: 18px; height: 32px; padding: 0 24px; background: rgb(255 255 255 / .6); box-shadow: inset 0 -1px 0 rgb(0 0 0 / .05); font: 400 13px/1 var(--font-sans); }
+.dk-menu b { font-weight: 700; }
 .dk-menu .is-on { font-weight: 700; }
 .dk-lk { all: unset; display: inline-flex; align-items: center; gap: 5px; margin: 0 -8px; padding: 5px 8px; border-radius: 6px; cursor: pointer; }
 .dk-lk:hover { background: rgb(0 0 0 / .06); }
 .dk-lk:focus-visible { outline: 2px solid var(--dk-ink); }
 .lk-i { width: 9px; height: 11px; flex: none; }
-.dk-clock { margin-left: auto; font-style: normal; font-variant-numeric: tabular-nums; }
+.dk-clock { margin-left: auto; font-weight: 500; font-style: normal; font-variant-numeric: tabular-nums; }
 
 /* Notes */
 .nt { position: absolute; left: 50%; top: 52px; width: min(900px, 88cqw); height: calc(100cqh - 52px - 100px); display: grid; grid-template-columns: 250px 1fr; overflow: hidden; border-radius: 14px; background: #fff; color: var(--dk-ink); box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 24px 60px -30px rgb(0 0 0 / .25); }
