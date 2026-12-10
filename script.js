@@ -1903,3 +1903,53 @@ document.querySelectorAll('.ledger-row').forEach((row) =>
     if (!to || to.tagName === 'IFRAME') el.classList.remove('is-on')
   })
 })()
+
+// § 02 Background (new): tabs pick the list; the small Mac window shows the role you point at,
+// or, while scrolling, the one nearest the middle of the screen. The paper turns in as a book.
+;(function backgroundRows() {
+  const root = document.querySelector('[data-bgr]')
+  if (!root) return
+  const tabs = [...root.querySelectorAll('.bgr-tabs [role="tab"]')], ind = root.querySelector('.bgr-ind')
+  const grps = [...root.querySelectorAll('.bgr-grp')], roles = [...root.querySelectorAll('.bgr-role')]
+  const page = root.querySelector('.bgr-page'), ttl = root.querySelector('.bgr-ttl')
+  const book = root.querySelector('[data-bgr-book]').innerHTML
+  const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  let cur = null
+  const show = (b) => {
+    if (!b || b === cur) return
+    cur = b
+    roles.forEach((x) => x.classList.toggle('is-on', x === b))
+    const d = b.dataset
+    page.classList.add('swap')
+    setTimeout(() => {
+      if (cur !== b) return
+      ttl.textContent = d.org.toLowerCase()
+      const link = d.link ? `<a href="${d.link}" target="_blank" rel="noreferrer">${esc(d.label)}</a>` : ''
+      page.classList.toggle('has-book', 'book' in d)
+      page.innerHTML = `<div><h3>${esc(d.role)}</h3><p class="bgr-meta">${esc(d.meta)}</p><p class="bgr-line">${esc(d.line)}</p>${link}</div>${'book' in d ? book : ''}`
+      void page.offsetWidth
+      page.classList.remove('swap')
+    }, 140)
+  }
+  const pick = (i) => {
+    grps.forEach((g, j) => (g.hidden = j !== i))
+    tabs.forEach((t, j) => t.setAttribute('aria-selected', String(j === i)))
+    ind.style.width = tabs[i].offsetWidth + 'px'
+    ind.style.transform = `translateX(${tabs[i].offsetLeft}px)`
+    show(grps[i].querySelector('.bgr-role'))
+  }
+  tabs.forEach((t, i) => t.addEventListener('click', () => pick(i)))
+  roles.forEach((b) => ['mouseenter', 'focus', 'click'].forEach((ev) => b.addEventListener(ev, () => show(b))))
+  const wide = matchMedia('(min-width: 901px)')
+  addEventListener('scroll', () => {
+    if (!wide.matches) return
+    const r = root.getBoundingClientRect()
+    if (r.bottom < 0 || r.top > innerHeight) return
+    const mid = innerHeight * 0.45
+    let best = null, d = 1e9
+    for (const b of roles) { if (b.closest('.bgr-grp').hidden) continue; const t = Math.abs(b.getBoundingClientRect().top - mid); if (t < d) { d = t; best = b } }
+    show(best)
+  }, { passive: true })
+  addEventListener('resize', () => pick(Math.max(0, grps.findIndex((g) => !g.hidden))))
+  pick(0)
+})()
