@@ -20,8 +20,8 @@
   const scr = root.querySelector('.dk-scr')
   const draw = () => {
     const p = still ? 1 : -root.getBoundingClientRect().top / (root.offsetHeight - innerHeight)
-    scr.style.setProperty('--open', ease(clamp((p + 0.2) / 0.6)))
-    scr.style.setProperty('--on', ease(clamp((p - 0.3) / 0.25)))
+    scr.style.setProperty('--open', ease(clamp((p + 0.6) / 0.9)))
+    scr.style.setProperty('--on', ease(clamp((p - 0.2) / 0.3)))
   }
   let raf = 0
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw() }) }, { passive: true })
@@ -41,8 +41,6 @@
   }))
   nt.querySelectorAll('.nt-ck li').forEach((li) => li.addEventListener('click', () => li.classList.toggle('is-done')))
   nt.querySelector('.nt-back').addEventListener('click', () => nt.classList.remove('is-reading'))
-  // the wheel scrolls the note, not the page, while the pointer is over it
-  body.setAttribute('data-lenis-prevent', '')
 
   // locked apps: an alert with the app's icon and a way to get in touch
   const veil = root.querySelector('.dk-veil')

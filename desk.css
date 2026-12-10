@@ -4,7 +4,7 @@
    a home screen whose Notes app opens full screen. */
 
 .dk-wrap, .pl { --dk-wall: #f5f5f7; --dk-ink: #1d1d1f; --dk-ease: cubic-bezier(.16, 1, .3, 1); --nt-yellow: #f2c230; }
-.dk { height: 220vh; }
+.dk { height: 150vh; }
 .dk-stage { position: sticky; top: 0; height: 100vh; box-sizing: border-box; padding: 72px 16px 16px; }
 .dk-box { position: relative; width: 100%; height: 100%; container-type: size; }
 /* the screen is a real box whose edges grow, so its border and corners stay crisp; what is inside never moves */
@@ -37,7 +37,7 @@
 .nt-item span { display: block; margin-top: 3px; overflow: hidden; font: 400 12.5px/1.3 var(--font-sans); white-space: nowrap; text-overflow: ellipsis; }
 .nt-item.is-on { background: var(--nt-yellow); }
 .nt-item:focus-visible { outline: 2px solid var(--dk-ink); }
-.nt-body { overflow: auto; overscroll-behavior: contain; padding: 40px 56px; }
+.nt-body { overflow: auto; padding: 40px 56px; }
 .nt-page { display: none; }
 .nt-page.is-on { display: block; }
 .nt-page time { display: block; margin-bottom: 24px; text-align: center; font: 500 12px/1 var(--font-sans); }
@@ -94,7 +94,7 @@
 
 /* phones: a home screen; Notes opens full screen */
 .pl { display: none; }
-.pl-scr { position: relative; height: min(540px, calc(100svh - 120px)); overflow: hidden; border-radius: 28px; background: var(--dk-wall); color: var(--dk-ink); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06); container-type: size; }
+.pl-scr { position: relative; box-sizing: border-box; height: min(560px, calc(100svh - 100px)); overflow: hidden; border: 10px solid #1d1d1f; border-radius: 44px; background: var(--dk-wall); color: var(--dk-ink); box-shadow: 0 0 0 1px rgb(128 128 128 / .35), 0 24px 50px -30px rgb(0 0 0 / .35); container-type: size; }
 .pl-status { display: flex; justify-content: center; align-items: center; height: 44px; font: 600 15px/1 var(--font-sans); }
 .pl-status .dk-clock { margin: 0; }
 .pl-widget { all: unset; box-sizing: border-box; display: block; width: 88cqw; margin: 8px 6cqw 0; padding: 16px 18px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .05); cursor: pointer; }
