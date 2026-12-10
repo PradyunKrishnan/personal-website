@@ -92,11 +92,23 @@
   const PARTS = [['', '{\n  '], ['k-key', 'also'], ['', ': [']]
     .concat(ITEMS.flatMap((it, i) => [['k-str', `"${it}"`], ['', i < ITEMS.length - 1 ? ((i + 1) % 5 === 0 ? ',\n    ' : ', ') : '']]))
     .concat([['', '],\n  '], ['k-key', 'am'], ['', ': '], ['k-str', '"curious and creative"'], ['', '\n}']])
-  const result = () => {
+  const swap = () => {
     code.hidden = true
     orig.hidden = false
     window.__finishTyped && window.__finishTyped()
     orig.querySelectorAll('.typed-item').forEach((x) => x.removeAttribute('data-struck'))
+  }
+  // the window fades out, the sentence fades in, and the space between them eases to its new height
+  const result = async (id) => {
+    if (calm || id === undefined) return swap()
+    const box = code.parentElement, h0 = box.offsetHeight
+    await code.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: 'ease-out', fill: 'forwards' }).finished
+    if (id !== run) return
+    swap()
+    code.getAnimations().forEach((a) => a.cancel())
+    const h1 = box.offsetHeight
+    box.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' })
+    orig.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 60, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' })
   }
   const play = async () => {
     const id = ++run
@@ -115,7 +127,7 @@
     if (id !== run) return
     chip.animate([{ transform: 'scale(1)' }, { transform: 'scale(.88)', background: 'oklch(0.4 0.2 264)', color: '#fff' }, { transform: 'scale(1)' }], { duration: 260 })
     await wait(300)
-    if (id === run) result()
+    if (id === run) result(id)
   }
 
   // all of it starts once the name has reached the corner; the coordinates count up once
