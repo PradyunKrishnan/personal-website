@@ -2479,3 +2479,7 @@ html.demo-big, html.demo-big body { overflow: hidden; }
   .bgr-more a { color: var(--bgr-blue); text-decoration: none; }
 }
 @media (max-width: 520px) { .bgr-tabs .tab-more { display: none; } }
+
+/* Phone keeps the earlier Background: segmented tabs, pills and the small window. Desktop keeps the rows. */
+@media (min-width: 901px) { .bgw { display: none; } }
+@media (max-width: 900px) { .bgr { display: none; } }
